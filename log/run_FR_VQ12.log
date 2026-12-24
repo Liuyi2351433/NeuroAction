@@ -1,0 +1,1359 @@
+2026-05-05 18:40:18,636 INFO {
+    "batch_size": 1024,
+    "beta": 1.0,
+    "code_dim": 256,
+    "commit": 0.02,
+    "dataname": "threadmill",
+    "depth": 3,
+    "dilation_growth_rate": 3,
+    "down_t": 3,
+    "eval_iter": 100,
+    "eval_sessions": [
+        "03"
+    ],
+    "eval_subjects": null,
+    "exp_name": "tm_vq_finetune",
+    "gamma": 0.05,
+    "kin_dim": 3,
+    "loss_vel": 0.5,
+    "lr": 0.0002,
+    "lr_scheduler": [
+        50000,
+        400000
+    ],
+    "lr_scheduler_type": "cosine",
+    "min_lr": 1e-06,
+    "mu": 0.99,
+    "nb_code": 12,
+    "nb_vis": 20,
+    "out_dir": "/content/output_vqfinal/tm_vq_finetune",
+    "output_emb_width": 256,
+    "print_iter": 100,
+    "quantizer": "ema_reset",
+    "recons_loss": "l1_smooth",
+    "results_dir": "/content/result_vqfbm/",
+    "resume_gpt": null,
+    "resume_pth": null,
+    "seed": 123,
+    "stride_t": 2,
+    "total_iter": 50000,
+    "vis_gt": false,
+    "visual_name": "baseline",
+    "vq_act": "relu",
+    "vq_norm": null,
+    "warm_up_iter": 1000,
+    "weight_decay": 0.001,
+    "width": 256,
+    "window_size": 40
+}
+2026-05-05 18:40:18,637 INFO Training TM VQ-VAE | kin_dim=3 | window_size=40 | nb_code=12 | lr_scheduler=cosine
+2026-05-05 18:40:23,337 INFO Train samples: 253433
+2026-05-05 18:40:23,337 INFO Val subjects : All | sessions: ['03']
+2026-05-05 18:40:23,726 INFO Val   samples: 20687
+2026-05-05 18:40:24,197 INFO Network params: 6,701,059
+2026-05-05 18:40:25,318 INFO Scheduler: cosine (T_max=50000, min_lr=1e-06)
+2026-05-05 18:40:25,318 INFO Recons loss: l1_smooth (SmoothL1Loss)
+2026-05-05 18:40:30,230 INFO Warmup Iter 100 : lr 0.00002 | Commit 0.11895 | PPL 8.24 | Recons 0.38835
+2026-05-05 18:40:34,252 INFO Warmup Iter 200 : lr 0.00004 | Commit 4.56392 | PPL 5.16 | Recons 0.23017
+2026-05-05 18:40:38,560 INFO Warmup Iter 300 : lr 0.00006 | Commit 4.29725 | PPL 9.10 | Recons 0.14487
+2026-05-05 18:40:42,569 INFO Warmup Iter 400 : lr 0.00008 | Commit 4.52597 | PPL 11.12 | Recons 0.10249
+2026-05-05 18:40:46,916 INFO Warmup Iter 500 : lr 0.00010 | Commit 4.28237 | PPL 11.55 | Recons 0.08304
+2026-05-05 18:40:50,956 INFO Warmup Iter 600 : lr 0.00012 | Commit 4.24653 | PPL 11.21 | Recons 0.07496
+2026-05-05 18:40:54,967 INFO Warmup Iter 700 : lr 0.00014 | Commit 4.23455 | PPL 10.99 | Recons 0.07007
+2026-05-05 18:40:59,319 INFO Warmup Iter 800 : lr 0.00016 | Commit 4.13385 | PPL 10.80 | Recons 0.06700
+2026-05-05 18:41:03,339 INFO Warmup Iter 900 : lr 0.00018 | Commit 4.07570 | PPL 10.64 | Recons 0.06446
+2026-05-05 18:41:12,490 INFO Val. Iter 0 : Recons 0.05940 | Vel 0.01142 | Commit 3.59935 | PPL 9.03 | PCC 0.9388
+2026-05-05 18:41:12,490 INFO   PCC per channel : ch0=0.9384  ch1=0.9338  ch2=0.9442
+2026-05-05 18:41:12,543 INFO   => Best model updated (iter=0, val_recons=0.05940)
+2026-05-05 18:41:16,588 INFO Train Iter 100 : Commit 3.94465 | PPL 10.38 | Recons 0.06006
+2026-05-05 18:41:21,418 INFO Val. Iter 100 : Recons 0.05906 | Vel 0.01139 | Commit 3.89368 | PPL 9.17 | PCC 0.9402
+2026-05-05 18:41:21,419 INFO   PCC per channel : ch0=0.9421  ch1=0.9337  ch2=0.9449
+2026-05-05 18:41:21,472 INFO   => Best model updated (iter=100, val_recons=0.05906)
+2026-05-05 18:41:21,474 INFO   Best val_recons=0.05906 at iter 100
+2026-05-05 18:41:25,528 INFO Train Iter 200 : Commit 3.83557 | PPL 10.36 | Recons 0.05795
+2026-05-05 18:41:30,317 INFO Val. Iter 200 : Recons 0.05568 | Vel 0.01124 | Commit 3.29511 | PPL 9.13 | PCC 0.9428
+2026-05-05 18:41:30,317 INFO   PCC per channel : ch0=0.9447  ch1=0.9362  ch2=0.9474
+2026-05-05 18:41:30,375 INFO   => Best model updated (iter=200, val_recons=0.05568)
+2026-05-05 18:41:30,377 INFO   Best val_recons=0.05568 at iter 200
+2026-05-05 18:41:34,770 INFO Train Iter 300 : Commit 3.72974 | PPL 10.35 | Recons 0.05599
+2026-05-05 18:41:39,761 INFO Val. Iter 300 : Recons 0.05468 | Vel 0.01123 | Commit 3.35905 | PPL 9.11 | PCC 0.9435
+2026-05-05 18:41:39,761 INFO   PCC per channel : ch0=0.9440  ch1=0.9375  ch2=0.9489
+2026-05-05 18:41:39,819 INFO   => Best model updated (iter=300, val_recons=0.05468)
+2026-05-05 18:41:39,822 INFO   Best val_recons=0.05468 at iter 300
+2026-05-05 18:41:43,867 INFO Train Iter 400 : Commit 3.63568 | PPL 10.35 | Recons 0.05452
+2026-05-05 18:41:48,751 INFO Val. Iter 400 : Recons 0.05574 | Vel 0.01120 | Commit 3.43286 | PPL 9.36 | PCC 0.9445
+2026-05-05 18:41:48,752 INFO   PCC per channel : ch0=0.9440  ch1=0.9409  ch2=0.9484
+2026-05-05 18:41:48,754 INFO   Best val_recons=0.05468 at iter 300
+2026-05-05 18:41:53,128 INFO Train Iter 500 : Commit 3.50187 | PPL 10.38 | Recons 0.05296
+2026-05-05 18:41:58,042 INFO Val. Iter 500 : Recons 0.05168 | Vel 0.01117 | Commit 3.24435 | PPL 9.30 | PCC 0.9465
+2026-05-05 18:41:58,042 INFO   PCC per channel : ch0=0.9492  ch1=0.9393  ch2=0.9509
+2026-05-05 18:41:58,095 INFO   => Best model updated (iter=500, val_recons=0.05168)
+2026-05-05 18:41:58,098 INFO   Best val_recons=0.05168 at iter 500
+2026-05-05 18:42:02,146 INFO Train Iter 600 : Commit 3.47643 | PPL 10.43 | Recons 0.05178
+2026-05-05 18:42:06,976 INFO Val. Iter 600 : Recons 0.05129 | Vel 0.01110 | Commit 2.89066 | PPL 9.44 | PCC 0.9471
+2026-05-05 18:42:06,977 INFO   PCC per channel : ch0=0.9492  ch1=0.9404  ch2=0.9518
+2026-05-05 18:42:07,034 INFO   => Best model updated (iter=600, val_recons=0.05129)
+2026-05-05 18:42:07,036 INFO   Best val_recons=0.05129 at iter 600
+2026-05-05 18:42:11,137 INFO Train Iter 700 : Commit 3.40243 | PPL 10.45 | Recons 0.05102
+2026-05-05 18:42:16,108 INFO Val. Iter 700 : Recons 0.05075 | Vel 0.01109 | Commit 3.20079 | PPL 9.69 | PCC 0.9476
+2026-05-05 18:42:16,108 INFO   PCC per channel : ch0=0.9499  ch1=0.9417  ch2=0.9513
+2026-05-05 18:42:16,170 INFO   => Best model updated (iter=700, val_recons=0.05075)
+2026-05-05 18:42:16,172 INFO   Best val_recons=0.05075 at iter 700
+2026-05-05 18:42:20,586 INFO Train Iter 800 : Commit 3.34588 | PPL 10.48 | Recons 0.05004
+2026-05-05 18:42:25,525 INFO Val. Iter 800 : Recons 0.05039 | Vel 0.01111 | Commit 3.01799 | PPL 9.58 | PCC 0.9473
+2026-05-05 18:42:25,525 INFO   PCC per channel : ch0=0.9500  ch1=0.9419  ch2=0.9501
+2026-05-05 18:42:25,578 INFO   => Best model updated (iter=800, val_recons=0.05039)
+2026-05-05 18:42:25,580 INFO   Best val_recons=0.05039 at iter 800
+2026-05-05 18:42:29,654 INFO Train Iter 900 : Commit 3.27029 | PPL 10.48 | Recons 0.04909
+2026-05-05 18:42:34,557 INFO Val. Iter 900 : Recons 0.04851 | Vel 0.01104 | Commit 2.95163 | PPL 9.65 | PCC 0.9498
+2026-05-05 18:42:34,557 INFO   PCC per channel : ch0=0.9521  ch1=0.9450  ch2=0.9525
+2026-05-05 18:42:34,611 INFO   => Best model updated (iter=900, val_recons=0.04851)
+2026-05-05 18:42:34,613 INFO   Best val_recons=0.04851 at iter 900
+2026-05-05 18:42:38,999 INFO Train Iter 1000 : Commit 3.22999 | PPL 10.47 | Recons 0.04848
+2026-05-05 18:42:43,922 INFO Val. Iter 1000 : Recons 0.04968 | Vel 0.01104 | Commit 3.05365 | PPL 9.82 | PCC 0.9492
+2026-05-05 18:42:43,922 INFO   PCC per channel : ch0=0.9517  ch1=0.9437  ch2=0.9522
+2026-05-05 18:42:43,925 INFO   Best val_recons=0.04851 at iter 900
+2026-05-05 18:42:48,015 INFO Train Iter 1100 : Commit 3.13266 | PPL 10.50 | Recons 0.04794
+2026-05-05 18:42:52,934 INFO Val. Iter 1100 : Recons 0.04843 | Vel 0.01099 | Commit 2.61493 | PPL 9.70 | PCC 0.9502
+2026-05-05 18:42:52,934 INFO   PCC per channel : ch0=0.9538  ch1=0.9444  ch2=0.9524
+2026-05-05 18:42:52,994 INFO   => Best model updated (iter=1100, val_recons=0.04843)
+2026-05-05 18:42:52,996 INFO   Best val_recons=0.04843 at iter 1100
+2026-05-05 18:42:57,109 INFO Train Iter 1200 : Commit 3.03067 | PPL 10.50 | Recons 0.04749
+2026-05-05 18:43:02,011 INFO Val. Iter 1200 : Recons 0.04832 | Vel 0.01100 | Commit 2.90873 | PPL 9.79 | PCC 0.9511
+2026-05-05 18:43:02,012 INFO   PCC per channel : ch0=0.9540  ch1=0.9446  ch2=0.9546
+2026-05-05 18:43:02,072 INFO   => Best model updated (iter=1200, val_recons=0.04832)
+2026-05-05 18:43:02,074 INFO   Best val_recons=0.04832 at iter 1200
+2026-05-05 18:43:06,487 INFO Train Iter 1300 : Commit 3.01737 | PPL 10.50 | Recons 0.04655
+2026-05-05 18:43:11,610 INFO Val. Iter 1300 : Recons 0.05003 | Vel 0.01098 | Commit 2.58520 | PPL 9.62 | PCC 0.9505
+2026-05-05 18:43:11,610 INFO   PCC per channel : ch0=0.9539  ch1=0.9437  ch2=0.9540
+2026-05-05 18:43:11,612 INFO   Best val_recons=0.04832 at iter 1200
+2026-05-05 18:43:15,682 INFO Train Iter 1400 : Commit 2.96736 | PPL 10.49 | Recons 0.04627
+2026-05-05 18:43:20,695 INFO Val. Iter 1400 : Recons 0.04881 | Vel 0.01094 | Commit 2.56954 | PPL 9.68 | PCC 0.9505
+2026-05-05 18:43:20,695 INFO   PCC per channel : ch0=0.9556  ch1=0.9407  ch2=0.9551
+2026-05-05 18:43:20,697 INFO   Best val_recons=0.04832 at iter 1200
+2026-05-05 18:43:25,087 INFO Train Iter 1500 : Commit 2.91957 | PPL 10.48 | Recons 0.04561
+2026-05-05 18:43:29,934 INFO Val. Iter 1500 : Recons 0.04819 | Vel 0.01093 | Commit 2.71249 | PPL 9.82 | PCC 0.9514
+2026-05-05 18:43:29,934 INFO   PCC per channel : ch0=0.9556  ch1=0.9447  ch2=0.9538
+2026-05-05 18:43:29,995 INFO   => Best model updated (iter=1500, val_recons=0.04819)
+2026-05-05 18:43:29,998 INFO   Best val_recons=0.04819 at iter 1500
+2026-05-05 18:43:34,097 INFO Train Iter 1600 : Commit 2.86697 | PPL 10.47 | Recons 0.04499
+2026-05-05 18:43:39,068 INFO Val. Iter 1600 : Recons 0.04688 | Vel 0.01092 | Commit 2.62523 | PPL 9.82 | PCC 0.9511
+2026-05-05 18:43:39,068 INFO   PCC per channel : ch0=0.9560  ch1=0.9422  ch2=0.9551
+2026-05-05 18:43:39,124 INFO   => Best model updated (iter=1600, val_recons=0.04688)
+2026-05-05 18:43:39,126 INFO   Best val_recons=0.04688 at iter 1600
+2026-05-05 18:43:43,157 INFO Train Iter 1700 : Commit 2.81342 | PPL 10.47 | Recons 0.04483
+2026-05-05 18:43:48,035 INFO Val. Iter 1700 : Recons 0.04685 | Vel 0.01091 | Commit 2.63203 | PPL 9.88 | PCC 0.9517
+2026-05-05 18:43:48,036 INFO   PCC per channel : ch0=0.9557  ch1=0.9448  ch2=0.9548
+2026-05-05 18:43:48,093 INFO   => Best model updated (iter=1700, val_recons=0.04685)
+2026-05-05 18:43:48,095 INFO   Best val_recons=0.04685 at iter 1700
+2026-05-05 18:43:52,466 INFO Train Iter 1800 : Commit 2.76806 | PPL 10.44 | Recons 0.04425
+2026-05-05 18:43:57,484 INFO Val. Iter 1800 : Recons 0.04563 | Vel 0.01089 | Commit 2.73114 | PPL 9.82 | PCC 0.9526
+2026-05-05 18:43:57,485 INFO   PCC per channel : ch0=0.9566  ch1=0.9445  ch2=0.9567
+2026-05-05 18:43:57,541 INFO   => Best model updated (iter=1800, val_recons=0.04563)
+2026-05-05 18:43:57,543 INFO   Best val_recons=0.04563 at iter 1800
+2026-05-05 18:44:01,591 INFO Train Iter 1900 : Commit 2.76230 | PPL 10.44 | Recons 0.04402
+2026-05-05 18:44:06,501 INFO Val. Iter 1900 : Recons 0.04555 | Vel 0.01087 | Commit 2.33616 | PPL 9.78 | PCC 0.9528
+2026-05-05 18:44:06,502 INFO   PCC per channel : ch0=0.9568  ch1=0.9458  ch2=0.9560
+2026-05-05 18:44:06,557 INFO   => Best model updated (iter=1900, val_recons=0.04555)
+2026-05-05 18:44:06,559 INFO   Best val_recons=0.04555 at iter 1900
+2026-05-05 18:44:10,963 INFO Train Iter 2000 : Commit 2.69240 | PPL 10.43 | Recons 0.04362
+2026-05-05 18:44:15,732 INFO Val. Iter 2000 : Recons 0.04485 | Vel 0.01089 | Commit 2.43998 | PPL 9.70 | PCC 0.9534
+2026-05-05 18:44:15,732 INFO   PCC per channel : ch0=0.9583  ch1=0.9450  ch2=0.9568
+2026-05-05 18:44:15,787 INFO   => Best model updated (iter=2000, val_recons=0.04485)
+2026-05-05 18:44:15,789 INFO   Best val_recons=0.04485 at iter 2000
+2026-05-05 18:44:19,821 INFO Train Iter 2100 : Commit 2.66316 | PPL 10.43 | Recons 0.04346
+2026-05-05 18:44:24,850 INFO Val. Iter 2100 : Recons 0.04515 | Vel 0.01087 | Commit 2.59426 | PPL 9.86 | PCC 0.9534
+2026-05-05 18:44:24,851 INFO   PCC per channel : ch0=0.9578  ch1=0.9462  ch2=0.9563
+2026-05-05 18:44:24,853 INFO   Best val_recons=0.04485 at iter 2000
+2026-05-05 18:44:28,917 INFO Train Iter 2200 : Commit 2.57304 | PPL 10.42 | Recons 0.04277
+2026-05-05 18:44:33,870 INFO Val. Iter 2200 : Recons 0.04665 | Vel 0.01090 | Commit 2.47056 | PPL 9.95 | PCC 0.9529
+2026-05-05 18:44:33,870 INFO   PCC per channel : ch0=0.9587  ch1=0.9438  ch2=0.9561
+2026-05-05 18:44:33,873 INFO   Best val_recons=0.04485 at iter 2000
+2026-05-05 18:44:38,211 INFO Train Iter 2300 : Commit 2.61642 | PPL 10.40 | Recons 0.04312
+2026-05-05 18:44:43,013 INFO Val. Iter 2300 : Recons 0.04448 | Vel 0.01082 | Commit 2.22641 | PPL 9.68 | PCC 0.9540
+2026-05-05 18:44:43,013 INFO   PCC per channel : ch0=0.9582  ch1=0.9466  ch2=0.9571
+2026-05-05 18:44:43,067 INFO   => Best model updated (iter=2300, val_recons=0.04448)
+2026-05-05 18:44:43,069 INFO   Best val_recons=0.04448 at iter 2300
+2026-05-05 18:44:47,124 INFO Train Iter 2400 : Commit 2.55629 | PPL 10.40 | Recons 0.04260
+2026-05-05 18:44:51,973 INFO Val. Iter 2400 : Recons 0.04557 | Vel 0.01084 | Commit 2.55727 | PPL 9.95 | PCC 0.9530
+2026-05-05 18:44:51,973 INFO   PCC per channel : ch0=0.9585  ch1=0.9446  ch2=0.9559
+2026-05-05 18:44:51,976 INFO   Best val_recons=0.04448 at iter 2300
+2026-05-05 18:44:56,321 INFO Train Iter 2500 : Commit 2.52600 | PPL 10.41 | Recons 0.04221
+2026-05-05 18:45:01,385 INFO Val. Iter 2500 : Recons 0.04444 | Vel 0.01085 | Commit 2.41217 | PPL 9.74 | PCC 0.9541
+2026-05-05 18:45:01,385 INFO   PCC per channel : ch0=0.9584  ch1=0.9466  ch2=0.9574
+2026-05-05 18:45:01,446 INFO   => Best model updated (iter=2500, val_recons=0.04444)
+2026-05-05 18:45:01,448 INFO   Best val_recons=0.04444 at iter 2500
+2026-05-05 18:45:05,494 INFO Train Iter 2600 : Commit 2.50820 | PPL 10.37 | Recons 0.04250
+2026-05-05 18:45:10,367 INFO Val. Iter 2600 : Recons 0.04492 | Vel 0.01085 | Commit 2.39074 | PPL 9.85 | PCC 0.9535
+2026-05-05 18:45:10,367 INFO   PCC per channel : ch0=0.9578  ch1=0.9452  ch2=0.9577
+2026-05-05 18:45:10,369 INFO   Best val_recons=0.04444 at iter 2500
+2026-05-05 18:45:14,439 INFO Train Iter 2700 : Commit 2.51270 | PPL 10.35 | Recons 0.04204
+2026-05-05 18:45:19,286 INFO Val. Iter 2700 : Recons 0.04443 | Vel 0.01083 | Commit 2.43294 | PPL 9.73 | PCC 0.9538
+2026-05-05 18:45:19,287 INFO   PCC per channel : ch0=0.9594  ch1=0.9456  ch2=0.9563
+2026-05-05 18:45:19,340 INFO   => Best model updated (iter=2700, val_recons=0.04443)
+2026-05-05 18:45:19,342 INFO   Best val_recons=0.04443 at iter 2700
+2026-05-05 18:45:23,689 INFO Train Iter 2800 : Commit 2.47959 | PPL 10.34 | Recons 0.04176
+2026-05-05 18:45:28,656 INFO Val. Iter 2800 : Recons 0.04454 | Vel 0.01081 | Commit 2.40741 | PPL 9.67 | PCC 0.9538
+2026-05-05 18:45:28,656 INFO   PCC per channel : ch0=0.9581  ch1=0.9465  ch2=0.9568
+2026-05-05 18:45:28,658 INFO   Best val_recons=0.04443 at iter 2700
+2026-05-05 18:45:32,688 INFO Train Iter 2900 : Commit 2.47528 | PPL 10.33 | Recons 0.04196
+2026-05-05 18:45:37,534 INFO Val. Iter 2900 : Recons 0.04458 | Vel 0.01082 | Commit 2.46009 | PPL 9.81 | PCC 0.9541
+2026-05-05 18:45:37,535 INFO   PCC per channel : ch0=0.9598  ch1=0.9456  ch2=0.9568
+2026-05-05 18:45:37,537 INFO   Best val_recons=0.04443 at iter 2700
+2026-05-05 18:45:41,914 INFO Train Iter 3000 : Commit 2.44854 | PPL 10.30 | Recons 0.04146
+2026-05-05 18:45:46,913 INFO Val. Iter 3000 : Recons 0.04465 | Vel 0.01084 | Commit 2.63429 | PPL 9.76 | PCC 0.9536
+2026-05-05 18:45:46,913 INFO   PCC per channel : ch0=0.9595  ch1=0.9440  ch2=0.9573
+2026-05-05 18:45:46,916 INFO   Best val_recons=0.04443 at iter 2700
+2026-05-05 18:45:51,007 INFO Train Iter 3100 : Commit 2.46764 | PPL 10.28 | Recons 0.04164
+2026-05-05 18:45:55,792 INFO Val. Iter 3100 : Recons 0.04491 | Vel 0.01082 | Commit 2.44872 | PPL 9.47 | PCC 0.9542
+2026-05-05 18:45:55,792 INFO   PCC per channel : ch0=0.9596  ch1=0.9461  ch2=0.9570
+2026-05-05 18:45:55,795 INFO   Best val_recons=0.04443 at iter 2700
+2026-05-05 18:45:59,881 INFO Train Iter 3200 : Commit 2.45210 | PPL 10.30 | Recons 0.04165
+2026-05-05 18:46:04,925 INFO Val. Iter 3200 : Recons 0.04454 | Vel 0.01076 | Commit 2.16532 | PPL 9.59 | PCC 0.9545
+2026-05-05 18:46:04,925 INFO   PCC per channel : ch0=0.9601  ch1=0.9459  ch2=0.9575
+2026-05-05 18:46:04,927 INFO   Best val_recons=0.04443 at iter 2700
+2026-05-05 18:46:09,302 INFO Train Iter 3300 : Commit 2.41008 | PPL 10.25 | Recons 0.04131
+2026-05-05 18:46:14,075 INFO Val. Iter 3300 : Recons 0.04381 | Vel 0.01078 | Commit 2.39168 | PPL 9.69 | PCC 0.9547
+2026-05-05 18:46:14,076 INFO   PCC per channel : ch0=0.9603  ch1=0.9463  ch2=0.9575
+2026-05-05 18:46:14,133 INFO   => Best model updated (iter=3300, val_recons=0.04381)
+2026-05-05 18:46:14,135 INFO   Best val_recons=0.04381 at iter 3300
+2026-05-05 18:46:18,190 INFO Train Iter 3400 : Commit 2.44513 | PPL 10.23 | Recons 0.04151
+2026-05-05 18:46:22,975 INFO Val. Iter 3400 : Recons 0.04449 | Vel 0.01080 | Commit 2.33747 | PPL 9.61 | PCC 0.9543
+2026-05-05 18:46:22,976 INFO   PCC per channel : ch0=0.9575  ch1=0.9482  ch2=0.9573
+2026-05-05 18:46:22,978 INFO   Best val_recons=0.04381 at iter 3300
+2026-05-05 18:46:27,377 INFO Train Iter 3500 : Commit 2.40251 | PPL 10.28 | Recons 0.04085
+2026-05-05 18:46:32,235 INFO Val. Iter 3500 : Recons 0.04360 | Vel 0.01077 | Commit 2.32264 | PPL 9.68 | PCC 0.9547
+2026-05-05 18:46:32,235 INFO   PCC per channel : ch0=0.9600  ch1=0.9455  ch2=0.9587
+2026-05-05 18:46:32,289 INFO   => Best model updated (iter=3500, val_recons=0.04360)
+2026-05-05 18:46:32,291 INFO   Best val_recons=0.04360 at iter 3500
+2026-05-05 18:46:36,405 INFO Train Iter 3600 : Commit 2.42620 | PPL 10.24 | Recons 0.04141
+2026-05-05 18:46:41,263 INFO Val. Iter 3600 : Recons 0.04612 | Vel 0.01081 | Commit 2.52636 | PPL 9.49 | PCC 0.9531
+2026-05-05 18:46:41,263 INFO   PCC per channel : ch0=0.9590  ch1=0.9446  ch2=0.9557
+2026-05-05 18:46:41,266 INFO   Best val_recons=0.04360 at iter 3500
+2026-05-05 18:46:45,619 INFO Train Iter 3700 : Commit 2.45556 | PPL 10.22 | Recons 0.04162
+2026-05-05 18:46:50,438 INFO Val. Iter 3700 : Recons 0.04355 | Vel 0.01078 | Commit 2.30224 | PPL 9.68 | PCC 0.9550
+2026-05-05 18:46:50,438 INFO   PCC per channel : ch0=0.9600  ch1=0.9474  ch2=0.9577
+2026-05-05 18:46:50,492 INFO   => Best model updated (iter=3700, val_recons=0.04355)
+2026-05-05 18:46:50,495 INFO   Best val_recons=0.04355 at iter 3700
+2026-05-05 18:46:54,607 INFO Train Iter 3800 : Commit 2.39769 | PPL 10.20 | Recons 0.04139
+2026-05-05 18:46:59,406 INFO Val. Iter 3800 : Recons 0.04391 | Vel 0.01085 | Commit 2.42657 | PPL 9.84 | PCC 0.9545
+2026-05-05 18:46:59,407 INFO   PCC per channel : ch0=0.9596  ch1=0.9470  ch2=0.9569
+2026-05-05 18:46:59,409 INFO   Best val_recons=0.04355 at iter 3700
+2026-05-05 18:47:03,432 INFO Train Iter 3900 : Commit 2.42426 | PPL 10.17 | Recons 0.04090
+2026-05-05 18:47:08,454 INFO Val. Iter 3900 : Recons 0.04411 | Vel 0.01080 | Commit 2.48748 | PPL 9.42 | PCC 0.9546
+2026-05-05 18:47:08,454 INFO   PCC per channel : ch0=0.9596  ch1=0.9474  ch2=0.9567
+2026-05-05 18:47:08,457 INFO   Best val_recons=0.04355 at iter 3700
+2026-05-05 18:47:12,805 INFO Train Iter 4000 : Commit 2.41295 | PPL 10.20 | Recons 0.04107
+2026-05-05 18:47:17,788 INFO Val. Iter 4000 : Recons 0.04420 | Vel 0.01076 | Commit 2.32107 | PPL 9.73 | PCC 0.9546
+2026-05-05 18:47:17,789 INFO   PCC per channel : ch0=0.9616  ch1=0.9473  ch2=0.9548
+2026-05-05 18:47:17,791 INFO   Best val_recons=0.04355 at iter 3700
+2026-05-05 18:47:21,842 INFO Train Iter 4100 : Commit 2.35742 | PPL 10.16 | Recons 0.04068
+2026-05-05 18:47:26,790 INFO Val. Iter 4100 : Recons 0.04382 | Vel 0.01078 | Commit 2.27627 | PPL 9.57 | PCC 0.9550
+2026-05-05 18:47:26,791 INFO   PCC per channel : ch0=0.9612  ch1=0.9455  ch2=0.9585
+2026-05-05 18:47:26,793 INFO   Best val_recons=0.04355 at iter 3700
+2026-05-05 18:47:31,193 INFO Train Iter 4200 : Commit 2.39116 | PPL 10.14 | Recons 0.04094
+2026-05-05 18:47:36,227 INFO Val. Iter 4200 : Recons 0.04412 | Vel 0.01079 | Commit 2.29769 | PPL 9.41 | PCC 0.9548
+2026-05-05 18:47:36,228 INFO   PCC per channel : ch0=0.9600  ch1=0.9474  ch2=0.9570
+2026-05-05 18:47:36,230 INFO   Best val_recons=0.04355 at iter 3700
+2026-05-05 18:47:40,290 INFO Train Iter 4300 : Commit 2.36583 | PPL 10.13 | Recons 0.04064
+2026-05-05 18:47:45,202 INFO Val. Iter 4300 : Recons 0.04305 | Vel 0.01076 | Commit 2.19741 | PPL 9.72 | PCC 0.9553
+2026-05-05 18:47:45,203 INFO   PCC per channel : ch0=0.9601  ch1=0.9480  ch2=0.9578
+2026-05-05 18:47:45,258 INFO   => Best model updated (iter=4300, val_recons=0.04305)
+2026-05-05 18:47:45,261 INFO   Best val_recons=0.04305 at iter 4300
+2026-05-05 18:47:49,286 INFO Train Iter 4400 : Commit 2.41164 | PPL 10.09 | Recons 0.04144
+2026-05-05 18:47:54,180 INFO Val. Iter 4400 : Recons 0.04374 | Vel 0.01081 | Commit 2.32700 | PPL 9.82 | PCC 0.9550
+2026-05-05 18:47:54,180 INFO   PCC per channel : ch0=0.9591  ch1=0.9465  ch2=0.9593
+2026-05-05 18:47:54,183 INFO   Best val_recons=0.04305 at iter 4300
+2026-05-05 18:47:58,552 INFO Train Iter 4500 : Commit 2.35811 | PPL 10.10 | Recons 0.04060
+2026-05-05 18:48:03,505 INFO Val. Iter 4500 : Recons 0.04437 | Vel 0.01078 | Commit 2.26721 | PPL 9.55 | PCC 0.9541
+2026-05-05 18:48:03,505 INFO   PCC per channel : ch0=0.9606  ch1=0.9462  ch2=0.9553
+2026-05-05 18:48:03,508 INFO   Best val_recons=0.04305 at iter 4300
+2026-05-05 18:48:07,545 INFO Train Iter 4600 : Commit 2.37347 | PPL 10.12 | Recons 0.04093
+2026-05-05 18:48:12,402 INFO Val. Iter 4600 : Recons 0.04271 | Vel 0.01075 | Commit 2.32295 | PPL 9.72 | PCC 0.9559
+2026-05-05 18:48:12,402 INFO   PCC per channel : ch0=0.9600  ch1=0.9491  ch2=0.9587
+2026-05-05 18:48:12,457 INFO   => Best model updated (iter=4600, val_recons=0.04271)
+2026-05-05 18:48:12,460 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:48:16,818 INFO Train Iter 4700 : Commit 2.36473 | PPL 10.08 | Recons 0.04044
+2026-05-05 18:48:21,686 INFO Val. Iter 4700 : Recons 0.04304 | Vel 0.01078 | Commit 2.20116 | PPL 9.58 | PCC 0.9552
+2026-05-05 18:48:21,686 INFO   PCC per channel : ch0=0.9611  ch1=0.9466  ch2=0.9579
+2026-05-05 18:48:21,689 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:48:25,768 INFO Train Iter 4800 : Commit 2.35753 | PPL 10.08 | Recons 0.04032
+2026-05-05 18:48:30,654 INFO Val. Iter 4800 : Recons 0.04426 | Vel 0.01079 | Commit 2.46329 | PPL 9.41 | PCC 0.9539
+2026-05-05 18:48:30,654 INFO   PCC per channel : ch0=0.9603  ch1=0.9439  ch2=0.9575
+2026-05-05 18:48:30,656 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:48:34,721 INFO Train Iter 4900 : Commit 2.33060 | PPL 10.05 | Recons 0.04019
+2026-05-05 18:48:39,632 INFO Val. Iter 4900 : Recons 0.04327 | Vel 0.01075 | Commit 2.43366 | PPL 9.44 | PCC 0.9551
+2026-05-05 18:48:39,633 INFO   PCC per channel : ch0=0.9609  ch1=0.9458  ch2=0.9585
+2026-05-05 18:48:39,635 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:48:44,001 INFO Train Iter 5000 : Commit 2.36024 | PPL 10.04 | Recons 0.04024
+2026-05-05 18:48:49,048 INFO Val. Iter 5000 : Recons 0.04295 | Vel 0.01076 | Commit 2.30462 | PPL 9.75 | PCC 0.9556
+2026-05-05 18:48:49,048 INFO   PCC per channel : ch0=0.9596  ch1=0.9481  ch2=0.9591
+2026-05-05 18:48:49,050 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:48:53,085 INFO Train Iter 5100 : Commit 2.35857 | PPL 10.07 | Recons 0.04051
+2026-05-05 18:48:58,050 INFO Val. Iter 5100 : Recons 0.04474 | Vel 0.01076 | Commit 2.36267 | PPL 9.25 | PCC 0.9538
+2026-05-05 18:48:58,050 INFO   PCC per channel : ch0=0.9610  ch1=0.9444  ch2=0.9559
+2026-05-05 18:48:58,053 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:49:02,444 INFO Train Iter 5200 : Commit 2.36506 | PPL 9.95 | Recons 0.04085
+2026-05-05 18:49:07,463 INFO Val. Iter 5200 : Recons 0.04391 | Vel 0.01079 | Commit 2.48049 | PPL 9.42 | PCC 0.9548
+2026-05-05 18:49:07,463 INFO   PCC per channel : ch0=0.9614  ch1=0.9487  ch2=0.9542
+2026-05-05 18:49:07,466 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:49:11,535 INFO Train Iter 5300 : Commit 2.41143 | PPL 9.90 | Recons 0.04114
+2026-05-05 18:49:16,509 INFO Val. Iter 5300 : Recons 0.04364 | Vel 0.01075 | Commit 2.27530 | PPL 9.49 | PCC 0.9546
+2026-05-05 18:49:16,509 INFO   PCC per channel : ch0=0.9607  ch1=0.9465  ch2=0.9565
+2026-05-05 18:49:16,511 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:49:20,606 INFO Train Iter 5400 : Commit 2.39910 | PPL 9.83 | Recons 0.04140
+2026-05-05 18:49:25,527 INFO Val. Iter 5400 : Recons 0.04439 | Vel 0.01072 | Commit 2.44883 | PPL 9.11 | PCC 0.9539
+2026-05-05 18:49:25,527 INFO   PCC per channel : ch0=0.9598  ch1=0.9476  ch2=0.9544
+2026-05-05 18:49:25,529 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:49:29,953 INFO Train Iter 5500 : Commit 2.42739 | PPL 9.75 | Recons 0.04162
+2026-05-05 18:49:34,919 INFO Val. Iter 5500 : Recons 0.04407 | Vel 0.01077 | Commit 2.52342 | PPL 9.21 | PCC 0.9548
+2026-05-05 18:49:34,920 INFO   PCC per channel : ch0=0.9607  ch1=0.9479  ch2=0.9558
+2026-05-05 18:49:34,922 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:49:38,976 INFO Train Iter 5600 : Commit 2.45462 | PPL 9.62 | Recons 0.04237
+2026-05-05 18:49:43,792 INFO Val. Iter 5600 : Recons 0.04573 | Vel 0.01077 | Commit 2.69759 | PPL 9.08 | PCC 0.9526
+2026-05-05 18:49:43,792 INFO   PCC per channel : ch0=0.9599  ch1=0.9431  ch2=0.9548
+2026-05-05 18:49:43,795 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:49:48,151 INFO Train Iter 5700 : Commit 2.53363 | PPL 9.52 | Recons 0.04256
+2026-05-05 18:49:52,999 INFO Val. Iter 5700 : Recons 0.04509 | Vel 0.01081 | Commit 2.65005 | PPL 9.01 | PCC 0.9531
+2026-05-05 18:49:53,000 INFO   PCC per channel : ch0=0.9595  ch1=0.9440  ch2=0.9560
+2026-05-05 18:49:53,002 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:49:57,043 INFO Train Iter 5800 : Commit 2.52854 | PPL 9.55 | Recons 0.04236
+2026-05-05 18:50:01,951 INFO Val. Iter 5800 : Recons 0.04382 | Vel 0.01080 | Commit 2.44641 | PPL 9.47 | PCC 0.9547
+2026-05-05 18:50:01,952 INFO   PCC per channel : ch0=0.9614  ch1=0.9455  ch2=0.9572
+2026-05-05 18:50:01,954 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:50:06,028 INFO Train Iter 5900 : Commit 2.65813 | PPL 9.47 | Recons 0.04355
+2026-05-05 18:50:10,853 INFO Val. Iter 5900 : Recons 0.04651 | Vel 0.01082 | Commit 2.65690 | PPL 9.37 | PCC 0.9522
+2026-05-05 18:50:10,853 INFO   PCC per channel : ch0=0.9591  ch1=0.9414  ch2=0.9560
+2026-05-05 18:50:10,855 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:50:15,289 INFO Train Iter 6000 : Commit 2.60395 | PPL 9.45 | Recons 0.04270
+2026-05-05 18:50:20,263 INFO Val. Iter 6000 : Recons 0.04556 | Vel 0.01081 | Commit 2.61539 | PPL 9.08 | PCC 0.9525
+2026-05-05 18:50:20,264 INFO   PCC per channel : ch0=0.9595  ch1=0.9409  ch2=0.9570
+2026-05-05 18:50:20,266 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:50:24,300 INFO Train Iter 6100 : Commit 2.64425 | PPL 9.31 | Recons 0.04278
+2026-05-05 18:50:29,107 INFO Val. Iter 6100 : Recons 0.04453 | Vel 0.01083 | Commit 2.46196 | PPL 9.36 | PCC 0.9541
+2026-05-05 18:50:29,108 INFO   PCC per channel : ch0=0.9593  ch1=0.9459  ch2=0.9572
+2026-05-05 18:50:29,110 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:50:33,486 INFO Train Iter 6200 : Commit 2.78586 | PPL 9.13 | Recons 0.04463
+2026-05-05 18:50:38,580 INFO Val. Iter 6200 : Recons 0.04621 | Vel 0.01086 | Commit 2.55276 | PPL 9.33 | PCC 0.9528
+2026-05-05 18:50:38,580 INFO   PCC per channel : ch0=0.9561  ch1=0.9461  ch2=0.9563
+2026-05-05 18:50:38,583 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:50:42,656 INFO Train Iter 6300 : Commit 2.70826 | PPL 9.18 | Recons 0.04369
+2026-05-05 18:50:47,592 INFO Val. Iter 6300 : Recons 0.04477 | Vel 0.01082 | Commit 2.55168 | PPL 9.17 | PCC 0.9535
+2026-05-05 18:50:47,593 INFO   PCC per channel : ch0=0.9604  ch1=0.9437  ch2=0.9564
+2026-05-05 18:50:47,595 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:50:51,644 INFO Train Iter 6400 : Commit 2.88355 | PPL 9.07 | Recons 0.04512
+2026-05-05 18:50:56,486 INFO Val. Iter 6400 : Recons 0.04494 | Vel 0.01086 | Commit 2.43003 | PPL 9.03 | PCC 0.9533
+2026-05-05 18:50:56,486 INFO   PCC per channel : ch0=0.9588  ch1=0.9443  ch2=0.9567
+2026-05-05 18:50:56,489 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:51:00,863 INFO Train Iter 6500 : Commit 2.99750 | PPL 9.05 | Recons 0.04585
+2026-05-05 18:51:05,734 INFO Val. Iter 6500 : Recons 0.04676 | Vel 0.01090 | Commit 2.48843 | PPL 9.24 | PCC 0.9516
+2026-05-05 18:51:05,734 INFO   PCC per channel : ch0=0.9549  ch1=0.9446  ch2=0.9555
+2026-05-05 18:51:05,737 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:51:09,786 INFO Train Iter 6600 : Commit 3.16189 | PPL 8.87 | Recons 0.04756
+2026-05-05 18:51:14,535 INFO Val. Iter 6600 : Recons 0.04760 | Vel 0.01094 | Commit 3.04013 | PPL 8.61 | PCC 0.9504
+2026-05-05 18:51:14,535 INFO   PCC per channel : ch0=0.9564  ch1=0.9417  ch2=0.9531
+2026-05-05 18:51:14,538 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:51:18,912 INFO Train Iter 6700 : Commit 3.07622 | PPL 8.76 | Recons 0.04555
+2026-05-05 18:51:23,725 INFO Val. Iter 6700 : Recons 0.04796 | Vel 0.01089 | Commit 3.22661 | PPL 8.43 | PCC 0.9500
+2026-05-05 18:51:23,726 INFO   PCC per channel : ch0=0.9565  ch1=0.9409  ch2=0.9527
+2026-05-05 18:51:23,728 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:51:27,741 INFO Train Iter 6800 : Commit 2.96768 | PPL 8.87 | Recons 0.04547
+2026-05-05 18:51:32,670 INFO Val. Iter 6800 : Recons 0.05052 | Vel 0.01094 | Commit 2.88530 | PPL 8.13 | PCC 0.9475
+2026-05-05 18:51:32,671 INFO   PCC per channel : ch0=0.9565  ch1=0.9373  ch2=0.9488
+2026-05-05 18:51:32,673 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:51:36,737 INFO Train Iter 6900 : Commit 3.08295 | PPL 8.64 | Recons 0.04736
+2026-05-05 18:51:41,636 INFO Val. Iter 6900 : Recons 0.04954 | Vel 0.01096 | Commit 3.06463 | PPL 8.18 | PCC 0.9483
+2026-05-05 18:51:41,636 INFO   PCC per channel : ch0=0.9561  ch1=0.9410  ch2=0.9478
+2026-05-05 18:51:41,638 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:51:45,988 INFO Train Iter 7000 : Commit 3.05509 | PPL 8.62 | Recons 0.04671
+2026-05-05 18:51:50,889 INFO Val. Iter 7000 : Recons 0.04967 | Vel 0.01098 | Commit 2.70912 | PPL 8.43 | PCC 0.9483
+2026-05-05 18:51:50,890 INFO   PCC per channel : ch0=0.9527  ch1=0.9414  ch2=0.9509
+2026-05-05 18:51:50,892 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:51:54,935 INFO Train Iter 7100 : Commit 2.93452 | PPL 8.63 | Recons 0.04671
+2026-05-05 18:51:59,661 INFO Val. Iter 7100 : Recons 0.05133 | Vel 0.01097 | Commit 3.24671 | PPL 7.60 | PCC 0.9465
+2026-05-05 18:51:59,661 INFO   PCC per channel : ch0=0.9544  ch1=0.9372  ch2=0.9478
+2026-05-05 18:51:59,664 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:52:04,048 INFO Train Iter 7200 : Commit 2.92432 | PPL 8.59 | Recons 0.04652
+2026-05-05 18:52:08,855 INFO Val. Iter 7200 : Recons 0.04826 | Vel 0.01090 | Commit 2.99902 | PPL 8.10 | PCC 0.9500
+2026-05-05 18:52:08,855 INFO   PCC per channel : ch0=0.9552  ch1=0.9439  ch2=0.9508
+2026-05-05 18:52:08,858 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:52:12,933 INFO Train Iter 7300 : Commit 2.83403 | PPL 8.67 | Recons 0.04566
+2026-05-05 18:52:17,894 INFO Val. Iter 7300 : Recons 0.04900 | Vel 0.01087 | Commit 2.80812 | PPL 8.34 | PCC 0.9493
+2026-05-05 18:52:17,894 INFO   PCC per channel : ch0=0.9572  ch1=0.9399  ch2=0.9509
+2026-05-05 18:52:17,897 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:52:22,270 INFO Train Iter 7400 : Commit 2.94146 | PPL 8.55 | Recons 0.04666
+2026-05-05 18:52:27,207 INFO Val. Iter 7400 : Recons 0.05064 | Vel 0.01090 | Commit 2.86759 | PPL 8.12 | PCC 0.9474
+2026-05-05 18:52:27,207 INFO   PCC per channel : ch0=0.9517  ch1=0.9408  ch2=0.9497
+2026-05-05 18:52:27,210 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:52:31,269 INFO Train Iter 7500 : Commit 2.87146 | PPL 8.53 | Recons 0.04636
+2026-05-05 18:52:36,092 INFO Val. Iter 7500 : Recons 0.04828 | Vel 0.01093 | Commit 2.91981 | PPL 8.17 | PCC 0.9499
+2026-05-05 18:52:36,092 INFO   PCC per channel : ch0=0.9552  ch1=0.9431  ch2=0.9513
+2026-05-05 18:52:36,094 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:52:40,147 INFO Train Iter 7600 : Commit 2.79593 | PPL 8.50 | Recons 0.04604
+2026-05-05 18:52:45,105 INFO Val. Iter 7600 : Recons 0.04993 | Vel 0.01095 | Commit 2.89861 | PPL 7.97 | PCC 0.9489
+2026-05-05 18:52:45,105 INFO   PCC per channel : ch0=0.9537  ch1=0.9431  ch2=0.9498
+2026-05-05 18:52:45,107 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:52:49,483 INFO Train Iter 7700 : Commit 2.72118 | PPL 8.59 | Recons 0.04537
+2026-05-05 18:52:54,408 INFO Val. Iter 7700 : Recons 0.04854 | Vel 0.01090 | Commit 2.91688 | PPL 8.07 | PCC 0.9495
+2026-05-05 18:52:54,408 INFO   PCC per channel : ch0=0.9549  ch1=0.9427  ch2=0.9511
+2026-05-05 18:52:54,411 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:52:58,424 INFO Train Iter 7800 : Commit 2.66421 | PPL 8.63 | Recons 0.04486
+2026-05-05 18:53:03,379 INFO Val. Iter 7800 : Recons 0.04802 | Vel 0.01095 | Commit 2.60956 | PPL 8.23 | PCC 0.9501
+2026-05-05 18:53:03,379 INFO   PCC per channel : ch0=0.9571  ch1=0.9426  ch2=0.9505
+2026-05-05 18:53:03,382 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:53:07,771 INFO Train Iter 7900 : Commit 2.68853 | PPL 8.58 | Recons 0.04508
+2026-05-05 18:53:12,644 INFO Val. Iter 7900 : Recons 0.04764 | Vel 0.01089 | Commit 2.63678 | PPL 7.94 | PCC 0.9505
+2026-05-05 18:53:12,645 INFO   PCC per channel : ch0=0.9562  ch1=0.9419  ch2=0.9534
+2026-05-05 18:53:12,647 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:53:16,704 INFO Train Iter 8000 : Commit 2.70610 | PPL 8.56 | Recons 0.04547
+2026-05-05 18:53:21,515 INFO Val. Iter 8000 : Recons 0.04685 | Vel 0.01084 | Commit 2.61673 | PPL 8.28 | PCC 0.9514
+2026-05-05 18:53:21,515 INFO   PCC per channel : ch0=0.9560  ch1=0.9459  ch2=0.9523
+2026-05-05 18:53:21,517 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:53:25,569 INFO Train Iter 8100 : Commit 2.68103 | PPL 8.60 | Recons 0.04542
+2026-05-05 18:53:30,413 INFO Val. Iter 8100 : Recons 0.04955 | Vel 0.01090 | Commit 2.66402 | PPL 8.04 | PCC 0.9492
+2026-05-05 18:53:30,414 INFO   PCC per channel : ch0=0.9551  ch1=0.9429  ch2=0.9496
+2026-05-05 18:53:30,416 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:53:34,753 INFO Train Iter 8200 : Commit 2.74592 | PPL 8.52 | Recons 0.04615
+2026-05-05 18:53:39,748 INFO Val. Iter 8200 : Recons 0.04765 | Vel 0.01089 | Commit 2.67539 | PPL 8.09 | PCC 0.9505
+2026-05-05 18:53:39,749 INFO   PCC per channel : ch0=0.9562  ch1=0.9407  ch2=0.9546
+2026-05-05 18:53:39,752 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:53:43,807 INFO Train Iter 8300 : Commit 2.63288 | PPL 8.54 | Recons 0.04479
+2026-05-05 18:53:48,677 INFO Val. Iter 8300 : Recons 0.04948 | Vel 0.01089 | Commit 2.83501 | PPL 8.01 | PCC 0.9494
+2026-05-05 18:53:48,677 INFO   PCC per channel : ch0=0.9559  ch1=0.9413  ch2=0.9510
+2026-05-05 18:53:48,680 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:53:53,045 INFO Train Iter 8400 : Commit 2.65589 | PPL 8.48 | Recons 0.04545
+2026-05-05 18:53:57,975 INFO Val. Iter 8400 : Recons 0.04990 | Vel 0.01098 | Commit 2.93122 | PPL 8.29 | PCC 0.9481
+2026-05-05 18:53:57,975 INFO   PCC per channel : ch0=0.9552  ch1=0.9411  ch2=0.9480
+2026-05-05 18:53:57,977 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:54:02,024 INFO Train Iter 8500 : Commit 2.69777 | PPL 8.64 | Recons 0.04571
+2026-05-05 18:54:06,983 INFO Val. Iter 8500 : Recons 0.04897 | Vel 0.01097 | Commit 2.62506 | PPL 8.35 | PCC 0.9492
+2026-05-05 18:54:06,983 INFO   PCC per channel : ch0=0.9538  ch1=0.9417  ch2=0.9521
+2026-05-05 18:54:06,986 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:54:11,058 INFO Train Iter 8600 : Commit 2.56063 | PPL 8.61 | Recons 0.04467
+2026-05-05 18:54:15,906 INFO Val. Iter 8600 : Recons 0.04870 | Vel 0.01089 | Commit 2.66217 | PPL 8.03 | PCC 0.9491
+2026-05-05 18:54:15,906 INFO   PCC per channel : ch0=0.9570  ch1=0.9384  ch2=0.9518
+2026-05-05 18:54:15,909 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:54:20,295 INFO Train Iter 8700 : Commit 2.55309 | PPL 8.62 | Recons 0.04477
+2026-05-05 18:54:25,258 INFO Val. Iter 8700 : Recons 0.04710 | Vel 0.01089 | Commit 2.45889 | PPL 8.22 | PCC 0.9508
+2026-05-05 18:54:25,258 INFO   PCC per channel : ch0=0.9564  ch1=0.9428  ch2=0.9531
+2026-05-05 18:54:25,261 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:54:29,336 INFO Train Iter 8800 : Commit 2.52245 | PPL 8.56 | Recons 0.04463
+2026-05-05 18:54:34,196 INFO Val. Iter 8800 : Recons 0.04824 | Vel 0.01087 | Commit 2.42745 | PPL 8.11 | PCC 0.9500
+2026-05-05 18:54:34,196 INFO   PCC per channel : ch0=0.9574  ch1=0.9400  ch2=0.9526
+2026-05-05 18:54:34,198 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:54:38,526 INFO Train Iter 8900 : Commit 2.47452 | PPL 8.60 | Recons 0.04445
+2026-05-05 18:54:43,249 INFO Val. Iter 8900 : Recons 0.04835 | Vel 0.01088 | Commit 2.69216 | PPL 8.26 | PCC 0.9494
+2026-05-05 18:54:43,250 INFO   PCC per channel : ch0=0.9569  ch1=0.9388  ch2=0.9524
+2026-05-05 18:54:43,252 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:54:47,325 INFO Train Iter 9000 : Commit 2.45190 | PPL 8.67 | Recons 0.04410
+2026-05-05 18:54:52,182 INFO Val. Iter 9000 : Recons 0.04931 | Vel 0.01093 | Commit 2.61348 | PPL 7.94 | PCC 0.9484
+2026-05-05 18:54:52,182 INFO   PCC per channel : ch0=0.9554  ch1=0.9370  ch2=0.9529
+2026-05-05 18:54:52,184 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:54:56,242 INFO Train Iter 9100 : Commit 2.45680 | PPL 8.62 | Recons 0.04433
+2026-05-05 18:55:01,182 INFO Val. Iter 9100 : Recons 0.04808 | Vel 0.01089 | Commit 2.58901 | PPL 8.39 | PCC 0.9497
+2026-05-05 18:55:01,182 INFO   PCC per channel : ch0=0.9563  ch1=0.9399  ch2=0.9530
+2026-05-05 18:55:01,185 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:55:05,588 INFO Train Iter 9200 : Commit 2.42211 | PPL 8.67 | Recons 0.04393
+2026-05-05 18:55:10,657 INFO Val. Iter 9200 : Recons 0.04838 | Vel 0.01088 | Commit 2.52984 | PPL 8.11 | PCC 0.9498
+2026-05-05 18:55:10,658 INFO   PCC per channel : ch0=0.9562  ch1=0.9396  ch2=0.9537
+2026-05-05 18:55:10,660 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:55:14,697 INFO Train Iter 9300 : Commit 2.40616 | PPL 8.62 | Recons 0.04372
+2026-05-05 18:55:19,591 INFO Val. Iter 9300 : Recons 0.04769 | Vel 0.01088 | Commit 2.60799 | PPL 8.46 | PCC 0.9505
+2026-05-05 18:55:19,591 INFO   PCC per channel : ch0=0.9581  ch1=0.9412  ch2=0.9522
+2026-05-05 18:55:19,594 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:55:23,960 INFO Train Iter 9400 : Commit 2.38902 | PPL 8.65 | Recons 0.04368
+2026-05-05 18:55:28,900 INFO Val. Iter 9400 : Recons 0.04814 | Vel 0.01090 | Commit 2.53332 | PPL 8.24 | PCC 0.9498
+2026-05-05 18:55:28,900 INFO   PCC per channel : ch0=0.9565  ch1=0.9398  ch2=0.9530
+2026-05-05 18:55:28,902 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:55:33,021 INFO Train Iter 9500 : Commit 2.37287 | PPL 8.62 | Recons 0.04355
+2026-05-05 18:55:37,814 INFO Val. Iter 9500 : Recons 0.04601 | Vel 0.01086 | Commit 2.48916 | PPL 8.56 | PCC 0.9522
+2026-05-05 18:55:37,814 INFO   PCC per channel : ch0=0.9569  ch1=0.9440  ch2=0.9556
+2026-05-05 18:55:37,816 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:55:41,848 INFO Train Iter 9600 : Commit 2.35772 | PPL 8.60 | Recons 0.04327
+2026-05-05 18:55:46,763 INFO Val. Iter 9600 : Recons 0.04719 | Vel 0.01088 | Commit 2.58490 | PPL 8.05 | PCC 0.9509
+2026-05-05 18:55:46,763 INFO   PCC per channel : ch0=0.9567  ch1=0.9415  ch2=0.9545
+2026-05-05 18:55:46,765 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:55:51,146 INFO Train Iter 9700 : Commit 2.34129 | PPL 8.59 | Recons 0.04359
+2026-05-05 18:55:56,037 INFO Val. Iter 9700 : Recons 0.04732 | Vel 0.01085 | Commit 2.38276 | PPL 8.16 | PCC 0.9511
+2026-05-05 18:55:56,038 INFO   PCC per channel : ch0=0.9561  ch1=0.9421  ch2=0.9551
+2026-05-05 18:55:56,040 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:56:00,058 INFO Train Iter 9800 : Commit 2.32938 | PPL 8.53 | Recons 0.04340
+2026-05-05 18:56:04,919 INFO Val. Iter 9800 : Recons 0.04772 | Vel 0.01089 | Commit 2.45260 | PPL 8.12 | PCC 0.9503
+2026-05-05 18:56:04,920 INFO   PCC per channel : ch0=0.9561  ch1=0.9400  ch2=0.9546
+2026-05-05 18:56:04,922 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:56:09,293 INFO Train Iter 9900 : Commit 2.31631 | PPL 8.58 | Recons 0.04325
+2026-05-05 18:56:14,297 INFO Val. Iter 9900 : Recons 0.04811 | Vel 0.01085 | Commit 2.42091 | PPL 8.03 | PCC 0.9504
+2026-05-05 18:56:14,298 INFO   PCC per channel : ch0=0.9575  ch1=0.9405  ch2=0.9532
+2026-05-05 18:56:14,300 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:56:18,325 INFO Train Iter 10000 : Commit 2.29537 | PPL 8.57 | Recons 0.04298
+2026-05-05 18:56:23,180 INFO Val. Iter 10000 : Recons 0.04729 | Vel 0.01081 | Commit 2.33970 | PPL 7.97 | PCC 0.9510
+2026-05-05 18:56:23,180 INFO   PCC per channel : ch0=0.9567  ch1=0.9419  ch2=0.9543
+2026-05-05 18:56:23,183 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:56:27,199 INFO Train Iter 10100 : Commit 2.28016 | PPL 8.62 | Recons 0.04312
+2026-05-05 18:56:31,967 INFO Val. Iter 10100 : Recons 0.04836 | Vel 0.01088 | Commit 2.59946 | PPL 7.98 | PCC 0.9497
+2026-05-05 18:56:31,967 INFO   PCC per channel : ch0=0.9563  ch1=0.9400  ch2=0.9527
+2026-05-05 18:56:31,970 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:56:36,355 INFO Train Iter 10200 : Commit 2.29270 | PPL 8.57 | Recons 0.04346
+2026-05-05 18:56:41,262 INFO Val. Iter 10200 : Recons 0.04756 | Vel 0.01079 | Commit 2.42144 | PPL 8.17 | PCC 0.9509
+2026-05-05 18:56:41,263 INFO   PCC per channel : ch0=0.9576  ch1=0.9395  ch2=0.9556
+2026-05-05 18:56:41,265 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:56:45,282 INFO Train Iter 10300 : Commit 2.27603 | PPL 8.50 | Recons 0.04305
+2026-05-05 18:56:50,013 INFO Val. Iter 10300 : Recons 0.04893 | Vel 0.01087 | Commit 2.61751 | PPL 7.80 | PCC 0.9496
+2026-05-05 18:56:50,013 INFO   PCC per channel : ch0=0.9552  ch1=0.9400  ch2=0.9537
+2026-05-05 18:56:50,016 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:56:54,429 INFO Train Iter 10400 : Commit 2.27882 | PPL 8.56 | Recons 0.04288
+2026-05-05 18:56:59,333 INFO Val. Iter 10400 : Recons 0.04856 | Vel 0.01086 | Commit 2.46840 | PPL 7.95 | PCC 0.9500
+2026-05-05 18:56:59,333 INFO   PCC per channel : ch0=0.9568  ch1=0.9394  ch2=0.9538
+2026-05-05 18:56:59,335 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:57:03,380 INFO Train Iter 10500 : Commit 2.26254 | PPL 8.47 | Recons 0.04316
+2026-05-05 18:57:08,201 INFO Val. Iter 10500 : Recons 0.04814 | Vel 0.01084 | Commit 2.39419 | PPL 7.68 | PCC 0.9502
+2026-05-05 18:57:08,201 INFO   PCC per channel : ch0=0.9556  ch1=0.9416  ch2=0.9535
+2026-05-05 18:57:08,203 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:57:12,273 INFO Train Iter 10600 : Commit 2.24484 | PPL 8.52 | Recons 0.04301
+2026-05-05 18:57:17,013 INFO Val. Iter 10600 : Recons 0.04846 | Vel 0.01085 | Commit 2.41933 | PPL 7.75 | PCC 0.9498
+2026-05-05 18:57:17,013 INFO   PCC per channel : ch0=0.9546  ch1=0.9396  ch2=0.9551
+2026-05-05 18:57:17,016 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:57:21,384 INFO Train Iter 10700 : Commit 2.25176 | PPL 8.45 | Recons 0.04306
+2026-05-05 18:57:26,184 INFO Val. Iter 10700 : Recons 0.04907 | Vel 0.01086 | Commit 2.37732 | PPL 7.73 | PCC 0.9490
+2026-05-05 18:57:26,185 INFO   PCC per channel : ch0=0.9564  ch1=0.9358  ch2=0.9548
+2026-05-05 18:57:26,187 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:57:30,227 INFO Train Iter 10800 : Commit 2.27158 | PPL 8.45 | Recons 0.04338
+2026-05-05 18:57:35,145 INFO Val. Iter 10800 : Recons 0.04778 | Vel 0.01084 | Commit 2.37561 | PPL 8.19 | PCC 0.9503
+2026-05-05 18:57:35,146 INFO   PCC per channel : ch0=0.9557  ch1=0.9420  ch2=0.9534
+2026-05-05 18:57:35,148 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:57:39,509 INFO Train Iter 10900 : Commit 2.23264 | PPL 8.52 | Recons 0.04275
+2026-05-05 18:57:44,535 INFO Val. Iter 10900 : Recons 0.04874 | Vel 0.01090 | Commit 2.40694 | PPL 7.86 | PCC 0.9494
+2026-05-05 18:57:44,535 INFO   PCC per channel : ch0=0.9556  ch1=0.9404  ch2=0.9522
+2026-05-05 18:57:44,537 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:57:48,594 INFO Train Iter 11000 : Commit 2.24504 | PPL 8.48 | Recons 0.04324
+2026-05-05 18:57:53,443 INFO Val. Iter 11000 : Recons 0.04910 | Vel 0.01088 | Commit 2.33194 | PPL 7.74 | PCC 0.9494
+2026-05-05 18:57:53,443 INFO   PCC per channel : ch0=0.9546  ch1=0.9409  ch2=0.9529
+2026-05-05 18:57:53,445 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:57:57,480 INFO Train Iter 11100 : Commit 2.19456 | PPL 8.48 | Recons 0.04262
+2026-05-05 18:58:02,468 INFO Val. Iter 11100 : Recons 0.04883 | Vel 0.01089 | Commit 2.36980 | PPL 7.67 | PCC 0.9495
+2026-05-05 18:58:02,469 INFO   PCC per channel : ch0=0.9550  ch1=0.9416  ch2=0.9518
+2026-05-05 18:58:02,471 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:58:06,840 INFO Train Iter 11200 : Commit 2.20016 | PPL 8.49 | Recons 0.04275
+2026-05-05 18:58:11,756 INFO Val. Iter 11200 : Recons 0.04776 | Vel 0.01085 | Commit 2.31331 | PPL 7.84 | PCC 0.9505
+2026-05-05 18:58:11,756 INFO   PCC per channel : ch0=0.9571  ch1=0.9416  ch2=0.9529
+2026-05-05 18:58:11,758 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:58:15,807 INFO Train Iter 11300 : Commit 2.17170 | PPL 8.46 | Recons 0.04289
+2026-05-05 18:58:20,644 INFO Val. Iter 11300 : Recons 0.04810 | Vel 0.01087 | Commit 2.34403 | PPL 7.78 | PCC 0.9502
+2026-05-05 18:58:20,644 INFO   PCC per channel : ch0=0.9554  ch1=0.9432  ch2=0.9520
+2026-05-05 18:58:20,646 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:58:25,034 INFO Train Iter 11400 : Commit 2.21948 | PPL 8.47 | Recons 0.04304
+2026-05-05 18:58:29,934 INFO Val. Iter 11400 : Recons 0.04693 | Vel 0.01083 | Commit 2.33626 | PPL 7.86 | PCC 0.9510
+2026-05-05 18:58:29,935 INFO   PCC per channel : ch0=0.9562  ch1=0.9431  ch2=0.9537
+2026-05-05 18:58:29,937 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:58:33,990 INFO Train Iter 11500 : Commit 2.16995 | PPL 8.49 | Recons 0.04243
+2026-05-05 18:58:38,895 INFO Val. Iter 11500 : Recons 0.04830 | Vel 0.01085 | Commit 2.40832 | PPL 7.62 | PCC 0.9499
+2026-05-05 18:58:38,896 INFO   PCC per channel : ch0=0.9548  ch1=0.9417  ch2=0.9531
+2026-05-05 18:58:38,898 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:58:43,268 INFO Train Iter 11600 : Commit 2.19077 | PPL 8.42 | Recons 0.04307
+2026-05-05 18:58:48,214 INFO Val. Iter 11600 : Recons 0.04846 | Vel 0.01086 | Commit 2.40770 | PPL 8.00 | PCC 0.9499
+2026-05-05 18:58:48,214 INFO   PCC per channel : ch0=0.9569  ch1=0.9403  ch2=0.9526
+2026-05-05 18:58:48,217 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:58:52,278 INFO Train Iter 11700 : Commit 2.16661 | PPL 8.49 | Recons 0.04320
+2026-05-05 18:58:57,306 INFO Val. Iter 11700 : Recons 0.04749 | Vel 0.01085 | Commit 2.42541 | PPL 7.90 | PCC 0.9506
+2026-05-05 18:58:57,306 INFO   PCC per channel : ch0=0.9569  ch1=0.9424  ch2=0.9525
+2026-05-05 18:58:57,309 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:59:01,364 INFO Train Iter 11800 : Commit 2.14583 | PPL 8.44 | Recons 0.04268
+2026-05-05 18:59:06,275 INFO Val. Iter 11800 : Recons 0.04763 | Vel 0.01089 | Commit 2.37060 | PPL 7.65 | PCC 0.9506
+2026-05-05 18:59:06,276 INFO   PCC per channel : ch0=0.9544  ch1=0.9429  ch2=0.9545
+2026-05-05 18:59:06,278 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:59:10,652 INFO Train Iter 11900 : Commit 2.14911 | PPL 8.46 | Recons 0.04292
+2026-05-05 18:59:15,741 INFO Val. Iter 11900 : Recons 0.04666 | Vel 0.01085 | Commit 2.22889 | PPL 7.88 | PCC 0.9514
+2026-05-05 18:59:15,742 INFO   PCC per channel : ch0=0.9549  ch1=0.9438  ch2=0.9555
+2026-05-05 18:59:15,744 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:59:19,758 INFO Train Iter 12000 : Commit 2.16829 | PPL 8.45 | Recons 0.04303
+2026-05-05 18:59:24,684 INFO Val. Iter 12000 : Recons 0.04942 | Vel 0.01090 | Commit 2.40413 | PPL 7.66 | PCC 0.9489
+2026-05-05 18:59:24,685 INFO   PCC per channel : ch0=0.9549  ch1=0.9388  ch2=0.9530
+2026-05-05 18:59:24,687 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:59:29,059 INFO Train Iter 12100 : Commit 2.14053 | PPL 8.43 | Recons 0.04272
+2026-05-05 18:59:34,041 INFO Val. Iter 12100 : Recons 0.04630 | Vel 0.01082 | Commit 2.40403 | PPL 7.68 | PCC 0.9518
+2026-05-05 18:59:34,041 INFO   PCC per channel : ch0=0.9565  ch1=0.9431  ch2=0.9558
+2026-05-05 18:59:34,043 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:59:38,067 INFO Train Iter 12200 : Commit 2.14466 | PPL 8.42 | Recons 0.04277
+2026-05-05 18:59:43,084 INFO Val. Iter 12200 : Recons 0.04808 | Vel 0.01083 | Commit 2.36385 | PPL 7.59 | PCC 0.9498
+2026-05-05 18:59:43,084 INFO   PCC per channel : ch0=0.9555  ch1=0.9401  ch2=0.9538
+2026-05-05 18:59:43,087 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:59:47,115 INFO Train Iter 12300 : Commit 2.11692 | PPL 8.34 | Recons 0.04271
+2026-05-05 18:59:52,075 INFO Val. Iter 12300 : Recons 0.04840 | Vel 0.01089 | Commit 2.38112 | PPL 7.75 | PCC 0.9495
+2026-05-05 18:59:52,076 INFO   PCC per channel : ch0=0.9548  ch1=0.9409  ch2=0.9526
+2026-05-05 18:59:52,078 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 18:59:56,459 INFO Train Iter 12400 : Commit 2.12992 | PPL 8.34 | Recons 0.04257
+2026-05-05 19:00:01,400 INFO Val. Iter 12400 : Recons 0.04790 | Vel 0.01082 | Commit 2.26395 | PPL 7.68 | PCC 0.9503
+2026-05-05 19:00:01,401 INFO   PCC per channel : ch0=0.9557  ch1=0.9408  ch2=0.9543
+2026-05-05 19:00:01,403 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:00:05,452 INFO Train Iter 12500 : Commit 2.10906 | PPL 8.33 | Recons 0.04266
+2026-05-05 19:00:10,396 INFO Val. Iter 12500 : Recons 0.04793 | Vel 0.01085 | Commit 2.39284 | PPL 7.74 | PCC 0.9500
+2026-05-05 19:00:10,396 INFO   PCC per channel : ch0=0.9545  ch1=0.9426  ch2=0.9528
+2026-05-05 19:00:10,399 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:00:14,768 INFO Train Iter 12600 : Commit 2.09898 | PPL 8.41 | Recons 0.04216
+2026-05-05 19:00:19,718 INFO Val. Iter 12600 : Recons 0.04728 | Vel 0.01083 | Commit 2.29267 | PPL 7.63 | PCC 0.9509
+2026-05-05 19:00:19,719 INFO   PCC per channel : ch0=0.9540  ch1=0.9435  ch2=0.9552
+2026-05-05 19:00:19,721 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:00:23,752 INFO Train Iter 12700 : Commit 2.08180 | PPL 8.34 | Recons 0.04248
+2026-05-05 19:00:28,690 INFO Val. Iter 12700 : Recons 0.04718 | Vel 0.01080 | Commit 2.19174 | PPL 7.85 | PCC 0.9510
+2026-05-05 19:00:28,691 INFO   PCC per channel : ch0=0.9558  ch1=0.9441  ch2=0.9532
+2026-05-05 19:00:28,693 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:00:32,716 INFO Train Iter 12800 : Commit 2.10083 | PPL 8.32 | Recons 0.04265
+2026-05-05 19:00:37,710 INFO Val. Iter 12800 : Recons 0.04869 | Vel 0.01086 | Commit 2.34260 | PPL 7.53 | PCC 0.9495
+2026-05-05 19:00:37,710 INFO   PCC per channel : ch0=0.9548  ch1=0.9401  ch2=0.9536
+2026-05-05 19:00:37,712 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:00:42,106 INFO Train Iter 12900 : Commit 2.08494 | PPL 8.29 | Recons 0.04240
+2026-05-05 19:00:46,986 INFO Val. Iter 12900 : Recons 0.04855 | Vel 0.01086 | Commit 2.24312 | PPL 7.40 | PCC 0.9494
+2026-05-05 19:00:46,986 INFO   PCC per channel : ch0=0.9548  ch1=0.9388  ch2=0.9547
+2026-05-05 19:00:46,989 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:00:51,044 INFO Train Iter 13000 : Commit 2.09933 | PPL 8.27 | Recons 0.04248
+2026-05-05 19:00:56,059 INFO Val. Iter 13000 : Recons 0.04799 | Vel 0.01083 | Commit 2.16410 | PPL 7.55 | PCC 0.9497
+2026-05-05 19:00:56,059 INFO   PCC per channel : ch0=0.9548  ch1=0.9404  ch2=0.9541
+2026-05-05 19:00:56,062 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:01:00,409 INFO Train Iter 13100 : Commit 2.04204 | PPL 8.34 | Recons 0.04224
+2026-05-05 19:01:05,215 INFO Val. Iter 13100 : Recons 0.04848 | Vel 0.01084 | Commit 2.25731 | PPL 7.59 | PCC 0.9498
+2026-05-05 19:01:05,215 INFO   PCC per channel : ch0=0.9547  ch1=0.9398  ch2=0.9549
+2026-05-05 19:01:05,218 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:01:09,263 INFO Train Iter 13200 : Commit 2.02815 | PPL 8.39 | Recons 0.04194
+2026-05-05 19:01:14,189 INFO Val. Iter 13200 : Recons 0.04869 | Vel 0.01083 | Commit 2.18316 | PPL 7.70 | PCC 0.9498
+2026-05-05 19:01:14,189 INFO   PCC per channel : ch0=0.9560  ch1=0.9398  ch2=0.9536
+2026-05-05 19:01:14,191 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:01:18,213 INFO Train Iter 13300 : Commit 2.03530 | PPL 8.35 | Recons 0.04195
+2026-05-05 19:01:23,140 INFO Val. Iter 13300 : Recons 0.04750 | Vel 0.01085 | Commit 2.11244 | PPL 7.51 | PCC 0.9507
+2026-05-05 19:01:23,141 INFO   PCC per channel : ch0=0.9561  ch1=0.9421  ch2=0.9540
+2026-05-05 19:01:23,143 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:01:27,514 INFO Train Iter 13400 : Commit 2.02852 | PPL 8.29 | Recons 0.04206
+2026-05-05 19:01:32,498 INFO Val. Iter 13400 : Recons 0.04904 | Vel 0.01085 | Commit 2.24736 | PPL 7.73 | PCC 0.9492
+2026-05-05 19:01:32,499 INFO   PCC per channel : ch0=0.9543  ch1=0.9384  ch2=0.9548
+2026-05-05 19:01:32,501 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:01:36,524 INFO Train Iter 13500 : Commit 2.01445 | PPL 8.39 | Recons 0.04178
+2026-05-05 19:01:41,449 INFO Val. Iter 13500 : Recons 0.04799 | Vel 0.01085 | Commit 2.22359 | PPL 7.67 | PCC 0.9499
+2026-05-05 19:01:41,449 INFO   PCC per channel : ch0=0.9551  ch1=0.9397  ch2=0.9548
+2026-05-05 19:01:41,452 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:01:45,849 INFO Train Iter 13600 : Commit 2.04712 | PPL 8.27 | Recons 0.04260
+2026-05-05 19:01:50,716 INFO Val. Iter 13600 : Recons 0.04886 | Vel 0.01088 | Commit 2.31248 | PPL 7.63 | PCC 0.9495
+2026-05-05 19:01:50,717 INFO   PCC per channel : ch0=0.9541  ch1=0.9411  ch2=0.9532
+2026-05-05 19:01:50,719 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:01:54,805 INFO Train Iter 13700 : Commit 2.04947 | PPL 8.24 | Recons 0.04228
+2026-05-05 19:01:59,703 INFO Val. Iter 13700 : Recons 0.04639 | Vel 0.01080 | Commit 2.15498 | PPL 7.72 | PCC 0.9519
+2026-05-05 19:01:59,703 INFO   PCC per channel : ch0=0.9563  ch1=0.9442  ch2=0.9551
+2026-05-05 19:01:59,705 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:02:03,742 INFO Train Iter 13800 : Commit 2.02353 | PPL 8.31 | Recons 0.04230
+2026-05-05 19:02:08,701 INFO Val. Iter 13800 : Recons 0.04723 | Vel 0.01085 | Commit 2.15972 | PPL 7.53 | PCC 0.9509
+2026-05-05 19:02:08,702 INFO   PCC per channel : ch0=0.9545  ch1=0.9436  ch2=0.9545
+2026-05-05 19:02:08,704 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:02:13,111 INFO Train Iter 13900 : Commit 2.01529 | PPL 8.30 | Recons 0.04208
+2026-05-05 19:02:17,988 INFO Val. Iter 13900 : Recons 0.04844 | Vel 0.01085 | Commit 2.19706 | PPL 7.55 | PCC 0.9495
+2026-05-05 19:02:17,988 INFO   PCC per channel : ch0=0.9545  ch1=0.9402  ch2=0.9539
+2026-05-05 19:02:17,991 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:02:22,031 INFO Train Iter 14000 : Commit 2.01817 | PPL 8.21 | Recons 0.04251
+2026-05-05 19:02:26,966 INFO Val. Iter 14000 : Recons 0.04924 | Vel 0.01085 | Commit 2.26358 | PPL 7.63 | PCC 0.9487
+2026-05-05 19:02:26,967 INFO   PCC per channel : ch0=0.9543  ch1=0.9389  ch2=0.9528
+2026-05-05 19:02:26,969 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:02:31,314 INFO Train Iter 14100 : Commit 2.01717 | PPL 8.24 | Recons 0.04210
+2026-05-05 19:02:36,196 INFO Val. Iter 14100 : Recons 0.04922 | Vel 0.01089 | Commit 2.18598 | PPL 7.56 | PCC 0.9490
+2026-05-05 19:02:36,196 INFO   PCC per channel : ch0=0.9542  ch1=0.9386  ch2=0.9542
+2026-05-05 19:02:36,198 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:02:40,221 INFO Train Iter 14200 : Commit 1.99022 | PPL 8.27 | Recons 0.04211
+2026-05-05 19:02:45,050 INFO Val. Iter 14200 : Recons 0.04815 | Vel 0.01088 | Commit 2.10709 | PPL 7.52 | PCC 0.9499
+2026-05-05 19:02:45,051 INFO   PCC per channel : ch0=0.9551  ch1=0.9403  ch2=0.9542
+2026-05-05 19:02:45,053 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:02:49,096 INFO Train Iter 14300 : Commit 2.01260 | PPL 8.26 | Recons 0.04242
+2026-05-05 19:02:53,979 INFO Val. Iter 14300 : Recons 0.04882 | Vel 0.01084 | Commit 2.19516 | PPL 7.75 | PCC 0.9490
+2026-05-05 19:02:53,980 INFO   PCC per channel : ch0=0.9540  ch1=0.9406  ch2=0.9523
+2026-05-05 19:02:53,982 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:02:58,347 INFO Train Iter 14400 : Commit 1.96342 | PPL 8.29 | Recons 0.04184
+2026-05-05 19:03:03,324 INFO Val. Iter 14400 : Recons 0.04786 | Vel 0.01082 | Commit 2.19498 | PPL 7.62 | PCC 0.9504
+2026-05-05 19:03:03,325 INFO   PCC per channel : ch0=0.9553  ch1=0.9414  ch2=0.9546
+2026-05-05 19:03:03,327 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:03:07,344 INFO Train Iter 14500 : Commit 1.99640 | PPL 8.23 | Recons 0.04237
+2026-05-05 19:03:12,114 INFO Val. Iter 14500 : Recons 0.04885 | Vel 0.01091 | Commit 2.16139 | PPL 7.30 | PCC 0.9494
+2026-05-05 19:03:12,114 INFO   PCC per channel : ch0=0.9539  ch1=0.9402  ch2=0.9540
+2026-05-05 19:03:12,117 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:03:16,492 INFO Train Iter 14600 : Commit 1.94668 | PPL 8.26 | Recons 0.04198
+2026-05-05 19:03:21,290 INFO Val. Iter 14600 : Recons 0.04820 | Vel 0.01088 | Commit 2.18460 | PPL 7.55 | PCC 0.9498
+2026-05-05 19:03:21,290 INFO   PCC per channel : ch0=0.9533  ch1=0.9424  ch2=0.9536
+2026-05-05 19:03:21,293 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:03:25,331 INFO Train Iter 14700 : Commit 1.95073 | PPL 8.26 | Recons 0.04197
+2026-05-05 19:03:30,221 INFO Val. Iter 14700 : Recons 0.04911 | Vel 0.01088 | Commit 2.15190 | PPL 7.47 | PCC 0.9492
+2026-05-05 19:03:30,221 INFO   PCC per channel : ch0=0.9537  ch1=0.9401  ch2=0.9537
+2026-05-05 19:03:30,224 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:03:34,316 INFO Train Iter 14800 : Commit 1.94255 | PPL 8.25 | Recons 0.04191
+2026-05-05 19:03:39,236 INFO Val. Iter 14800 : Recons 0.04776 | Vel 0.01084 | Commit 2.10340 | PPL 7.54 | PCC 0.9503
+2026-05-05 19:03:39,236 INFO   PCC per channel : ch0=0.9549  ch1=0.9421  ch2=0.9540
+2026-05-05 19:03:39,238 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:03:43,593 INFO Train Iter 14900 : Commit 1.95950 | PPL 8.22 | Recons 0.04191
+2026-05-05 19:03:48,373 INFO Val. Iter 14900 : Recons 0.04789 | Vel 0.01081 | Commit 2.19279 | PPL 7.71 | PCC 0.9500
+2026-05-05 19:03:48,373 INFO   PCC per channel : ch0=0.9547  ch1=0.9410  ch2=0.9543
+2026-05-05 19:03:48,375 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:03:52,396 INFO Train Iter 15000 : Commit 1.96961 | PPL 8.24 | Recons 0.04187
+2026-05-05 19:03:57,226 INFO Val. Iter 15000 : Recons 0.04841 | Vel 0.01084 | Commit 2.11390 | PPL 7.62 | PCC 0.9494
+2026-05-05 19:03:57,227 INFO   PCC per channel : ch0=0.9546  ch1=0.9406  ch2=0.9530
+2026-05-05 19:03:57,229 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:04:01,569 INFO Train Iter 15100 : Commit 1.97015 | PPL 8.24 | Recons 0.04220
+2026-05-05 19:04:06,448 INFO Val. Iter 15100 : Recons 0.04829 | Vel 0.01086 | Commit 2.17674 | PPL 7.68 | PCC 0.9496
+2026-05-05 19:04:06,449 INFO   PCC per channel : ch0=0.9544  ch1=0.9407  ch2=0.9537
+2026-05-05 19:04:06,451 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:04:10,495 INFO Train Iter 15200 : Commit 1.94612 | PPL 8.21 | Recons 0.04186
+2026-05-05 19:04:15,338 INFO Val. Iter 15200 : Recons 0.04913 | Vel 0.01087 | Commit 2.18753 | PPL 7.47 | PCC 0.9488
+2026-05-05 19:04:15,338 INFO   PCC per channel : ch0=0.9542  ch1=0.9397  ch2=0.9526
+2026-05-05 19:04:15,341 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:04:19,413 INFO Train Iter 15300 : Commit 1.93177 | PPL 8.24 | Recons 0.04187
+2026-05-05 19:04:24,351 INFO Val. Iter 15300 : Recons 0.05035 | Vel 0.01086 | Commit 2.17117 | PPL 7.31 | PCC 0.9475
+2026-05-05 19:04:24,351 INFO   PCC per channel : ch0=0.9524  ch1=0.9378  ch2=0.9524
+2026-05-05 19:04:24,354 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:04:28,710 INFO Train Iter 15400 : Commit 1.94194 | PPL 8.24 | Recons 0.04209
+2026-05-05 19:04:33,669 INFO Val. Iter 15400 : Recons 0.04819 | Vel 0.01088 | Commit 2.12227 | PPL 7.45 | PCC 0.9499
+2026-05-05 19:04:33,669 INFO   PCC per channel : ch0=0.9543  ch1=0.9415  ch2=0.9538
+2026-05-05 19:04:33,672 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:04:37,696 INFO Train Iter 15500 : Commit 1.93209 | PPL 8.19 | Recons 0.04181
+2026-05-05 19:04:42,443 INFO Val. Iter 15500 : Recons 0.04857 | Vel 0.01086 | Commit 2.05636 | PPL 7.39 | PCC 0.9494
+2026-05-05 19:04:42,444 INFO   PCC per channel : ch0=0.9529  ch1=0.9416  ch2=0.9538
+2026-05-05 19:04:42,446 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:04:46,852 INFO Train Iter 15600 : Commit 1.90387 | PPL 8.21 | Recons 0.04148
+2026-05-05 19:04:51,734 INFO Val. Iter 15600 : Recons 0.04791 | Vel 0.01086 | Commit 2.11679 | PPL 7.41 | PCC 0.9504
+2026-05-05 19:04:51,734 INFO   PCC per channel : ch0=0.9540  ch1=0.9426  ch2=0.9546
+2026-05-05 19:04:51,736 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:04:55,791 INFO Train Iter 15700 : Commit 1.91753 | PPL 8.20 | Recons 0.04173
+2026-05-05 19:05:00,732 INFO Val. Iter 15700 : Recons 0.04862 | Vel 0.01085 | Commit 2.20824 | PPL 7.55 | PCC 0.9493
+2026-05-05 19:05:00,732 INFO   PCC per channel : ch0=0.9540  ch1=0.9401  ch2=0.9540
+2026-05-05 19:05:00,735 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:05:05,103 INFO Train Iter 15800 : Commit 1.90385 | PPL 8.23 | Recons 0.04151
+2026-05-05 19:05:09,971 INFO Val. Iter 15800 : Recons 0.04800 | Vel 0.01083 | Commit 2.06816 | PPL 7.56 | PCC 0.9501
+2026-05-05 19:05:09,972 INFO   PCC per channel : ch0=0.9545  ch1=0.9424  ch2=0.9535
+2026-05-05 19:05:09,974 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:05:14,000 INFO Train Iter 15900 : Commit 1.88983 | PPL 8.25 | Recons 0.04124
+2026-05-05 19:05:18,870 INFO Val. Iter 15900 : Recons 0.04856 | Vel 0.01085 | Commit 2.12569 | PPL 7.77 | PCC 0.9497
+2026-05-05 19:05:18,871 INFO   PCC per channel : ch0=0.9553  ch1=0.9420  ch2=0.9518
+2026-05-05 19:05:18,873 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:05:22,931 INFO Train Iter 16000 : Commit 1.87980 | PPL 8.25 | Recons 0.04177
+2026-05-05 19:05:27,782 INFO Val. Iter 16000 : Recons 0.04808 | Vel 0.01084 | Commit 2.04464 | PPL 7.70 | PCC 0.9501
+2026-05-05 19:05:27,782 INFO   PCC per channel : ch0=0.9543  ch1=0.9424  ch2=0.9534
+2026-05-05 19:05:27,784 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:05:32,156 INFO Train Iter 16100 : Commit 1.85820 | PPL 8.22 | Recons 0.04137
+2026-05-05 19:05:37,116 INFO Val. Iter 16100 : Recons 0.04807 | Vel 0.01080 | Commit 2.04325 | PPL 7.62 | PCC 0.9501
+2026-05-05 19:05:37,116 INFO   PCC per channel : ch0=0.9548  ch1=0.9411  ch2=0.9545
+2026-05-05 19:05:37,119 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:05:41,173 INFO Train Iter 16200 : Commit 1.89869 | PPL 8.24 | Recons 0.04163
+2026-05-05 19:05:46,170 INFO Val. Iter 16200 : Recons 0.04850 | Vel 0.01085 | Commit 2.10549 | PPL 7.54 | PCC 0.9495
+2026-05-05 19:05:46,171 INFO   PCC per channel : ch0=0.9534  ch1=0.9420  ch2=0.9532
+2026-05-05 19:05:46,173 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:05:50,569 INFO Train Iter 16300 : Commit 1.92230 | PPL 8.16 | Recons 0.04183
+2026-05-05 19:05:55,433 INFO Val. Iter 16300 : Recons 0.04858 | Vel 0.01086 | Commit 2.11551 | PPL 7.51 | PCC 0.9495
+2026-05-05 19:05:55,433 INFO   PCC per channel : ch0=0.9541  ch1=0.9413  ch2=0.9529
+2026-05-05 19:05:55,435 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:05:59,463 INFO Train Iter 16400 : Commit 1.92084 | PPL 8.22 | Recons 0.04186
+2026-05-05 19:06:04,330 INFO Val. Iter 16400 : Recons 0.04791 | Vel 0.01084 | Commit 2.09234 | PPL 7.56 | PCC 0.9502
+2026-05-05 19:06:04,331 INFO   PCC per channel : ch0=0.9543  ch1=0.9426  ch2=0.9537
+2026-05-05 19:06:04,333 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:06:08,381 INFO Train Iter 16500 : Commit 1.89474 | PPL 8.20 | Recons 0.04175
+2026-05-05 19:06:13,327 INFO Val. Iter 16500 : Recons 0.04896 | Vel 0.01087 | Commit 2.04111 | PPL 7.49 | PCC 0.9491
+2026-05-05 19:06:13,327 INFO   PCC per channel : ch0=0.9541  ch1=0.9394  ch2=0.9540
+2026-05-05 19:06:13,330 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:06:17,706 INFO Train Iter 16600 : Commit 1.86002 | PPL 8.18 | Recons 0.04181
+2026-05-05 19:06:22,702 INFO Val. Iter 16600 : Recons 0.04992 | Vel 0.01087 | Commit 2.08893 | PPL 7.45 | PCC 0.9487
+2026-05-05 19:06:22,703 INFO   PCC per channel : ch0=0.9536  ch1=0.9383  ch2=0.9541
+2026-05-05 19:06:22,705 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:06:26,788 INFO Train Iter 16700 : Commit 1.89809 | PPL 8.18 | Recons 0.04177
+2026-05-05 19:06:31,654 INFO Val. Iter 16700 : Recons 0.04832 | Vel 0.01088 | Commit 2.09128 | PPL 7.41 | PCC 0.9497
+2026-05-05 19:06:31,654 INFO   PCC per channel : ch0=0.9533  ch1=0.9420  ch2=0.9539
+2026-05-05 19:06:31,657 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:06:36,006 INFO Train Iter 16800 : Commit 1.86702 | PPL 8.19 | Recons 0.04167
+2026-05-05 19:06:41,066 INFO Val. Iter 16800 : Recons 0.04875 | Vel 0.01092 | Commit 2.04403 | PPL 7.53 | PCC 0.9492
+2026-05-05 19:06:41,066 INFO   PCC per channel : ch0=0.9528  ch1=0.9419  ch2=0.9529
+2026-05-05 19:06:41,069 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:06:45,160 INFO Train Iter 16900 : Commit 1.85134 | PPL 8.20 | Recons 0.04115
+2026-05-05 19:06:50,025 INFO Val. Iter 16900 : Recons 0.04838 | Vel 0.01087 | Commit 1.99119 | PPL 7.66 | PCC 0.9501
+2026-05-05 19:06:50,025 INFO   PCC per channel : ch0=0.9543  ch1=0.9426  ch2=0.9534
+2026-05-05 19:06:50,028 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:06:54,097 INFO Train Iter 17000 : Commit 1.84430 | PPL 8.21 | Recons 0.04155
+2026-05-05 19:06:59,101 INFO Val. Iter 17000 : Recons 0.04929 | Vel 0.01086 | Commit 2.03637 | PPL 7.52 | PCC 0.9487
+2026-05-05 19:06:59,101 INFO   PCC per channel : ch0=0.9533  ch1=0.9396  ch2=0.9531
+2026-05-05 19:06:59,104 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:07:03,465 INFO Train Iter 17100 : Commit 1.85395 | PPL 8.18 | Recons 0.04135
+2026-05-05 19:07:08,346 INFO Val. Iter 17100 : Recons 0.04915 | Vel 0.01087 | Commit 2.07477 | PPL 7.46 | PCC 0.9488
+2026-05-05 19:07:08,346 INFO   PCC per channel : ch0=0.9519  ch1=0.9408  ch2=0.9538
+2026-05-05 19:07:08,349 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:07:12,383 INFO Train Iter 17200 : Commit 1.86922 | PPL 8.12 | Recons 0.04203
+2026-05-05 19:07:17,186 INFO Val. Iter 17200 : Recons 0.04891 | Vel 0.01086 | Commit 2.09017 | PPL 7.57 | PCC 0.9491
+2026-05-05 19:07:17,186 INFO   PCC per channel : ch0=0.9530  ch1=0.9418  ch2=0.9525
+2026-05-05 19:07:17,189 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:07:21,612 INFO Train Iter 17300 : Commit 1.85683 | PPL 8.16 | Recons 0.04176
+2026-05-05 19:07:26,522 INFO Val. Iter 17300 : Recons 0.04883 | Vel 0.01088 | Commit 2.00990 | PPL 7.39 | PCC 0.9492
+2026-05-05 19:07:26,522 INFO   PCC per channel : ch0=0.9525  ch1=0.9414  ch2=0.9538
+2026-05-05 19:07:26,525 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:07:30,595 INFO Train Iter 17400 : Commit 1.84952 | PPL 8.16 | Recons 0.04126
+2026-05-05 19:07:35,511 INFO Val. Iter 17400 : Recons 0.04878 | Vel 0.01088 | Commit 2.00735 | PPL 7.44 | PCC 0.9491
+2026-05-05 19:07:35,512 INFO   PCC per channel : ch0=0.9534  ch1=0.9414  ch2=0.9526
+2026-05-05 19:07:35,514 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:07:39,578 INFO Train Iter 17500 : Commit 1.84876 | PPL 8.16 | Recons 0.04182
+2026-05-05 19:07:44,461 INFO Val. Iter 17500 : Recons 0.04962 | Vel 0.01087 | Commit 2.02049 | PPL 7.41 | PCC 0.9480
+2026-05-05 19:07:44,461 INFO   PCC per channel : ch0=0.9527  ch1=0.9373  ch2=0.9541
+2026-05-05 19:07:44,464 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:07:48,809 INFO Train Iter 17600 : Commit 1.85350 | PPL 8.23 | Recons 0.04154
+2026-05-05 19:07:53,705 INFO Val. Iter 17600 : Recons 0.04835 | Vel 0.01085 | Commit 1.97993 | PPL 7.52 | PCC 0.9497
+2026-05-05 19:07:53,705 INFO   PCC per channel : ch0=0.9540  ch1=0.9409  ch2=0.9541
+2026-05-05 19:07:53,708 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:07:57,768 INFO Train Iter 17700 : Commit 1.84321 | PPL 8.17 | Recons 0.04132
+2026-05-05 19:08:02,667 INFO Val. Iter 17700 : Recons 0.04803 | Vel 0.01084 | Commit 2.09179 | PPL 7.68 | PCC 0.9502
+2026-05-05 19:08:02,667 INFO   PCC per channel : ch0=0.9552  ch1=0.9410  ch2=0.9543
+2026-05-05 19:08:02,670 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:08:07,060 INFO Train Iter 17800 : Commit 1.82904 | PPL 8.22 | Recons 0.04132
+2026-05-05 19:08:11,859 INFO Val. Iter 17800 : Recons 0.04905 | Vel 0.01087 | Commit 2.15950 | PPL 7.49 | PCC 0.9495
+2026-05-05 19:08:11,859 INFO   PCC per channel : ch0=0.9537  ch1=0.9402  ch2=0.9545
+2026-05-05 19:08:11,861 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:08:15,894 INFO Train Iter 17900 : Commit 1.85650 | PPL 8.17 | Recons 0.04159
+2026-05-05 19:08:20,765 INFO Val. Iter 17900 : Recons 0.04823 | Vel 0.01087 | Commit 2.04233 | PPL 7.62 | PCC 0.9501
+2026-05-05 19:08:20,766 INFO   PCC per channel : ch0=0.9541  ch1=0.9416  ch2=0.9546
+2026-05-05 19:08:20,768 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:08:24,862 INFO Train Iter 18000 : Commit 1.84388 | PPL 8.18 | Recons 0.04144
+2026-05-05 19:08:29,695 INFO Val. Iter 18000 : Recons 0.04806 | Vel 0.01088 | Commit 2.04574 | PPL 7.49 | PCC 0.9500
+2026-05-05 19:08:29,696 INFO   PCC per channel : ch0=0.9530  ch1=0.9416  ch2=0.9554
+2026-05-05 19:08:29,698 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:08:34,060 INFO Train Iter 18100 : Commit 1.83675 | PPL 8.16 | Recons 0.04107
+2026-05-05 19:08:38,935 INFO Val. Iter 18100 : Recons 0.04865 | Vel 0.01086 | Commit 2.01197 | PPL 7.69 | PCC 0.9492
+2026-05-05 19:08:38,935 INFO   PCC per channel : ch0=0.9539  ch1=0.9408  ch2=0.9530
+2026-05-05 19:08:38,938 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:08:42,953 INFO Train Iter 18200 : Commit 1.82679 | PPL 8.14 | Recons 0.04156
+2026-05-05 19:08:47,851 INFO Val. Iter 18200 : Recons 0.04857 | Vel 0.01087 | Commit 2.06307 | PPL 7.50 | PCC 0.9495
+2026-05-05 19:08:47,851 INFO   PCC per channel : ch0=0.9539  ch1=0.9414  ch2=0.9532
+2026-05-05 19:08:47,854 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:08:52,237 INFO Train Iter 18300 : Commit 1.84259 | PPL 8.21 | Recons 0.04142
+2026-05-05 19:08:57,130 INFO Val. Iter 18300 : Recons 0.04849 | Vel 0.01085 | Commit 1.98264 | PPL 7.68 | PCC 0.9495
+2026-05-05 19:08:57,130 INFO   PCC per channel : ch0=0.9545  ch1=0.9412  ch2=0.9529
+2026-05-05 19:08:57,133 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:09:01,201 INFO Train Iter 18400 : Commit 1.81909 | PPL 8.16 | Recons 0.04154
+2026-05-05 19:09:06,110 INFO Val. Iter 18400 : Recons 0.04888 | Vel 0.01087 | Commit 2.10325 | PPL 7.58 | PCC 0.9492
+2026-05-05 19:09:06,110 INFO   PCC per channel : ch0=0.9534  ch1=0.9405  ch2=0.9536
+2026-05-05 19:09:06,113 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:09:10,147 INFO Train Iter 18500 : Commit 1.81523 | PPL 8.16 | Recons 0.04139
+2026-05-05 19:09:15,058 INFO Val. Iter 18500 : Recons 0.04783 | Vel 0.01086 | Commit 1.96799 | PPL 7.47 | PCC 0.9501
+2026-05-05 19:09:15,059 INFO   PCC per channel : ch0=0.9534  ch1=0.9427  ch2=0.9542
+2026-05-05 19:09:15,061 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:09:19,405 INFO Train Iter 18600 : Commit 1.80269 | PPL 8.12 | Recons 0.04128
+2026-05-05 19:09:24,303 INFO Val. Iter 18600 : Recons 0.04823 | Vel 0.01085 | Commit 1.94221 | PPL 7.54 | PCC 0.9499
+2026-05-05 19:09:24,304 INFO   PCC per channel : ch0=0.9538  ch1=0.9420  ch2=0.9538
+2026-05-05 19:09:24,306 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:09:28,372 INFO Train Iter 18700 : Commit 1.81289 | PPL 8.09 | Recons 0.04163
+2026-05-05 19:09:33,277 INFO Val. Iter 18700 : Recons 0.04819 | Vel 0.01088 | Commit 2.07834 | PPL 7.61 | PCC 0.9495
+2026-05-05 19:09:33,277 INFO   PCC per channel : ch0=0.9540  ch1=0.9408  ch2=0.9538
+2026-05-05 19:09:33,279 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:09:37,656 INFO Train Iter 18800 : Commit 1.81726 | PPL 8.11 | Recons 0.04163
+2026-05-05 19:09:42,765 INFO Val. Iter 18800 : Recons 0.04865 | Vel 0.01087 | Commit 2.05768 | PPL 7.46 | PCC 0.9496
+2026-05-05 19:09:42,765 INFO   PCC per channel : ch0=0.9538  ch1=0.9413  ch2=0.9536
+2026-05-05 19:09:42,767 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:09:46,831 INFO Train Iter 18900 : Commit 1.82209 | PPL 8.13 | Recons 0.04145
+2026-05-05 19:09:51,886 INFO Val. Iter 18900 : Recons 0.04826 | Vel 0.01087 | Commit 2.08018 | PPL 7.52 | PCC 0.9496
+2026-05-05 19:09:51,886 INFO   PCC per channel : ch0=0.9541  ch1=0.9409  ch2=0.9539
+2026-05-05 19:09:51,888 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:09:55,958 INFO Train Iter 19000 : Commit 1.83063 | PPL 8.16 | Recons 0.04168
+2026-05-05 19:10:00,740 INFO Val. Iter 19000 : Recons 0.04884 | Vel 0.01085 | Commit 2.09730 | PPL 7.46 | PCC 0.9491
+2026-05-05 19:10:00,741 INFO   PCC per channel : ch0=0.9532  ch1=0.9411  ch2=0.9530
+2026-05-05 19:10:00,743 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:10:05,097 INFO Train Iter 19100 : Commit 1.84064 | PPL 8.05 | Recons 0.04188
+2026-05-05 19:10:09,885 INFO Val. Iter 19100 : Recons 0.04792 | Vel 0.01085 | Commit 2.02702 | PPL 7.48 | PCC 0.9504
+2026-05-05 19:10:09,886 INFO   PCC per channel : ch0=0.9531  ch1=0.9431  ch2=0.9550
+2026-05-05 19:10:09,888 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:10:13,902 INFO Train Iter 19200 : Commit 1.80146 | PPL 8.13 | Recons 0.04129
+2026-05-05 19:10:18,819 INFO Val. Iter 19200 : Recons 0.04801 | Vel 0.01083 | Commit 1.98058 | PPL 7.55 | PCC 0.9501
+2026-05-05 19:10:18,819 INFO   PCC per channel : ch0=0.9540  ch1=0.9423  ch2=0.9540
+2026-05-05 19:10:18,822 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:10:23,216 INFO Train Iter 19300 : Commit 1.80296 | PPL 8.10 | Recons 0.04150
+2026-05-05 19:10:28,232 INFO Val. Iter 19300 : Recons 0.04905 | Vel 0.01088 | Commit 1.92416 | PPL 7.44 | PCC 0.9488
+2026-05-05 19:10:28,232 INFO   PCC per channel : ch0=0.9526  ch1=0.9402  ch2=0.9537
+2026-05-05 19:10:28,235 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:10:32,296 INFO Train Iter 19400 : Commit 1.82069 | PPL 8.06 | Recons 0.04170
+2026-05-05 19:10:37,187 INFO Val. Iter 19400 : Recons 0.04821 | Vel 0.01087 | Commit 1.94688 | PPL 7.47 | PCC 0.9498
+2026-05-05 19:10:37,188 INFO   PCC per channel : ch0=0.9535  ch1=0.9420  ch2=0.9538
+2026-05-05 19:10:37,190 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:10:41,239 INFO Train Iter 19500 : Commit 1.79330 | PPL 8.14 | Recons 0.04160
+2026-05-05 19:10:46,205 INFO Val. Iter 19500 : Recons 0.04899 | Vel 0.01090 | Commit 1.98510 | PPL 7.39 | PCC 0.9493
+2026-05-05 19:10:46,206 INFO   PCC per channel : ch0=0.9531  ch1=0.9416  ch2=0.9532
+2026-05-05 19:10:46,208 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:10:50,539 INFO Train Iter 19600 : Commit 1.79507 | PPL 8.10 | Recons 0.04118
+2026-05-05 19:10:55,597 INFO Val. Iter 19600 : Recons 0.04938 | Vel 0.01090 | Commit 2.07036 | PPL 7.39 | PCC 0.9489
+2026-05-05 19:10:55,598 INFO   PCC per channel : ch0=0.9531  ch1=0.9404  ch2=0.9532
+2026-05-05 19:10:55,600 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:10:59,666 INFO Train Iter 19700 : Commit 1.78898 | PPL 8.10 | Recons 0.04147
+2026-05-05 19:11:04,532 INFO Val. Iter 19700 : Recons 0.04964 | Vel 0.01085 | Commit 1.93672 | PPL 7.43 | PCC 0.9483
+2026-05-05 19:11:04,533 INFO   PCC per channel : ch0=0.9528  ch1=0.9391  ch2=0.9531
+2026-05-05 19:11:04,535 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:11:08,927 INFO Train Iter 19800 : Commit 1.78973 | PPL 8.07 | Recons 0.04163
+2026-05-05 19:11:13,886 INFO Val. Iter 19800 : Recons 0.04881 | Vel 0.01088 | Commit 1.96941 | PPL 7.41 | PCC 0.9494
+2026-05-05 19:11:13,886 INFO   PCC per channel : ch0=0.9534  ch1=0.9399  ch2=0.9549
+2026-05-05 19:11:13,888 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:11:17,957 INFO Train Iter 19900 : Commit 1.79501 | PPL 8.10 | Recons 0.04127
+2026-05-05 19:11:22,820 INFO Val. Iter 19900 : Recons 0.04889 | Vel 0.01091 | Commit 2.02053 | PPL 7.41 | PCC 0.9489
+2026-05-05 19:11:22,820 INFO   PCC per channel : ch0=0.9522  ch1=0.9408  ch2=0.9538
+2026-05-05 19:11:22,823 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:11:27,166 INFO Train Iter 20000 : Commit 1.78633 | PPL 8.12 | Recons 0.04156
+2026-05-05 19:11:32,080 INFO Val. Iter 20000 : Recons 0.04875 | Vel 0.01088 | Commit 1.96195 | PPL 7.48 | PCC 0.9493
+2026-05-05 19:11:32,081 INFO   PCC per channel : ch0=0.9536  ch1=0.9411  ch2=0.9530
+2026-05-05 19:11:32,083 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:11:36,161 INFO Train Iter 20100 : Commit 1.78556 | PPL 8.08 | Recons 0.04135
+2026-05-05 19:11:40,942 INFO Val. Iter 20100 : Recons 0.04857 | Vel 0.01088 | Commit 2.01963 | PPL 7.40 | PCC 0.9495
+2026-05-05 19:11:40,942 INFO   PCC per channel : ch0=0.9524  ch1=0.9420  ch2=0.9540
+2026-05-05 19:11:40,945 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:11:44,993 INFO Train Iter 20200 : Commit 1.78745 | PPL 8.07 | Recons 0.04161
+2026-05-05 19:11:49,975 INFO Val. Iter 20200 : Recons 0.04911 | Vel 0.01085 | Commit 1.93704 | PPL 7.44 | PCC 0.9491
+2026-05-05 19:11:49,976 INFO   PCC per channel : ch0=0.9535  ch1=0.9405  ch2=0.9534
+2026-05-05 19:11:49,978 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:11:54,362 INFO Train Iter 20300 : Commit 1.80866 | PPL 8.06 | Recons 0.04153
+2026-05-05 19:11:59,246 INFO Val. Iter 20300 : Recons 0.04933 | Vel 0.01088 | Commit 2.00495 | PPL 7.44 | PCC 0.9492
+2026-05-05 19:11:59,247 INFO   PCC per channel : ch0=0.9527  ch1=0.9413  ch2=0.9537
+2026-05-05 19:11:59,249 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:12:03,300 INFO Train Iter 20400 : Commit 1.82775 | PPL 8.00 | Recons 0.04198
+2026-05-05 19:12:08,121 INFO Val. Iter 20400 : Recons 0.04911 | Vel 0.01088 | Commit 1.89575 | PPL 7.44 | PCC 0.9490
+2026-05-05 19:12:08,122 INFO   PCC per channel : ch0=0.9531  ch1=0.9395  ch2=0.9544
+2026-05-05 19:12:08,124 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:12:12,516 INFO Train Iter 20500 : Commit 1.80885 | PPL 8.04 | Recons 0.04176
+2026-05-05 19:12:17,436 INFO Val. Iter 20500 : Recons 0.04940 | Vel 0.01089 | Commit 1.96480 | PPL 7.32 | PCC 0.9485
+2026-05-05 19:12:17,437 INFO   PCC per channel : ch0=0.9516  ch1=0.9404  ch2=0.9534
+2026-05-05 19:12:17,439 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:12:21,516 INFO Train Iter 20600 : Commit 1.78600 | PPL 8.10 | Recons 0.04143
+2026-05-05 19:12:26,425 INFO Val. Iter 20600 : Recons 0.04910 | Vel 0.01090 | Commit 1.92361 | PPL 7.35 | PCC 0.9489
+2026-05-05 19:12:26,425 INFO   PCC per channel : ch0=0.9523  ch1=0.9411  ch2=0.9534
+2026-05-05 19:12:26,428 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:12:30,442 INFO Train Iter 20700 : Commit 1.78768 | PPL 8.06 | Recons 0.04162
+2026-05-05 19:12:35,287 INFO Val. Iter 20700 : Recons 0.04992 | Vel 0.01091 | Commit 1.93841 | PPL 7.47 | PCC 0.9479
+2026-05-05 19:12:35,288 INFO   PCC per channel : ch0=0.9528  ch1=0.9379  ch2=0.9530
+2026-05-05 19:12:35,290 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:12:39,673 INFO Train Iter 20800 : Commit 1.78030 | PPL 8.04 | Recons 0.04136
+2026-05-05 19:12:44,623 INFO Val. Iter 20800 : Recons 0.04924 | Vel 0.01088 | Commit 1.95821 | PPL 7.53 | PCC 0.9487
+2026-05-05 19:12:44,623 INFO   PCC per channel : ch0=0.9532  ch1=0.9391  ch2=0.9539
+2026-05-05 19:12:44,626 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:12:48,697 INFO Train Iter 20900 : Commit 1.79243 | PPL 8.02 | Recons 0.04170
+2026-05-05 19:12:53,692 INFO Val. Iter 20900 : Recons 0.04882 | Vel 0.01087 | Commit 1.97263 | PPL 7.45 | PCC 0.9496
+2026-05-05 19:12:53,692 INFO   PCC per channel : ch0=0.9538  ch1=0.9407  ch2=0.9544
+2026-05-05 19:12:53,695 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:12:58,039 INFO Train Iter 21000 : Commit 1.79061 | PPL 8.04 | Recons 0.04209
+2026-05-05 19:13:02,970 INFO Val. Iter 21000 : Recons 0.04796 | Vel 0.01087 | Commit 1.92571 | PPL 7.54 | PCC 0.9501
+2026-05-05 19:13:02,970 INFO   PCC per channel : ch0=0.9528  ch1=0.9423  ch2=0.9551
+2026-05-05 19:13:02,972 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:13:07,027 INFO Train Iter 21100 : Commit 1.75236 | PPL 8.10 | Recons 0.04095
+2026-05-05 19:13:11,949 INFO Val. Iter 21100 : Recons 0.04885 | Vel 0.01092 | Commit 1.92876 | PPL 7.55 | PCC 0.9490
+2026-05-05 19:13:11,949 INFO   PCC per channel : ch0=0.9537  ch1=0.9404  ch2=0.9528
+2026-05-05 19:13:11,952 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:13:16,023 INFO Train Iter 21200 : Commit 1.77371 | PPL 8.05 | Recons 0.04161
+2026-05-05 19:13:20,875 INFO Val. Iter 21200 : Recons 0.04961 | Vel 0.01092 | Commit 1.86942 | PPL 7.43 | PCC 0.9486
+2026-05-05 19:13:20,875 INFO   PCC per channel : ch0=0.9526  ch1=0.9404  ch2=0.9528
+2026-05-05 19:13:20,877 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:13:25,239 INFO Train Iter 21300 : Commit 1.76901 | PPL 8.03 | Recons 0.04141
+2026-05-05 19:13:30,241 INFO Val. Iter 21300 : Recons 0.04917 | Vel 0.01089 | Commit 1.90505 | PPL 7.40 | PCC 0.9487
+2026-05-05 19:13:30,241 INFO   PCC per channel : ch0=0.9529  ch1=0.9399  ch2=0.9534
+2026-05-05 19:13:30,244 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:13:34,315 INFO Train Iter 21400 : Commit 1.78962 | PPL 7.99 | Recons 0.04212
+2026-05-05 19:13:39,290 INFO Val. Iter 21400 : Recons 0.04924 | Vel 0.01088 | Commit 1.91013 | PPL 7.50 | PCC 0.9489
+2026-05-05 19:13:39,290 INFO   PCC per channel : ch0=0.9533  ch1=0.9387  ch2=0.9547
+2026-05-05 19:13:39,293 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:13:43,659 INFO Train Iter 21500 : Commit 1.80835 | PPL 8.00 | Recons 0.04201
+2026-05-05 19:13:48,643 INFO Val. Iter 21500 : Recons 0.04994 | Vel 0.01089 | Commit 1.98890 | PPL 7.41 | PCC 0.9479
+2026-05-05 19:13:48,643 INFO   PCC per channel : ch0=0.9516  ch1=0.9390  ch2=0.9531
+2026-05-05 19:13:48,645 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:13:52,707 INFO Train Iter 21600 : Commit 1.77271 | PPL 8.03 | Recons 0.04155
+2026-05-05 19:13:57,447 INFO Val. Iter 21600 : Recons 0.05005 | Vel 0.01088 | Commit 2.01001 | PPL 7.33 | PCC 0.9482
+2026-05-05 19:13:57,448 INFO   PCC per channel : ch0=0.9521  ch1=0.9391  ch2=0.9533
+2026-05-05 19:13:57,450 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:14:01,541 INFO Train Iter 21700 : Commit 1.75862 | PPL 8.01 | Recons 0.04167
+2026-05-05 19:14:06,504 INFO Val. Iter 21700 : Recons 0.04929 | Vel 0.01089 | Commit 1.97660 | PPL 7.49 | PCC 0.9486
+2026-05-05 19:14:06,504 INFO   PCC per channel : ch0=0.9525  ch1=0.9397  ch2=0.9536
+2026-05-05 19:14:06,506 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:14:10,903 INFO Train Iter 21800 : Commit 1.76285 | PPL 8.01 | Recons 0.04141
+2026-05-05 19:14:15,767 INFO Val. Iter 21800 : Recons 0.05031 | Vel 0.01092 | Commit 1.95031 | PPL 7.40 | PCC 0.9479
+2026-05-05 19:14:15,767 INFO   PCC per channel : ch0=0.9518  ch1=0.9385  ch2=0.9534
+2026-05-05 19:14:15,769 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:14:19,840 INFO Train Iter 21900 : Commit 1.74242 | PPL 8.05 | Recons 0.04129
+2026-05-05 19:14:24,858 INFO Val. Iter 21900 : Recons 0.04955 | Vel 0.01087 | Commit 1.94368 | PPL 7.50 | PCC 0.9483
+2026-05-05 19:14:24,859 INFO   PCC per channel : ch0=0.9529  ch1=0.9387  ch2=0.9534
+2026-05-05 19:14:24,861 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:14:29,235 INFO Train Iter 22000 : Commit 1.74206 | PPL 8.04 | Recons 0.04131
+2026-05-05 19:14:34,108 INFO Val. Iter 22000 : Recons 0.04866 | Vel 0.01085 | Commit 1.92902 | PPL 7.61 | PCC 0.9493
+2026-05-05 19:14:34,109 INFO   PCC per channel : ch0=0.9541  ch1=0.9394  ch2=0.9545
+2026-05-05 19:14:34,111 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:14:38,155 INFO Train Iter 22100 : Commit 1.74330 | PPL 8.04 | Recons 0.04128
+2026-05-05 19:14:43,054 INFO Val. Iter 22100 : Recons 0.04936 | Vel 0.01091 | Commit 1.98988 | PPL 7.49 | PCC 0.9484
+2026-05-05 19:14:43,054 INFO   PCC per channel : ch0=0.9523  ch1=0.9390  ch2=0.9540
+2026-05-05 19:14:43,057 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:14:47,150 INFO Train Iter 22200 : Commit 1.74738 | PPL 8.05 | Recons 0.04142
+2026-05-05 19:14:52,138 INFO Val. Iter 22200 : Recons 0.04947 | Vel 0.01089 | Commit 1.91147 | PPL 7.43 | PCC 0.9484
+2026-05-05 19:14:52,138 INFO   PCC per channel : ch0=0.9531  ch1=0.9391  ch2=0.9529
+2026-05-05 19:14:52,141 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:14:56,546 INFO Train Iter 22300 : Commit 1.72686 | PPL 8.09 | Recons 0.04106
+2026-05-05 19:15:01,532 INFO Val. Iter 22300 : Recons 0.04994 | Vel 0.01090 | Commit 1.98436 | PPL 7.44 | PCC 0.9483
+2026-05-05 19:15:01,532 INFO   PCC per channel : ch0=0.9530  ch1=0.9382  ch2=0.9537
+2026-05-05 19:15:01,535 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:15:05,605 INFO Train Iter 22400 : Commit 1.73622 | PPL 8.08 | Recons 0.04102
+2026-05-05 19:15:10,589 INFO Val. Iter 22400 : Recons 0.04880 | Vel 0.01090 | Commit 1.94406 | PPL 7.50 | PCC 0.9491
+2026-05-05 19:15:10,589 INFO   PCC per channel : ch0=0.9525  ch1=0.9405  ch2=0.9543
+2026-05-05 19:15:10,591 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:15:14,988 INFO Train Iter 22500 : Commit 1.74225 | PPL 8.09 | Recons 0.04129
+2026-05-05 19:15:19,917 INFO Val. Iter 22500 : Recons 0.05007 | Vel 0.01091 | Commit 1.94247 | PPL 7.49 | PCC 0.9477
+2026-05-05 19:15:19,917 INFO   PCC per channel : ch0=0.9515  ch1=0.9383  ch2=0.9534
+2026-05-05 19:15:19,919 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:15:23,950 INFO Train Iter 22600 : Commit 1.73527 | PPL 8.03 | Recons 0.04107
+2026-05-05 19:15:28,842 INFO Val. Iter 22600 : Recons 0.05011 | Vel 0.01092 | Commit 1.94725 | PPL 7.45 | PCC 0.9478
+2026-05-05 19:15:28,842 INFO   PCC per channel : ch0=0.9507  ch1=0.9395  ch2=0.9531
+2026-05-05 19:15:28,844 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:15:32,893 INFO Train Iter 22700 : Commit 1.74842 | PPL 8.01 | Recons 0.04146
+2026-05-05 19:15:37,801 INFO Val. Iter 22700 : Recons 0.05070 | Vel 0.01086 | Commit 1.91982 | PPL 7.39 | PCC 0.9475
+2026-05-05 19:15:37,801 INFO   PCC per channel : ch0=0.9524  ch1=0.9368  ch2=0.9534
+2026-05-05 19:15:37,804 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:15:42,174 INFO Train Iter 22800 : Commit 1.72276 | PPL 8.02 | Recons 0.04144
+2026-05-05 19:15:47,017 INFO Val. Iter 22800 : Recons 0.05006 | Vel 0.01091 | Commit 1.99134 | PPL 7.40 | PCC 0.9478
+2026-05-05 19:15:47,017 INFO   PCC per channel : ch0=0.9517  ch1=0.9381  ch2=0.9537
+2026-05-05 19:15:47,019 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:15:51,065 INFO Train Iter 22900 : Commit 1.72132 | PPL 8.01 | Recons 0.04124
+2026-05-05 19:15:55,900 INFO Val. Iter 22900 : Recons 0.04909 | Vel 0.01088 | Commit 1.86482 | PPL 7.51 | PCC 0.9489
+2026-05-05 19:15:55,900 INFO   PCC per channel : ch0=0.9527  ch1=0.9415  ch2=0.9525
+2026-05-05 19:15:55,903 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:16:00,266 INFO Train Iter 23000 : Commit 1.73598 | PPL 8.03 | Recons 0.04125
+2026-05-05 19:16:05,262 INFO Val. Iter 23000 : Recons 0.04941 | Vel 0.01089 | Commit 1.87644 | PPL 7.53 | PCC 0.9486
+2026-05-05 19:16:05,262 INFO   PCC per channel : ch0=0.9527  ch1=0.9406  ch2=0.9526
+2026-05-05 19:16:05,264 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:16:09,332 INFO Train Iter 23100 : Commit 1.70903 | PPL 8.02 | Recons 0.04095
+2026-05-05 19:16:14,251 INFO Val. Iter 23100 : Recons 0.04915 | Vel 0.01086 | Commit 1.91220 | PPL 7.58 | PCC 0.9490
+2026-05-05 19:16:14,251 INFO   PCC per channel : ch0=0.9542  ch1=0.9391  ch2=0.9536
+2026-05-05 19:16:14,254 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:16:18,281 INFO Train Iter 23200 : Commit 1.70405 | PPL 8.03 | Recons 0.04134
+2026-05-05 19:16:23,199 INFO Val. Iter 23200 : Recons 0.04958 | Vel 0.01092 | Commit 1.94482 | PPL 7.46 | PCC 0.9483
+2026-05-05 19:16:23,199 INFO   PCC per channel : ch0=0.9523  ch1=0.9388  ch2=0.9538
+2026-05-05 19:16:23,202 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:16:27,605 INFO Train Iter 23300 : Commit 1.71376 | PPL 8.04 | Recons 0.04109
+2026-05-05 19:16:32,430 INFO Val. Iter 23300 : Recons 0.04937 | Vel 0.01089 | Commit 1.94440 | PPL 7.43 | PCC 0.9486
+2026-05-05 19:16:32,431 INFO   PCC per channel : ch0=0.9528  ch1=0.9394  ch2=0.9536
+2026-05-05 19:16:32,434 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:16:36,489 INFO Train Iter 23400 : Commit 1.70964 | PPL 8.06 | Recons 0.04109
+2026-05-05 19:16:41,435 INFO Val. Iter 23400 : Recons 0.05035 | Vel 0.01091 | Commit 1.89704 | PPL 7.38 | PCC 0.9474
+2026-05-05 19:16:41,435 INFO   PCC per channel : ch0=0.9500  ch1=0.9389  ch2=0.9532
+2026-05-05 19:16:41,437 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:16:45,795 INFO Train Iter 23500 : Commit 1.69699 | PPL 8.09 | Recons 0.04083
+2026-05-05 19:16:50,775 INFO Val. Iter 23500 : Recons 0.04840 | Vel 0.01088 | Commit 1.91542 | PPL 7.63 | PCC 0.9494
+2026-05-05 19:16:50,775 INFO   PCC per channel : ch0=0.9536  ch1=0.9404  ch2=0.9543
+2026-05-05 19:16:50,778 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:16:54,819 INFO Train Iter 23600 : Commit 1.69085 | PPL 8.07 | Recons 0.04071
+2026-05-05 19:16:59,749 INFO Val. Iter 23600 : Recons 0.04940 | Vel 0.01094 | Commit 1.87950 | PPL 7.52 | PCC 0.9486
+2026-05-05 19:16:59,749 INFO   PCC per channel : ch0=0.9515  ch1=0.9402  ch2=0.9540
+2026-05-05 19:16:59,751 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:17:03,813 INFO Train Iter 23700 : Commit 1.71275 | PPL 8.09 | Recons 0.04111
+2026-05-05 19:17:08,726 INFO Val. Iter 23700 : Recons 0.04967 | Vel 0.01088 | Commit 1.92847 | PPL 7.39 | PCC 0.9484
+2026-05-05 19:17:08,726 INFO   PCC per channel : ch0=0.9523  ch1=0.9400  ch2=0.9528
+2026-05-05 19:17:08,729 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:17:13,078 INFO Train Iter 23800 : Commit 1.69606 | PPL 8.02 | Recons 0.04082
+2026-05-05 19:17:18,051 INFO Val. Iter 23800 : Recons 0.05011 | Vel 0.01095 | Commit 1.86091 | PPL 7.42 | PCC 0.9480
+2026-05-05 19:17:18,051 INFO   PCC per channel : ch0=0.9518  ch1=0.9396  ch2=0.9528
+2026-05-05 19:17:18,054 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:17:22,121 INFO Train Iter 23900 : Commit 1.69727 | PPL 7.99 | Recons 0.04112
+2026-05-05 19:17:26,950 INFO Val. Iter 23900 : Recons 0.04876 | Vel 0.01090 | Commit 1.87770 | PPL 7.68 | PCC 0.9492
+2026-05-05 19:17:26,950 INFO   PCC per channel : ch0=0.9530  ch1=0.9410  ch2=0.9537
+2026-05-05 19:17:26,953 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:17:31,363 INFO Train Iter 24000 : Commit 1.72609 | PPL 8.04 | Recons 0.04123
+2026-05-05 19:17:36,371 INFO Val. Iter 24000 : Recons 0.04930 | Vel 0.01091 | Commit 1.91386 | PPL 7.50 | PCC 0.9489
+2026-05-05 19:17:36,371 INFO   PCC per channel : ch0=0.9542  ch1=0.9390  ch2=0.9534
+2026-05-05 19:17:36,374 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:17:40,441 INFO Train Iter 24100 : Commit 1.67582 | PPL 8.03 | Recons 0.04056
+2026-05-05 19:17:45,304 INFO Val. Iter 24100 : Recons 0.04940 | Vel 0.01089 | Commit 1.94680 | PPL 7.49 | PCC 0.9490
+2026-05-05 19:17:45,305 INFO   PCC per channel : ch0=0.9522  ch1=0.9411  ch2=0.9535
+2026-05-05 19:17:45,307 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:17:49,666 INFO Train Iter 24200 : Commit 1.69483 | PPL 8.04 | Recons 0.04086
+2026-05-05 19:17:54,486 INFO Val. Iter 24200 : Recons 0.04985 | Vel 0.01094 | Commit 1.93206 | PPL 7.52 | PCC 0.9480
+2026-05-05 19:17:54,487 INFO   PCC per channel : ch0=0.9527  ch1=0.9390  ch2=0.9522
+2026-05-05 19:17:54,490 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:17:58,533 INFO Train Iter 24300 : Commit 1.68906 | PPL 8.05 | Recons 0.04055
+2026-05-05 19:18:03,399 INFO Val. Iter 24300 : Recons 0.04931 | Vel 0.01093 | Commit 1.91609 | PPL 7.47 | PCC 0.9486
+2026-05-05 19:18:03,399 INFO   PCC per channel : ch0=0.9529  ch1=0.9397  ch2=0.9532
+2026-05-05 19:18:03,402 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:18:07,470 INFO Train Iter 24400 : Commit 1.69484 | PPL 8.10 | Recons 0.04077
+2026-05-05 19:18:12,308 INFO Val. Iter 24400 : Recons 0.04980 | Vel 0.01093 | Commit 1.93301 | PPL 7.56 | PCC 0.9480
+2026-05-05 19:18:12,308 INFO   PCC per channel : ch0=0.9524  ch1=0.9390  ch2=0.9525
+2026-05-05 19:18:12,311 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:18:16,681 INFO Train Iter 24500 : Commit 1.71631 | PPL 8.10 | Recons 0.04109
+2026-05-05 19:18:21,551 INFO Val. Iter 24500 : Recons 0.05002 | Vel 0.01091 | Commit 1.96546 | PPL 7.48 | PCC 0.9477
+2026-05-05 19:18:21,552 INFO   PCC per channel : ch0=0.9528  ch1=0.9380  ch2=0.9523
+2026-05-05 19:18:21,554 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:18:25,599 INFO Train Iter 24600 : Commit 1.68701 | PPL 8.08 | Recons 0.04064
+2026-05-05 19:18:30,523 INFO Val. Iter 24600 : Recons 0.04950 | Vel 0.01092 | Commit 1.90179 | PPL 7.62 | PCC 0.9483
+2026-05-05 19:18:30,523 INFO   PCC per channel : ch0=0.9519  ch1=0.9407  ch2=0.9522
+2026-05-05 19:18:30,525 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:18:34,932 INFO Train Iter 24700 : Commit 1.69836 | PPL 8.00 | Recons 0.04081
+2026-05-05 19:18:39,867 INFO Val. Iter 24700 : Recons 0.04863 | Vel 0.01090 | Commit 1.82447 | PPL 7.50 | PCC 0.9495
+2026-05-05 19:18:39,868 INFO   PCC per channel : ch0=0.9525  ch1=0.9430  ch2=0.9530
+2026-05-05 19:18:39,870 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:18:43,888 INFO Train Iter 24800 : Commit 1.66171 | PPL 8.03 | Recons 0.04053
+2026-05-05 19:18:48,816 INFO Val. Iter 24800 : Recons 0.04971 | Vel 0.01096 | Commit 1.89980 | PPL 7.36 | PCC 0.9483
+2026-05-05 19:18:48,817 INFO   PCC per channel : ch0=0.9520  ch1=0.9402  ch2=0.9527
+2026-05-05 19:18:48,819 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:18:52,891 INFO Train Iter 24900 : Commit 1.69410 | PPL 8.04 | Recons 0.04106
+2026-05-05 19:18:57,723 INFO Val. Iter 24900 : Recons 0.04919 | Vel 0.01092 | Commit 1.93372 | PPL 7.51 | PCC 0.9489
+2026-05-05 19:18:57,724 INFO   PCC per channel : ch0=0.9532  ch1=0.9410  ch2=0.9525
+2026-05-05 19:18:57,726 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:19:02,108 INFO Train Iter 25000 : Commit 1.69409 | PPL 8.03 | Recons 0.04101
+2026-05-05 19:19:06,875 INFO Val. Iter 25000 : Recons 0.04989 | Vel 0.01091 | Commit 1.95761 | PPL 7.63 | PCC 0.9481
+2026-05-05 19:19:06,876 INFO   PCC per channel : ch0=0.9521  ch1=0.9396  ch2=0.9526
+2026-05-05 19:19:06,878 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:19:10,917 INFO Train Iter 25100 : Commit 1.70158 | PPL 8.07 | Recons 0.04098
+2026-05-05 19:19:15,672 INFO Val. Iter 25100 : Recons 0.04921 | Vel 0.01093 | Commit 1.92324 | PPL 7.55 | PCC 0.9487
+2026-05-05 19:19:15,672 INFO   PCC per channel : ch0=0.9523  ch1=0.9411  ch2=0.9529
+2026-05-05 19:19:15,674 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:19:20,407 INFO Train Iter 25200 : Commit 1.69265 | PPL 8.01 | Recons 0.04080
+2026-05-05 19:19:25,338 INFO Val. Iter 25200 : Recons 0.05056 | Vel 0.01096 | Commit 1.97498 | PPL 7.44 | PCC 0.9476
+2026-05-05 19:19:25,338 INFO   PCC per channel : ch0=0.9512  ch1=0.9399  ch2=0.9516
+2026-05-05 19:19:25,341 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:19:29,444 INFO Train Iter 25300 : Commit 1.67608 | PPL 8.07 | Recons 0.04042
+2026-05-05 19:19:34,292 INFO Val. Iter 25300 : Recons 0.04992 | Vel 0.01095 | Commit 1.93039 | PPL 7.46 | PCC 0.9481
+2026-05-05 19:19:34,292 INFO   PCC per channel : ch0=0.9514  ch1=0.9397  ch2=0.9531
+2026-05-05 19:19:34,295 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:19:38,360 INFO Train Iter 25400 : Commit 1.68169 | PPL 8.06 | Recons 0.04078
+2026-05-05 19:19:43,162 INFO Val. Iter 25400 : Recons 0.04946 | Vel 0.01089 | Commit 1.96575 | PPL 7.54 | PCC 0.9486
+2026-05-05 19:19:43,162 INFO   PCC per channel : ch0=0.9531  ch1=0.9392  ch2=0.9535
+2026-05-05 19:19:43,165 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:19:47,529 INFO Train Iter 25500 : Commit 1.68210 | PPL 8.01 | Recons 0.04046
+2026-05-05 19:19:52,540 INFO Val. Iter 25500 : Recons 0.05060 | Vel 0.01092 | Commit 1.97711 | PPL 7.48 | PCC 0.9473
+2026-05-05 19:19:52,540 INFO   PCC per channel : ch0=0.9521  ch1=0.9370  ch2=0.9528
+2026-05-05 19:19:52,543 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:19:56,576 INFO Train Iter 25600 : Commit 1.70853 | PPL 8.06 | Recons 0.04103
+2026-05-05 19:20:01,373 INFO Val. Iter 25600 : Recons 0.04977 | Vel 0.01091 | Commit 2.03510 | PPL 7.62 | PCC 0.9480
+2026-05-05 19:20:01,374 INFO   PCC per channel : ch0=0.9521  ch1=0.9390  ch2=0.9530
+2026-05-05 19:20:01,376 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:20:05,756 INFO Train Iter 25700 : Commit 1.69045 | PPL 8.07 | Recons 0.04071
+2026-05-05 19:20:10,771 INFO Val. Iter 25700 : Recons 0.05008 | Vel 0.01094 | Commit 1.96699 | PPL 7.54 | PCC 0.9477
+2026-05-05 19:20:10,772 INFO   PCC per channel : ch0=0.9512  ch1=0.9386  ch2=0.9534
+2026-05-05 19:20:10,774 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:20:14,823 INFO Train Iter 25800 : Commit 1.68065 | PPL 8.00 | Recons 0.04071
+2026-05-05 19:20:19,597 INFO Val. Iter 25800 : Recons 0.05095 | Vel 0.01097 | Commit 2.00277 | PPL 7.44 | PCC 0.9465
+2026-05-05 19:20:19,598 INFO   PCC per channel : ch0=0.9512  ch1=0.9363  ch2=0.9519
+2026-05-05 19:20:19,600 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:20:23,615 INFO Train Iter 25900 : Commit 1.68510 | PPL 8.01 | Recons 0.04070
+2026-05-05 19:20:28,514 INFO Val. Iter 25900 : Recons 0.04971 | Vel 0.01092 | Commit 1.94772 | PPL 7.53 | PCC 0.9484
+2026-05-05 19:20:28,514 INFO   PCC per channel : ch0=0.9513  ch1=0.9404  ch2=0.9536
+2026-05-05 19:20:28,517 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:20:32,903 INFO Train Iter 26000 : Commit 1.66768 | PPL 8.05 | Recons 0.04032
+2026-05-05 19:20:37,867 INFO Val. Iter 26000 : Recons 0.04987 | Vel 0.01091 | Commit 1.90174 | PPL 7.57 | PCC 0.9481
+2026-05-05 19:20:37,867 INFO   PCC per channel : ch0=0.9524  ch1=0.9385  ch2=0.9535
+2026-05-05 19:20:37,869 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:20:41,938 INFO Train Iter 26100 : Commit 1.68198 | PPL 8.03 | Recons 0.04067
+2026-05-05 19:20:46,857 INFO Val. Iter 26100 : Recons 0.05121 | Vel 0.01095 | Commit 1.98501 | PPL 7.33 | PCC 0.9464
+2026-05-05 19:20:46,858 INFO   PCC per channel : ch0=0.9509  ch1=0.9355  ch2=0.9530
+2026-05-05 19:20:46,860 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:20:51,268 INFO Train Iter 26200 : Commit 1.67237 | PPL 7.92 | Recons 0.04057
+2026-05-05 19:20:56,154 INFO Val. Iter 26200 : Recons 0.05192 | Vel 0.01096 | Commit 1.88620 | PPL 7.32 | PCC 0.9458
+2026-05-05 19:20:56,154 INFO   PCC per channel : ch0=0.9508  ch1=0.9342  ch2=0.9524
+2026-05-05 19:20:56,156 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:21:00,256 INFO Train Iter 26300 : Commit 1.66576 | PPL 7.99 | Recons 0.04068
+2026-05-05 19:21:05,083 INFO Val. Iter 26300 : Recons 0.05100 | Vel 0.01094 | Commit 1.98990 | PPL 7.49 | PCC 0.9470
+2026-05-05 19:21:05,084 INFO   PCC per channel : ch0=0.9501  ch1=0.9372  ch2=0.9536
+2026-05-05 19:21:05,086 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:21:09,112 INFO Train Iter 26400 : Commit 1.68241 | PPL 7.98 | Recons 0.04069
+2026-05-05 19:21:13,959 INFO Val. Iter 26400 : Recons 0.04966 | Vel 0.01091 | Commit 1.93401 | PPL 7.43 | PCC 0.9484
+2026-05-05 19:21:13,959 INFO   PCC per channel : ch0=0.9523  ch1=0.9399  ch2=0.9531
+2026-05-05 19:21:13,961 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:21:18,375 INFO Train Iter 26500 : Commit 1.67565 | PPL 7.96 | Recons 0.04062
+2026-05-05 19:21:23,174 INFO Val. Iter 26500 : Recons 0.05137 | Vel 0.01095 | Commit 1.94682 | PPL 7.46 | PCC 0.9464
+2026-05-05 19:21:23,174 INFO   PCC per channel : ch0=0.9514  ch1=0.9350  ch2=0.9529
+2026-05-05 19:21:23,177 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:21:27,202 INFO Train Iter 26600 : Commit 1.66196 | PPL 7.99 | Recons 0.04027
+2026-05-05 19:21:32,068 INFO Val. Iter 26600 : Recons 0.05131 | Vel 0.01094 | Commit 1.97156 | PPL 7.39 | PCC 0.9470
+2026-05-05 19:21:32,068 INFO   PCC per channel : ch0=0.9520  ch1=0.9369  ch2=0.9520
+2026-05-05 19:21:32,071 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:21:36,448 INFO Train Iter 26700 : Commit 1.67081 | PPL 8.00 | Recons 0.04061
+2026-05-05 19:21:41,290 INFO Val. Iter 26700 : Recons 0.05118 | Vel 0.01096 | Commit 1.99352 | PPL 7.52 | PCC 0.9466
+2026-05-05 19:21:41,290 INFO   PCC per channel : ch0=0.9506  ch1=0.9364  ch2=0.9527
+2026-05-05 19:21:41,293 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:21:45,368 INFO Train Iter 26800 : Commit 1.71254 | PPL 8.00 | Recons 0.04073
+2026-05-05 19:21:50,134 INFO Val. Iter 26800 : Recons 0.05093 | Vel 0.01092 | Commit 2.02453 | PPL 7.55 | PCC 0.9469
+2026-05-05 19:21:50,134 INFO   PCC per channel : ch0=0.9519  ch1=0.9356  ch2=0.9531
+2026-05-05 19:21:50,137 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:21:54,180 INFO Train Iter 26900 : Commit 1.69429 | PPL 8.02 | Recons 0.04054
+2026-05-05 19:21:58,994 INFO Val. Iter 26900 : Recons 0.04977 | Vel 0.01092 | Commit 1.96390 | PPL 7.57 | PCC 0.9483
+2026-05-05 19:21:58,994 INFO   PCC per channel : ch0=0.9518  ch1=0.9397  ch2=0.9533
+2026-05-05 19:21:58,997 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:22:03,353 INFO Train Iter 27000 : Commit 1.69110 | PPL 7.93 | Recons 0.04046
+2026-05-05 19:22:08,246 INFO Val. Iter 27000 : Recons 0.05019 | Vel 0.01093 | Commit 1.91261 | PPL 7.45 | PCC 0.9475
+2026-05-05 19:22:08,247 INFO   PCC per channel : ch0=0.9517  ch1=0.9386  ch2=0.9522
+2026-05-05 19:22:08,249 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:22:12,311 INFO Train Iter 27100 : Commit 1.66695 | PPL 7.97 | Recons 0.04037
+2026-05-05 19:22:17,153 INFO Val. Iter 27100 : Recons 0.05037 | Vel 0.01091 | Commit 1.92655 | PPL 7.58 | PCC 0.9477
+2026-05-05 19:22:17,153 INFO   PCC per channel : ch0=0.9519  ch1=0.9387  ch2=0.9525
+2026-05-05 19:22:17,156 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:22:21,525 INFO Train Iter 27200 : Commit 1.65063 | PPL 7.98 | Recons 0.04003
+2026-05-05 19:22:26,345 INFO Val. Iter 27200 : Recons 0.05074 | Vel 0.01097 | Commit 1.88676 | PPL 7.36 | PCC 0.9470
+2026-05-05 19:22:26,345 INFO   PCC per channel : ch0=0.9510  ch1=0.9381  ch2=0.9521
+2026-05-05 19:22:26,347 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:22:30,395 INFO Train Iter 27300 : Commit 1.65630 | PPL 7.97 | Recons 0.04036
+2026-05-05 19:22:35,380 INFO Val. Iter 27300 : Recons 0.05060 | Vel 0.01093 | Commit 1.91769 | PPL 7.44 | PCC 0.9473
+2026-05-05 19:22:35,381 INFO   PCC per channel : ch0=0.9520  ch1=0.9365  ch2=0.9533
+2026-05-05 19:22:35,383 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:22:39,450 INFO Train Iter 27400 : Commit 1.65412 | PPL 7.97 | Recons 0.04016
+2026-05-05 19:22:44,246 INFO Val. Iter 27400 : Recons 0.05095 | Vel 0.01094 | Commit 1.91114 | PPL 7.42 | PCC 0.9469
+2026-05-05 19:22:44,246 INFO   PCC per channel : ch0=0.9517  ch1=0.9364  ch2=0.9525
+2026-05-05 19:22:44,248 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:22:48,615 INFO Train Iter 27500 : Commit 1.66044 | PPL 7.96 | Recons 0.04012
+2026-05-05 19:22:53,466 INFO Val. Iter 27500 : Recons 0.05148 | Vel 0.01096 | Commit 1.95621 | PPL 7.42 | PCC 0.9466
+2026-05-05 19:22:53,466 INFO   PCC per channel : ch0=0.9507  ch1=0.9373  ch2=0.9518
+2026-05-05 19:22:53,469 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:22:57,481 INFO Train Iter 27600 : Commit 1.66109 | PPL 8.03 | Recons 0.04026
+2026-05-05 19:23:02,324 INFO Val. Iter 27600 : Recons 0.05071 | Vel 0.01094 | Commit 1.86548 | PPL 7.50 | PCC 0.9472
+2026-05-05 19:23:02,324 INFO   PCC per channel : ch0=0.9517  ch1=0.9380  ch2=0.9520
+2026-05-05 19:23:02,326 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:23:06,698 INFO Train Iter 27700 : Commit 1.66843 | PPL 8.00 | Recons 0.04021
+2026-05-05 19:23:11,465 INFO Val. Iter 27700 : Recons 0.05048 | Vel 0.01095 | Commit 1.97818 | PPL 7.56 | PCC 0.9473
+2026-05-05 19:23:11,465 INFO   PCC per channel : ch0=0.9517  ch1=0.9389  ch2=0.9512
+2026-05-05 19:23:11,467 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:23:15,530 INFO Train Iter 27800 : Commit 1.65465 | PPL 8.01 | Recons 0.03998
+2026-05-05 19:23:20,425 INFO Val. Iter 27800 : Recons 0.05035 | Vel 0.01095 | Commit 1.94432 | PPL 7.53 | PCC 0.9475
+2026-05-05 19:23:20,425 INFO   PCC per channel : ch0=0.9518  ch1=0.9384  ch2=0.9523
+2026-05-05 19:23:20,427 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:23:24,460 INFO Train Iter 27900 : Commit 1.64801 | PPL 8.00 | Recons 0.04001
+2026-05-05 19:23:29,393 INFO Val. Iter 27900 : Recons 0.05040 | Vel 0.01095 | Commit 1.92774 | PPL 7.45 | PCC 0.9472
+2026-05-05 19:23:29,393 INFO   PCC per channel : ch0=0.9518  ch1=0.9378  ch2=0.9520
+2026-05-05 19:23:29,396 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:23:33,753 INFO Train Iter 28000 : Commit 1.63708 | PPL 7.98 | Recons 0.03969
+2026-05-05 19:23:38,606 INFO Val. Iter 28000 : Recons 0.05111 | Vel 0.01096 | Commit 1.94612 | PPL 7.39 | PCC 0.9467
+2026-05-05 19:23:38,606 INFO   PCC per channel : ch0=0.9516  ch1=0.9368  ch2=0.9517
+2026-05-05 19:23:38,609 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:23:42,641 INFO Train Iter 28100 : Commit 1.66540 | PPL 7.93 | Recons 0.04058
+2026-05-05 19:23:47,497 INFO Val. Iter 28100 : Recons 0.05121 | Vel 0.01096 | Commit 1.99925 | PPL 7.48 | PCC 0.9468
+2026-05-05 19:23:47,497 INFO   PCC per channel : ch0=0.9502  ch1=0.9384  ch2=0.9519
+2026-05-05 19:23:47,499 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:23:51,887 INFO Train Iter 28200 : Commit 1.65027 | PPL 7.98 | Recons 0.04012
+2026-05-05 19:23:56,786 INFO Val. Iter 28200 : Recons 0.05082 | Vel 0.01093 | Commit 1.94443 | PPL 7.55 | PCC 0.9473
+2026-05-05 19:23:56,787 INFO   PCC per channel : ch0=0.9522  ch1=0.9378  ch2=0.9519
+2026-05-05 19:23:56,789 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:24:00,805 INFO Train Iter 28300 : Commit 1.65078 | PPL 7.96 | Recons 0.04007
+2026-05-05 19:24:05,598 INFO Val. Iter 28300 : Recons 0.05095 | Vel 0.01098 | Commit 1.97488 | PPL 7.34 | PCC 0.9466
+2026-05-05 19:24:05,599 INFO   PCC per channel : ch0=0.9497  ch1=0.9390  ch2=0.9511
+2026-05-05 19:24:05,601 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:24:09,959 INFO Train Iter 28400 : Commit 1.64244 | PPL 7.97 | Recons 0.04009
+2026-05-05 19:24:14,928 INFO Val. Iter 28400 : Recons 0.05034 | Vel 0.01096 | Commit 1.91748 | PPL 7.50 | PCC 0.9476
+2026-05-05 19:24:14,928 INFO   PCC per channel : ch0=0.9521  ch1=0.9386  ch2=0.9522
+2026-05-05 19:24:14,930 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:24:18,973 INFO Train Iter 28500 : Commit 1.63587 | PPL 8.03 | Recons 0.03972
+2026-05-05 19:24:23,943 INFO Val. Iter 28500 : Recons 0.05076 | Vel 0.01097 | Commit 1.90722 | PPL 7.52 | PCC 0.9470
+2026-05-05 19:24:23,944 INFO   PCC per channel : ch0=0.9516  ch1=0.9377  ch2=0.9517
+2026-05-05 19:24:23,946 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:24:28,050 INFO Train Iter 28600 : Commit 1.63826 | PPL 7.96 | Recons 0.04001
+2026-05-05 19:24:33,074 INFO Val. Iter 28600 : Recons 0.05126 | Vel 0.01094 | Commit 1.92537 | PPL 7.50 | PCC 0.9464
+2026-05-05 19:24:33,074 INFO   PCC per channel : ch0=0.9509  ch1=0.9360  ch2=0.9523
+2026-05-05 19:24:33,076 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:24:37,456 INFO Train Iter 28700 : Commit 1.62599 | PPL 8.04 | Recons 0.03970
+2026-05-05 19:24:42,339 INFO Val. Iter 28700 : Recons 0.05116 | Vel 0.01096 | Commit 1.92403 | PPL 7.59 | PCC 0.9470
+2026-05-05 19:24:42,340 INFO   PCC per channel : ch0=0.9509  ch1=0.9372  ch2=0.9528
+2026-05-05 19:24:42,342 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:24:46,383 INFO Train Iter 28800 : Commit 1.65149 | PPL 8.06 | Recons 0.04014
+2026-05-05 19:24:51,252 INFO Val. Iter 28800 : Recons 0.05081 | Vel 0.01100 | Commit 1.93567 | PPL 7.43 | PCC 0.9470
+2026-05-05 19:24:51,253 INFO   PCC per channel : ch0=0.9513  ch1=0.9374  ch2=0.9521
+2026-05-05 19:24:51,255 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:24:55,639 INFO Train Iter 28900 : Commit 1.63748 | PPL 8.05 | Recons 0.04005
+2026-05-05 19:25:00,477 INFO Val. Iter 28900 : Recons 0.05068 | Vel 0.01096 | Commit 1.85077 | PPL 7.63 | PCC 0.9474
+2026-05-05 19:25:00,477 INFO   PCC per channel : ch0=0.9508  ch1=0.9384  ch2=0.9530
+2026-05-05 19:25:00,480 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:25:04,513 INFO Train Iter 29000 : Commit 1.62363 | PPL 8.03 | Recons 0.03971
+2026-05-05 19:25:09,480 INFO Val. Iter 29000 : Recons 0.05158 | Vel 0.01097 | Commit 1.95007 | PPL 7.48 | PCC 0.9463
+2026-05-05 19:25:09,480 INFO   PCC per channel : ch0=0.9509  ch1=0.9360  ch2=0.9522
+2026-05-05 19:25:09,482 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:25:13,559 INFO Train Iter 29100 : Commit 1.62407 | PPL 7.98 | Recons 0.03994
+2026-05-05 19:25:18,315 INFO Val. Iter 29100 : Recons 0.05024 | Vel 0.01095 | Commit 1.84836 | PPL 7.44 | PCC 0.9477
+2026-05-05 19:25:18,315 INFO   PCC per channel : ch0=0.9524  ch1=0.9381  ch2=0.9525
+2026-05-05 19:25:18,318 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:25:22,696 INFO Train Iter 29200 : Commit 1.59878 | PPL 8.01 | Recons 0.03953
+2026-05-05 19:25:27,616 INFO Val. Iter 29200 : Recons 0.05096 | Vel 0.01098 | Commit 1.85774 | PPL 7.50 | PCC 0.9471
+2026-05-05 19:25:27,617 INFO   PCC per channel : ch0=0.9509  ch1=0.9376  ch2=0.9528
+2026-05-05 19:25:27,619 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:25:31,705 INFO Train Iter 29300 : Commit 1.61970 | PPL 7.98 | Recons 0.03971
+2026-05-05 19:25:36,533 INFO Val. Iter 29300 : Recons 0.05118 | Vel 0.01096 | Commit 1.93541 | PPL 7.60 | PCC 0.9464
+2026-05-05 19:25:36,534 INFO   PCC per channel : ch0=0.9502  ch1=0.9364  ch2=0.9526
+2026-05-05 19:25:36,537 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:25:40,889 INFO Train Iter 29400 : Commit 1.62835 | PPL 7.98 | Recons 0.03965
+2026-05-05 19:25:45,832 INFO Val. Iter 29400 : Recons 0.05044 | Vel 0.01098 | Commit 1.94678 | PPL 7.54 | PCC 0.9472
+2026-05-05 19:25:45,833 INFO   PCC per channel : ch0=0.9511  ch1=0.9377  ch2=0.9529
+2026-05-05 19:25:45,835 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:25:49,898 INFO Train Iter 29500 : Commit 1.61352 | PPL 7.97 | Recons 0.03948
+2026-05-05 19:25:54,679 INFO Val. Iter 29500 : Recons 0.05073 | Vel 0.01098 | Commit 1.91594 | PPL 7.51 | PCC 0.9470
+2026-05-05 19:25:54,680 INFO   PCC per channel : ch0=0.9511  ch1=0.9380  ch2=0.9518
+2026-05-05 19:25:54,682 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:25:58,746 INFO Train Iter 29600 : Commit 1.62683 | PPL 8.00 | Recons 0.03996
+2026-05-05 19:26:03,700 INFO Val. Iter 29600 : Recons 0.04995 | Vel 0.01094 | Commit 1.91537 | PPL 7.67 | PCC 0.9479
+2026-05-05 19:26:03,700 INFO   PCC per channel : ch0=0.9526  ch1=0.9387  ch2=0.9524
+2026-05-05 19:26:03,703 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:26:08,069 INFO Train Iter 29700 : Commit 1.61837 | PPL 8.07 | Recons 0.03966
+2026-05-05 19:26:13,104 INFO Val. Iter 29700 : Recons 0.05082 | Vel 0.01097 | Commit 1.93143 | PPL 7.53 | PCC 0.9473
+2026-05-05 19:26:13,105 INFO   PCC per channel : ch0=0.9522  ch1=0.9376  ch2=0.9520
+2026-05-05 19:26:13,107 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:26:17,188 INFO Train Iter 29800 : Commit 1.61492 | PPL 8.01 | Recons 0.03947
+2026-05-05 19:26:22,020 INFO Val. Iter 29800 : Recons 0.05120 | Vel 0.01098 | Commit 1.91933 | PPL 7.55 | PCC 0.9467
+2026-05-05 19:26:22,021 INFO   PCC per channel : ch0=0.9507  ch1=0.9370  ch2=0.9525
+2026-05-05 19:26:22,023 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:26:26,406 INFO Train Iter 29900 : Commit 1.62940 | PPL 8.00 | Recons 0.03979
+2026-05-05 19:26:31,360 INFO Val. Iter 29900 : Recons 0.05097 | Vel 0.01099 | Commit 1.89223 | PPL 7.56 | PCC 0.9467
+2026-05-05 19:26:31,361 INFO   PCC per channel : ch0=0.9509  ch1=0.9370  ch2=0.9522
+2026-05-05 19:26:31,363 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:26:35,424 INFO Train Iter 30000 : Commit 1.62368 | PPL 7.95 | Recons 0.03984
+2026-05-05 19:26:40,340 INFO Val. Iter 30000 : Recons 0.05031 | Vel 0.01096 | Commit 1.95039 | PPL 7.67 | PCC 0.9475
+2026-05-05 19:26:40,340 INFO   PCC per channel : ch0=0.9519  ch1=0.9384  ch2=0.9524
+2026-05-05 19:26:40,343 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:26:44,400 INFO Train Iter 30100 : Commit 1.63013 | PPL 8.01 | Recons 0.03980
+2026-05-05 19:26:49,280 INFO Val. Iter 30100 : Recons 0.05168 | Vel 0.01098 | Commit 1.90029 | PPL 7.48 | PCC 0.9462
+2026-05-05 19:26:49,280 INFO   PCC per channel : ch0=0.9501  ch1=0.9361  ch2=0.9524
+2026-05-05 19:26:49,283 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:26:53,667 INFO Train Iter 30200 : Commit 1.63864 | PPL 7.93 | Recons 0.03992
+2026-05-05 19:26:58,580 INFO Val. Iter 30200 : Recons 0.05126 | Vel 0.01097 | Commit 1.97063 | PPL 7.54 | PCC 0.9466
+2026-05-05 19:26:58,580 INFO   PCC per channel : ch0=0.9512  ch1=0.9371  ch2=0.9515
+2026-05-05 19:26:58,583 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:27:02,596 INFO Train Iter 30300 : Commit 1.63584 | PPL 7.99 | Recons 0.03994
+2026-05-05 19:27:07,597 INFO Val. Iter 30300 : Recons 0.05148 | Vel 0.01098 | Commit 1.93999 | PPL 7.51 | PCC 0.9465
+2026-05-05 19:27:07,597 INFO   PCC per channel : ch0=0.9512  ch1=0.9355  ch2=0.9529
+2026-05-05 19:27:07,600 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:27:11,965 INFO Train Iter 30400 : Commit 1.62018 | PPL 7.98 | Recons 0.03946
+2026-05-05 19:27:16,803 INFO Val. Iter 30400 : Recons 0.05158 | Vel 0.01099 | Commit 1.92754 | PPL 7.50 | PCC 0.9464
+2026-05-05 19:27:16,803 INFO   PCC per channel : ch0=0.9510  ch1=0.9357  ch2=0.9523
+2026-05-05 19:27:16,806 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:27:20,873 INFO Train Iter 30500 : Commit 1.62348 | PPL 7.96 | Recons 0.03992
+2026-05-05 19:27:25,627 INFO Val. Iter 30500 : Recons 0.05163 | Vel 0.01098 | Commit 1.91315 | PPL 7.46 | PCC 0.9466
+2026-05-05 19:27:25,628 INFO   PCC per channel : ch0=0.9504  ch1=0.9367  ch2=0.9527
+2026-05-05 19:27:25,630 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:27:29,678 INFO Train Iter 30600 : Commit 1.63241 | PPL 8.01 | Recons 0.04010
+2026-05-05 19:27:34,447 INFO Val. Iter 30600 : Recons 0.05220 | Vel 0.01100 | Commit 1.94914 | PPL 7.46 | PCC 0.9459
+2026-05-05 19:27:34,448 INFO   PCC per channel : ch0=0.9503  ch1=0.9352  ch2=0.9523
+2026-05-05 19:27:34,450 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:27:38,807 INFO Train Iter 30700 : Commit 1.61185 | PPL 8.02 | Recons 0.03961
+2026-05-05 19:27:43,830 INFO Val. Iter 30700 : Recons 0.05103 | Vel 0.01100 | Commit 1.83528 | PPL 7.57 | PCC 0.9469
+2026-05-05 19:27:43,830 INFO   PCC per channel : ch0=0.9507  ch1=0.9375  ch2=0.9524
+2026-05-05 19:27:43,832 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:27:47,879 INFO Train Iter 30800 : Commit 1.60203 | PPL 8.02 | Recons 0.03939
+2026-05-05 19:27:52,693 INFO Val. Iter 30800 : Recons 0.05095 | Vel 0.01097 | Commit 1.91874 | PPL 7.51 | PCC 0.9470
+2026-05-05 19:27:52,694 INFO   PCC per channel : ch0=0.9520  ch1=0.9368  ch2=0.9522
+2026-05-05 19:27:52,696 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:27:57,086 INFO Train Iter 30900 : Commit 1.59254 | PPL 8.01 | Recons 0.03917
+2026-05-05 19:28:01,915 INFO Val. Iter 30900 : Recons 0.05146 | Vel 0.01099 | Commit 1.88244 | PPL 7.49 | PCC 0.9464
+2026-05-05 19:28:01,915 INFO   PCC per channel : ch0=0.9513  ch1=0.9353  ch2=0.9525
+2026-05-05 19:28:01,917 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:28:05,972 INFO Train Iter 31000 : Commit 1.60401 | PPL 8.00 | Recons 0.03936
+2026-05-05 19:28:10,967 INFO Val. Iter 31000 : Recons 0.05178 | Vel 0.01100 | Commit 1.95075 | PPL 7.58 | PCC 0.9462
+2026-05-05 19:28:10,967 INFO   PCC per channel : ch0=0.9510  ch1=0.9360  ch2=0.9517
+2026-05-05 19:28:10,969 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:28:14,998 INFO Train Iter 31100 : Commit 1.59586 | PPL 7.99 | Recons 0.03944
+2026-05-05 19:28:19,916 INFO Val. Iter 31100 : Recons 0.05084 | Vel 0.01097 | Commit 1.94387 | PPL 7.53 | PCC 0.9470
+2026-05-05 19:28:19,917 INFO   PCC per channel : ch0=0.9518  ch1=0.9372  ch2=0.9521
+2026-05-05 19:28:19,919 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:28:24,303 INFO Train Iter 31200 : Commit 1.59213 | PPL 7.99 | Recons 0.03913
+2026-05-05 19:28:29,151 INFO Val. Iter 31200 : Recons 0.05088 | Vel 0.01100 | Commit 1.97808 | PPL 7.55 | PCC 0.9469
+2026-05-05 19:28:29,151 INFO   PCC per channel : ch0=0.9517  ch1=0.9370  ch2=0.9521
+2026-05-05 19:28:29,154 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:28:33,190 INFO Train Iter 31300 : Commit 1.58901 | PPL 7.99 | Recons 0.03939
+2026-05-05 19:28:38,128 INFO Val. Iter 31300 : Recons 0.05151 | Vel 0.01098 | Commit 1.89728 | PPL 7.47 | PCC 0.9465
+2026-05-05 19:28:38,128 INFO   PCC per channel : ch0=0.9500  ch1=0.9375  ch2=0.9520
+2026-05-05 19:28:38,131 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:28:42,503 INFO Train Iter 31400 : Commit 1.58731 | PPL 7.99 | Recons 0.03928
+2026-05-05 19:28:47,388 INFO Val. Iter 31400 : Recons 0.05222 | Vel 0.01099 | Commit 1.90769 | PPL 7.46 | PCC 0.9459
+2026-05-05 19:28:47,388 INFO   PCC per channel : ch0=0.9502  ch1=0.9358  ch2=0.9517
+2026-05-05 19:28:47,390 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:28:51,434 INFO Train Iter 31500 : Commit 1.56752 | PPL 8.00 | Recons 0.03923
+2026-05-05 19:28:56,297 INFO Val. Iter 31500 : Recons 0.05211 | Vel 0.01099 | Commit 1.89462 | PPL 7.52 | PCC 0.9459
+2026-05-05 19:28:56,298 INFO   PCC per channel : ch0=0.9496  ch1=0.9360  ch2=0.9520
+2026-05-05 19:28:56,300 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:29:00,379 INFO Train Iter 31600 : Commit 1.60753 | PPL 7.99 | Recons 0.03940
+2026-05-05 19:29:05,216 INFO Val. Iter 31600 : Recons 0.05211 | Vel 0.01098 | Commit 1.94098 | PPL 7.52 | PCC 0.9459
+2026-05-05 19:29:05,216 INFO   PCC per channel : ch0=0.9514  ch1=0.9348  ch2=0.9514
+2026-05-05 19:29:05,219 INFO   Best val_recons=0.04271 at iter 4600
+2026-05-05 19:29:09,594 INFO Train Iter 31700 : Commit 1.58634 | PPL 7.99 | Recons 0.03929
+2026-05-05 19:29:14,560 INFO Val. Iter 31700 : Recons 0.05225 | Vel 0.01099 | Commit 1.92446 | PPL 7.43 | PCC 0.9456
+2026-05-05 19:29:14,560 INFO   PCC per channel : ch0=0.9499  ch1=0.9352  ch2=0.9516
+2026-05-05 19:29:14,563 INFO   Best val_recons=0.04271 at iter 4600

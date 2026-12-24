@@ -1,0 +1,745 @@
+2026-04-30 11:06:36,544 INFO {
+    "adaptor_ckpt_path": null,
+    "batch_size": 256,
+    "block_size": 10,
+    "clip_dim": 512,
+    "code_dim": 512,
+    "dataname": "t2m",
+    "decay_option": "all",
+    "depth": 3,
+    "dilation_growth_rate": 3,
+    "down_t": 2,
+    "drop_out_rate": 0.5,
+    "eeg_aggregation_mode": "none",
+    "eeg_align_loss_weight": 0.0,
+    "eeg_align_temperature": 0.07,
+    "eeg_attn_drop": 0.5,
+    "eeg_channels": 59,
+    "eeg_cosine_loss_weight": 0.0,
+    "eeg_depth": 6,
+    "eeg_encoder_lr": null,
+    "eeg_feature_mode": "trans_only",
+    "eeg_ff_drop": 0.5,
+    "eeg_ff_expansion": 4,
+    "eeg_l2_loss_weight": 0.0,
+    "eeg_num_heads": 8,
+    "eeg_patch_drop": 0.5,
+    "eeg_reverse": false,
+    "eeg_shuffle_train": false,
+    "eeg_supcon_loss_weight": 0.0,
+    "eeg_supcon_temperature": 0.07,
+    "eeg_temporal_kernel": 10,
+    "eeg_token_num": 10,
+    "eeg_zero_token": false,
+    "embed_dim_gpt": 512,
+    "eval_iter": 20,
+    "eval_sessions": [
+        "11"
+    ],
+    "eval_subjects": [
+        "10"
+    ],
+    "exp_name": "exp_debug",
+    "ff_rate": 4,
+    "fps": [
+        20
+    ],
+    "freeze_eeg_encoder": false,
+    "gamma": 0.1,
+    "gf_ce_loss_weight": 0.0,
+    "gf_decoder_lr": null,
+    "gf_geom_loss_type": "mse",
+    "gf_geom_loss_weight": 1.0,
+    "gf_tau_end": 0.05,
+    "gf_tau_start": 0.1,
+    "gf_unfreeze_decoder": true,
+    "if_maxtest": true,
+    "kin_dim": 6,
+    "lr": 1e-05,
+    "lr_scheduler": [
+        5000,
+        8000
+    ],
+    "lr_scheduler_type": "cosine",
+    "max_subjects": 30,
+    "min_lr": 1e-06,
+    "mu": 0.99,
+    "n_head_gpt": 8,
+    "nb_code": 32,
+    "neurolm_ckpt_path": null,
+    "num_layers": 8,
+    "optimizer": "adamw",
+    "out_dir": "/content/output_GPT_Final/exp_debug",
+    "output_emb_width": 512,
+    "pkeep": 1.0,
+    "print_iter": 20,
+    "quantbeta": 1.0,
+    "quantizer": "ema_reset",
+    "resume_eeg_encoder": "/content/drive/MyDrive/NIPS_eeg/eeg_encoder_best_rmse_nips_10_fbm.pth",
+    "resume_pth": "/content/drive/MyDrive/last_vqvae/net_last_32_3.pth",
+    "resume_trans": "/content/drive/MyDrive/NIPS_trans/trans_best_rmse_nips_10_fbm.pth",
+    "seed": 123,
+    "seq_len": 40,
+    "stride_t": 2,
+    "total_iter": 3000,
+    "train_sessions": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+    ],
+    "train_subjects": [
+        "10"
+    ],
+    "use_parallel_decode": true,
+    "vq_act": "relu",
+    "vq_dir": "/content/HumanML3D/exp_debug",
+    "vq_name": "exp_debug",
+    "vq_tokenizer_ckpt_path": null,
+    "warm_up_iter": 1000,
+    "weight_decay": 0.001,
+    "width": 512
+}
+2026-04-30 11:06:36,544 INFO ============================================================
+2026-04-30 11:06:36,544 INFO Geometry Fine-tuning Stage (GF) — FBM / t2m
+2026-04-30 11:06:36,544 INFO   geom_loss_weight  : 1.0
+2026-04-30 11:06:36,544 INFO   ce_loss_weight    : 0.0
+2026-04-30 11:06:36,544 INFO   tau_start -> end  : 0.1 -> 0.05
+2026-04-30 11:06:36,544 INFO   geom_loss_type    : mse
+2026-04-30 11:06:36,544 INFO   geom_loss_dims    : 30 end-effector dims only (LKnee/RKnee/LHeel/RHeel/LFoot/RFoot/LElbow/RElbow/LWrist/RWrist)
+2026-04-30 11:06:36,544 INFO   unfreeze_decoder  : True  (decoder_lr=None)
+2026-04-30 11:06:36,544 INFO ============================================================
+2026-04-30 11:06:36,544 INFO [USER-SPECIFIED] EEG channels = 59
+2026-04-30 11:06:36,544 INFO Loading datasets (with raw motion/EEG, no pre-tokenization)...
+2026-04-30 11:06:36,770 INFO Training samples  : 3156
+2026-04-30 11:06:36,770 INFO Evaluation samples: 283
+2026-04-30 11:06:38,412 INFO Initializing Conformer EEG encoder with 59 channels
+2026-04-30 11:06:38,553 INFO Loading VQ-VAE from /content/drive/MyDrive/last_vqvae/net_last_32_3.pth
+2026-04-30 11:06:38,676 INFO VQ-VAE: encoder+quantizer frozen; vqvae.decoder TRAINABLE (9,849,607 params, lr=1e-05)
+2026-04-30 11:06:38,989 INFO Tokens per sequence: 10
+2026-04-30 11:06:38,989 INFO Loading EEG encoder from /content/drive/MyDrive/NIPS_eeg/eeg_encoder_best_rmse_nips_10_fbm.pth
+2026-04-30 11:06:39,077 INFO EEG encoder loaded from Stage 1.
+2026-04-30 11:06:39,078 INFO EEG encoder trainable.
+2026-04-30 11:06:39,106 INFO Loading Transformer from /content/drive/MyDrive/NIPS_trans/trans_best_rmse_nips_10_fbm.pth
+2026-04-30 11:06:39,482 INFO Transformer loaded from Stage 1.
+2026-04-30 11:06:40,752 INFO Optimizer: EEG LR=1e-05 (19,299,056) | Trans LR=1e-05 (51,041,792) | Decoder LR=1e-05 (9,849,607) | Total: 80,190,455
+2026-04-30 11:06:40,752 INFO LR scheduler: cosine (T_max=3000, min_lr=1e-06)
+2026-04-30 11:06:40,752 INFO ============================================================
+2026-04-30 11:06:40,752 INFO EEG Feature Processing Mode: trans_only
+2026-04-30 11:06:40,752 INFO ============================================================
+2026-04-30 11:06:40,753 INFO Starting Geometry Fine-tuning training loop (FBM / t2m)...
+2026-04-30 11:06:45,106 INFO --> Motion Quality Metrics: ContactF1=0.8919, PSD=0.0368, Diversity=9.3803, Precision=0.9399, Recall=0.9223
+2026-04-30 11:06:45,106 INFO --> 	 Eva. Iter 0 :, FID. 5.0766, ACC. 23.3216, EEG_ACC. 22.9329, R2. 0.6062, PCC. 0.8121, MSE. 0.3352, MAE(pos). 0.3652, RMSE. 0.5727, ADE. 2.6573, FDE. 2.7270, MAE(rot). 1.0302
+2026-04-30 11:06:45,106 INFO --> 	 Motion Quality: ContactF1. 0.8919, PSD. 0.0368, Diversity. 9.3803, Precision. 0.9399, Recall. 0.9223
+2026-04-30 11:06:51,827 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_0_10_11_gt.npy
+2026-04-30 11:06:58,334 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_0_10_11_pred.npy
+2026-04-30 11:06:58,334 INFO --> --> 	 RMSE Improved from inf to 0.57268 !!!
+2026-04-30 11:07:07,282 INFO [GF-t2m] Iter 20 : Total 0.66622 | CE 0.00000 | Geom 0.66622 | τ 0.0995 | TokenACC 0.00%
+2026-04-30 11:07:11,160 INFO --> Motion Quality Metrics: ContactF1=0.8325, PSD=0.0369, Diversity=9.2606, Precision=0.9399, Recall=0.9293
+2026-04-30 11:07:11,160 INFO --> 	 Eva. Iter 20 :, FID. 5.1814, ACC. 23.1449, EEG_ACC. 22.7208, R2. 0.6209, PCC. 0.8154, MSE. 0.3421, MAE(pos). 0.3932, RMSE. 0.5748, ADE. 2.7319, FDE. 2.8308, MAE(rot). 1.0359
+2026-04-30 11:07:11,160 INFO --> 	 Motion Quality: ContactF1. 0.8325, PSD. 0.0369, Diversity. 9.2606, Precision. 0.9399, Recall. 0.9293
+2026-04-30 11:07:17,575 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_20_10_11_gt.npy
+2026-04-30 11:07:23,942 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_20_10_11_pred.npy
+2026-04-30 11:07:32,708 INFO [GF-t2m] Iter 40 : Total 0.57855 | CE 0.00000 | Geom 0.57855 | τ 0.0991 | TokenACC 0.00%
+2026-04-30 11:07:36,778 INFO --> Motion Quality Metrics: ContactF1=0.8129, PSD=0.0367, Diversity=9.3141, Precision=0.9505, Recall=0.9505
+2026-04-30 11:07:36,779 INFO --> 	 Eva. Iter 40 :, FID. 5.3383, ACC. 22.8269, EEG_ACC. 22.6148, R2. 0.6547, PCC. 0.8291, MSE. 0.3116, MAE(pos). 0.3632, RMSE. 0.5487, ADE. 2.5754, FDE. 2.6875, MAE(rot). 1.0373
+2026-04-30 11:07:36,779 INFO --> 	 Motion Quality: ContactF1. 0.8129, PSD. 0.0367, Diversity. 9.3141, Precision. 0.9505, Recall. 0.9505
+2026-04-30 11:07:43,427 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_40_10_11_gt.npy
+2026-04-30 11:07:49,855 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_40_10_11_pred.npy
+2026-04-30 11:07:49,856 INFO --> --> 	 RMSE Improved from 0.57268 to 0.54870 !!!
+2026-04-30 11:07:59,083 INFO [GF-t2m] Iter 60 : Total 0.55187 | CE 0.00000 | Geom 0.55187 | τ 0.0986 | TokenACC 0.00%
+2026-04-30 11:08:03,072 INFO --> Motion Quality Metrics: ContactF1=0.7892, PSD=0.0365, Diversity=9.2755, Precision=0.9364, Recall=0.9364
+2026-04-30 11:08:03,072 INFO --> 	 Eva. Iter 60 :, FID. 5.4034, ACC. 23.1095, EEG_ACC. 22.8269, R2. 0.6639, PCC. 0.8365, MSE. 0.2968, MAE(pos). 0.3502, RMSE. 0.5371, ADE. 2.5099, FDE. 2.6636, MAE(rot). 1.0407
+2026-04-30 11:08:03,072 INFO --> 	 Motion Quality: ContactF1. 0.7892, PSD. 0.0365, Diversity. 9.2755, Precision. 0.9364, Recall. 0.9364
+2026-04-30 11:08:09,934 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_60_10_11_gt.npy
+2026-04-30 11:08:16,345 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_60_10_11_pred.npy
+2026-04-30 11:08:16,345 INFO --> --> 	 RMSE Improved from 0.54870 to 0.53709 !!!
+2026-04-30 11:08:25,717 INFO [GF-t2m] Iter 80 : Total 0.52677 | CE 0.00000 | Geom 0.52677 | τ 0.0982 | TokenACC 0.00%
+2026-04-30 11:08:29,725 INFO --> Motion Quality Metrics: ContactF1=0.7732, PSD=0.0367, Diversity=9.2968, Precision=0.9364, Recall=0.9187
+2026-04-30 11:08:29,725 INFO --> 	 Eva. Iter 80 :, FID. 5.6572, ACC. 22.6502, EEG_ACC. 22.6855, R2. 0.6769, PCC. 0.8416, MSE. 0.2853, MAE(pos). 0.3443, RMSE. 0.5270, ADE. 2.4557, FDE. 2.5953, MAE(rot). 1.0441
+2026-04-30 11:08:29,725 INFO --> 	 Motion Quality: ContactF1. 0.7732, PSD. 0.0367, Diversity. 9.2968, Precision. 0.9364, Recall. 0.9187
+2026-04-30 11:08:36,275 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_80_10_11_gt.npy
+2026-04-30 11:08:42,722 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_80_10_11_pred.npy
+2026-04-30 11:08:42,722 INFO --> --> 	 RMSE Improved from 0.53709 to 0.52704 !!!
+2026-04-30 11:08:52,179 INFO [GF-t2m] Iter 100 : Total 0.50326 | CE 0.00000 | Geom 0.50326 | τ 0.0977 | TokenACC 0.00%
+2026-04-30 11:08:56,174 INFO --> Motion Quality Metrics: ContactF1=0.7797, PSD=0.0369, Diversity=9.2965, Precision=0.9258, Recall=0.9364
+2026-04-30 11:08:56,174 INFO --> 	 Eva. Iter 100 :, FID. 6.0665, ACC. 22.1555, EEG_ACC. 22.6502, R2. 0.6767, PCC. 0.8409, MSE. 0.2845, MAE(pos). 0.3452, RMSE. 0.5270, ADE. 2.4542, FDE. 2.6622, MAE(rot). 1.0448
+2026-04-30 11:08:56,174 INFO --> 	 Motion Quality: ContactF1. 0.7797, PSD. 0.0369, Diversity. 9.2965, Precision. 0.9258, Recall. 0.9364
+2026-04-30 11:09:02,758 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_100_10_11_gt.npy
+2026-04-30 11:09:09,289 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_100_10_11_pred.npy
+2026-04-30 11:09:09,289 INFO --> --> 	 RMSE Improved from 0.52704 to 0.52702 !!!
+2026-04-30 11:09:18,340 INFO [GF-t2m] Iter 120 : Total 0.46708 | CE 0.00000 | Geom 0.46708 | τ 0.0973 | TokenACC 0.00%
+2026-04-30 11:09:22,293 INFO --> Motion Quality Metrics: ContactF1=0.7887, PSD=0.0367, Diversity=9.3022, Precision=0.9329, Recall=0.9505
+2026-04-30 11:09:22,293 INFO --> 	 Eva. Iter 120 :, FID. 6.4385, ACC. 21.7314, EEG_ACC. 22.5442, R2. 0.6842, PCC. 0.8456, MSE. 0.2740, MAE(pos). 0.3362, RMSE. 0.5176, ADE. 2.4061, FDE. 2.5885, MAE(rot). 1.0416
+2026-04-30 11:09:22,293 INFO --> 	 Motion Quality: ContactF1. 0.7887, PSD. 0.0367, Diversity. 9.3022, Precision. 0.9329, Recall. 0.9505
+2026-04-30 11:09:28,863 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_120_10_11_gt.npy
+2026-04-30 11:09:35,301 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_120_10_11_pred.npy
+2026-04-30 11:09:35,301 INFO --> --> 	 RMSE Improved from 0.52702 to 0.51764 !!!
+2026-04-30 11:09:44,961 INFO [GF-t2m] Iter 140 : Total 0.46637 | CE 0.00000 | Geom 0.46637 | τ 0.0968 | TokenACC 0.00%
+2026-04-30 11:09:49,709 INFO --> Motion Quality Metrics: ContactF1=0.7770, PSD=0.0367, Diversity=9.3262, Precision=0.9329, Recall=0.9364
+2026-04-30 11:09:49,709 INFO --> 	 Eva. Iter 140 :, FID. 6.6962, ACC. 21.5901, EEG_ACC. 22.3675, R2. 0.6915, PCC. 0.8475, MSE. 0.2731, MAE(pos). 0.3309, RMSE. 0.5159, ADE. 2.3762, FDE. 2.5827, MAE(rot). 1.0487
+2026-04-30 11:09:49,710 INFO --> 	 Motion Quality: ContactF1. 0.7770, PSD. 0.0367, Diversity. 9.3262, Precision. 0.9329, Recall. 0.9364
+2026-04-30 11:09:56,541 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_140_10_11_gt.npy
+2026-04-30 11:10:03,170 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_140_10_11_pred.npy
+2026-04-30 11:10:03,171 INFO --> --> 	 RMSE Improved from 0.51764 to 0.51588 !!!
+2026-04-30 11:10:13,480 INFO [GF-t2m] Iter 160 : Total 0.45357 | CE 0.00000 | Geom 0.45357 | τ 0.0964 | TokenACC 0.00%
+2026-04-30 11:10:17,569 INFO --> Motion Quality Metrics: ContactF1=0.7740, PSD=0.0375, Diversity=9.1958, Precision=0.9505, Recall=0.9011
+2026-04-30 11:10:17,569 INFO --> 	 Eva. Iter 160 :, FID. 6.5550, ACC. 21.3428, EEG_ACC. 22.4028, R2. 0.6772, PCC. 0.8416, MSE. 0.2813, MAE(pos). 0.3398, RMSE. 0.5243, ADE. 2.4337, FDE. 2.6000, MAE(rot). 1.0693
+2026-04-30 11:10:17,569 INFO --> 	 Motion Quality: ContactF1. 0.7740, PSD. 0.0375, Diversity. 9.1958, Precision. 0.9505, Recall. 0.9011
+2026-04-30 11:10:24,309 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_160_10_11_gt.npy
+2026-04-30 11:10:31,183 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_160_10_11_pred.npy
+2026-04-30 11:10:39,804 INFO [GF-t2m] Iter 180 : Total 0.43800 | CE 0.00000 | Geom 0.43800 | τ 0.0959 | TokenACC 0.00%
+2026-04-30 11:10:43,985 INFO --> Motion Quality Metrics: ContactF1=0.7763, PSD=0.0372, Diversity=9.1271, Precision=0.9470, Recall=0.9011
+2026-04-30 11:10:43,985 INFO --> 	 Eva. Iter 180 :, FID. 6.9357, ACC. 21.3781, EEG_ACC. 21.9435, R2. 0.6900, PCC. 0.8476, MSE. 0.2722, MAE(pos). 0.3321, RMSE. 0.5156, ADE. 2.3840, FDE. 2.5683, MAE(rot). 1.0682
+2026-04-30 11:10:43,985 INFO --> 	 Motion Quality: ContactF1. 0.7763, PSD. 0.0372, Diversity. 9.1271, Precision. 0.9470, Recall. 0.9011
+2026-04-30 11:10:50,493 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_180_10_11_gt.npy
+2026-04-30 11:10:57,358 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_180_10_11_pred.npy
+2026-04-30 11:10:57,358 INFO --> --> 	 RMSE Improved from 0.51588 to 0.51557 !!!
+2026-04-30 11:11:06,854 INFO [GF-t2m] Iter 200 : Total 0.43812 | CE 0.00000 | Geom 0.43812 | τ 0.0955 | TokenACC 0.00%
+2026-04-30 11:11:10,909 INFO --> Motion Quality Metrics: ContactF1=0.7832, PSD=0.0371, Diversity=9.1443, Precision=0.9364, Recall=0.9046
+2026-04-30 11:11:10,910 INFO --> 	 Eva. Iter 200 :, FID. 6.8751, ACC. 21.4841, EEG_ACC. 22.0141, R2. 0.6889, PCC. 0.8492, MSE. 0.2724, MAE(pos). 0.3350, RMSE. 0.5156, ADE. 2.3917, FDE. 2.5947, MAE(rot). 1.0727
+2026-04-30 11:11:10,910 INFO --> 	 Motion Quality: ContactF1. 0.7832, PSD. 0.0371, Diversity. 9.1443, Precision. 0.9364, Recall. 0.9046
+2026-04-30 11:11:17,448 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_200_10_11_gt.npy
+2026-04-30 11:11:23,881 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_200_10_11_pred.npy
+2026-04-30 11:11:32,816 INFO [GF-t2m] Iter 220 : Total 0.41851 | CE 0.00000 | Geom 0.41851 | τ 0.0950 | TokenACC 0.00%
+2026-04-30 11:11:36,811 INFO --> Motion Quality Metrics: ContactF1=0.7713, PSD=0.0371, Diversity=9.2328, Precision=0.9399, Recall=0.8975
+2026-04-30 11:11:36,811 INFO --> 	 Eva. Iter 220 :, FID. 6.9672, ACC. 21.0954, EEG_ACC. 21.8728, R2. 0.6831, PCC. 0.8470, MSE. 0.2778, MAE(pos). 0.3346, RMSE. 0.5208, ADE. 2.4017, FDE. 2.6073, MAE(rot). 1.0845
+2026-04-30 11:11:36,811 INFO --> 	 Motion Quality: ContactF1. 0.7713, PSD. 0.0371, Diversity. 9.2328, Precision. 0.9399, Recall. 0.8975
+2026-04-30 11:11:43,411 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_220_10_11_gt.npy
+2026-04-30 11:11:49,792 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_220_10_11_pred.npy
+2026-04-30 11:11:58,441 INFO [GF-t2m] Iter 240 : Total 0.42042 | CE 0.00000 | Geom 0.42042 | τ 0.0946 | TokenACC 0.00%
+2026-04-30 11:12:02,474 INFO --> Motion Quality Metrics: ContactF1=0.7611, PSD=0.0371, Diversity=9.1725, Precision=0.9329, Recall=0.9081
+2026-04-30 11:12:02,474 INFO --> 	 Eva. Iter 240 :, FID. 6.7423, ACC. 20.8127, EEG_ACC. 21.7314, R2. 0.6954, PCC. 0.8485, MSE. 0.2677, MAE(pos). 0.3288, RMSE. 0.5112, ADE. 2.3565, FDE. 2.5547, MAE(rot). 1.0734
+2026-04-30 11:12:02,475 INFO --> 	 Motion Quality: ContactF1. 0.7611, PSD. 0.0371, Diversity. 9.1725, Precision. 0.9329, Recall. 0.9081
+2026-04-30 11:12:08,956 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_240_10_11_gt.npy
+2026-04-30 11:12:15,467 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_240_10_11_pred.npy
+2026-04-30 11:12:15,468 INFO --> --> 	 RMSE Improved from 0.51557 to 0.51118 !!!
+2026-04-30 11:12:24,981 INFO [GF-t2m] Iter 260 : Total 0.40643 | CE 0.00000 | Geom 0.40643 | τ 0.0942 | TokenACC 0.00%
+2026-04-30 11:12:29,143 INFO --> Motion Quality Metrics: ContactF1=0.7636, PSD=0.0371, Diversity=9.1693, Precision=0.9541, Recall=0.8834
+2026-04-30 11:12:29,144 INFO --> 	 Eva. Iter 260 :, FID. 6.8466, ACC. 20.8127, EEG_ACC. 21.6961, R2. 0.6921, PCC. 0.8512, MSE. 0.2678, MAE(pos). 0.3295, RMSE. 0.5108, ADE. 2.3705, FDE. 2.5774, MAE(rot). 1.0814
+2026-04-30 11:12:29,144 INFO --> 	 Motion Quality: ContactF1. 0.7636, PSD. 0.0371, Diversity. 9.1693, Precision. 0.9541, Recall. 0.8834
+2026-04-30 11:12:35,745 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_260_10_11_gt.npy
+2026-04-30 11:12:42,310 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_260_10_11_pred.npy
+2026-04-30 11:12:42,311 INFO --> --> 	 RMSE Improved from 0.51118 to 0.51080 !!!
+2026-04-30 11:12:51,994 INFO [GF-t2m] Iter 280 : Total 0.39147 | CE 0.00000 | Geom 0.39147 | τ 0.0937 | TokenACC 0.00%
+2026-04-30 11:12:56,081 INFO --> Motion Quality Metrics: ContactF1=0.7671, PSD=0.0371, Diversity=9.2059, Precision=0.9293, Recall=0.9152
+2026-04-30 11:12:56,082 INFO --> 	 Eva. Iter 280 :, FID. 7.1585, ACC. 20.7774, EEG_ACC. 21.5194, R2. 0.6910, PCC. 0.8497, MSE. 0.2696, MAE(pos). 0.3296, RMSE. 0.5131, ADE. 2.3673, FDE. 2.5713, MAE(rot). 1.0817
+2026-04-30 11:12:56,082 INFO --> 	 Motion Quality: ContactF1. 0.7671, PSD. 0.0371, Diversity. 9.2059, Precision. 0.9293, Recall. 0.9152
+2026-04-30 11:13:02,648 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_280_10_11_gt.npy
+2026-04-30 11:13:09,246 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_280_10_11_pred.npy
+2026-04-30 11:13:17,903 INFO [GF-t2m] Iter 300 : Total 0.39757 | CE 0.00000 | Geom 0.39757 | τ 0.0933 | TokenACC 0.00%
+2026-04-30 11:13:21,988 INFO --> Motion Quality Metrics: ContactF1=0.7530, PSD=0.0374, Diversity=9.2286, Precision=0.9399, Recall=0.9046
+2026-04-30 11:13:21,989 INFO --> 	 Eva. Iter 300 :, FID. 7.6296, ACC. 20.2120, EEG_ACC. 21.5548, R2. 0.6854, PCC. 0.8479, MSE. 0.2761, MAE(pos). 0.3312, RMSE. 0.5184, ADE. 2.3831, FDE. 2.5302, MAE(rot). 1.0869
+2026-04-30 11:13:21,989 INFO --> 	 Motion Quality: ContactF1. 0.7530, PSD. 0.0374, Diversity. 9.2286, Precision. 0.9399, Recall. 0.9046
+2026-04-30 11:13:28,602 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_300_10_11_gt.npy
+2026-04-30 11:13:35,246 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_300_10_11_pred.npy
+2026-04-30 11:13:44,475 INFO [GF-t2m] Iter 320 : Total 0.39349 | CE 0.00000 | Geom 0.39349 | τ 0.0929 | TokenACC 0.00%
+2026-04-30 11:13:48,573 INFO --> Motion Quality Metrics: ContactF1=0.7653, PSD=0.0371, Diversity=9.1807, Precision=0.9399, Recall=0.8940
+2026-04-30 11:13:48,573 INFO --> 	 Eva. Iter 320 :, FID. 7.7935, ACC. 20.0000, EEG_ACC. 21.5194, R2. 0.6901, PCC. 0.8486, MSE. 0.2723, MAE(pos). 0.3302, RMSE. 0.5149, ADE. 2.3709, FDE. 2.5200, MAE(rot). 1.0970
+2026-04-30 11:13:48,573 INFO --> 	 Motion Quality: ContactF1. 0.7653, PSD. 0.0371, Diversity. 9.1807, Precision. 0.9399, Recall. 0.8940
+2026-04-30 11:13:55,347 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_320_10_11_gt.npy
+2026-04-30 11:14:01,897 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_320_10_11_pred.npy
+2026-04-30 11:14:10,934 INFO [GF-t2m] Iter 340 : Total 0.37598 | CE 0.00000 | Geom 0.37598 | τ 0.0924 | TokenACC 0.00%
+2026-04-30 11:14:15,422 INFO --> Motion Quality Metrics: ContactF1=0.7594, PSD=0.0371, Diversity=9.1695, Precision=0.9399, Recall=0.9046
+2026-04-30 11:14:15,423 INFO --> 	 Eva. Iter 340 :, FID. 7.6961, ACC. 20.1413, EEG_ACC. 21.6608, R2. 0.7046, PCC. 0.8526, MSE. 0.2555, MAE(pos). 0.3252, RMSE. 0.5001, ADE. 2.3157, FDE. 2.4714, MAE(rot). 1.0925
+2026-04-30 11:14:15,423 INFO --> 	 Motion Quality: ContactF1. 0.7594, PSD. 0.0371, Diversity. 9.1695, Precision. 0.9399, Recall. 0.9046
+2026-04-30 11:14:22,441 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_340_10_11_gt.npy
+2026-04-30 11:14:28,829 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_340_10_11_pred.npy
+2026-04-30 11:14:28,830 INFO --> --> 	 RMSE Improved from 0.51080 to 0.50012 !!!
+2026-04-30 11:14:38,003 INFO [GF-t2m] Iter 360 : Total 0.38448 | CE 0.00000 | Geom 0.38448 | τ 0.0920 | TokenACC 0.00%
+2026-04-30 11:14:42,960 INFO --> Motion Quality Metrics: ContactF1=0.7547, PSD=0.0373, Diversity=9.2207, Precision=0.9435, Recall=0.9011
+2026-04-30 11:14:42,961 INFO --> 	 Eva. Iter 360 :, FID. 7.4066, ACC. 20.3534, EEG_ACC. 21.8728, R2. 0.7055, PCC. 0.8561, MSE. 0.2537, MAE(pos). 0.3210, RMSE. 0.4980, ADE. 2.3092, FDE. 2.4480, MAE(rot). 1.0883
+2026-04-30 11:14:42,961 INFO --> 	 Motion Quality: ContactF1. 0.7547, PSD. 0.0373, Diversity. 9.2207, Precision. 0.9435, Recall. 0.9011
+2026-04-30 11:14:49,575 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_360_10_11_gt.npy
+2026-04-30 11:14:56,153 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_360_10_11_pred.npy
+2026-04-30 11:14:56,153 INFO --> --> 	 RMSE Improved from 0.50012 to 0.49798 !!!
+2026-04-30 11:15:05,648 INFO [GF-t2m] Iter 380 : Total 0.37456 | CE 0.00000 | Geom 0.37456 | τ 0.0916 | TokenACC 0.00%
+2026-04-30 11:15:09,778 INFO --> Motion Quality Metrics: ContactF1=0.7723, PSD=0.0373, Diversity=9.2138, Precision=0.9293, Recall=0.9117
+2026-04-30 11:15:09,778 INFO --> 	 Eva. Iter 380 :, FID. 7.8827, ACC. 19.9647, EEG_ACC. 21.8728, R2. 0.6987, PCC. 0.8532, MSE. 0.2619, MAE(pos). 0.3350, RMSE. 0.5061, ADE. 2.3580, FDE. 2.5162, MAE(rot). 1.1016
+2026-04-30 11:15:09,778 INFO --> 	 Motion Quality: ContactF1. 0.7723, PSD. 0.0373, Diversity. 9.2138, Precision. 0.9293, Recall. 0.9117
+2026-04-30 11:15:16,406 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_380_10_11_gt.npy
+2026-04-30 11:15:22,785 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_380_10_11_pred.npy
+2026-04-30 11:15:31,807 INFO [GF-t2m] Iter 400 : Total 0.37422 | CE 0.00000 | Geom 0.37422 | τ 0.0912 | TokenACC 0.00%
+2026-04-30 11:15:36,040 INFO --> Motion Quality Metrics: ContactF1=0.7383, PSD=0.0374, Diversity=9.1916, Precision=0.9399, Recall=0.9152
+2026-04-30 11:15:36,040 INFO --> 	 Eva. Iter 400 :, FID. 7.9619, ACC. 20.1060, EEG_ACC. 21.6608, R2. 0.6939, PCC. 0.8510, MSE. 0.2657, MAE(pos). 0.3252, RMSE. 0.5092, ADE. 2.3372, FDE. 2.4855, MAE(rot). 1.1064
+2026-04-30 11:15:36,041 INFO --> 	 Motion Quality: ContactF1. 0.7383, PSD. 0.0374, Diversity. 9.1916, Precision. 0.9399, Recall. 0.9152
+2026-04-30 11:15:42,701 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_400_10_11_gt.npy
+2026-04-30 11:15:49,423 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_400_10_11_pred.npy
+2026-04-30 11:15:58,088 INFO [GF-t2m] Iter 420 : Total 0.37007 | CE 0.00000 | Geom 0.37007 | τ 0.0908 | TokenACC 0.00%
+2026-04-30 11:16:02,132 INFO --> Motion Quality Metrics: ContactF1=0.7414, PSD=0.0374, Diversity=9.2320, Precision=0.9399, Recall=0.9081
+2026-04-30 11:16:02,132 INFO --> 	 Eva. Iter 420 :, FID. 7.8662, ACC. 20.1060, EEG_ACC. 21.6961, R2. 0.6939, PCC. 0.8536, MSE. 0.2662, MAE(pos). 0.3267, RMSE. 0.5094, ADE. 2.3422, FDE. 2.4909, MAE(rot). 1.1060
+2026-04-30 11:16:02,132 INFO --> 	 Motion Quality: ContactF1. 0.7414, PSD. 0.0374, Diversity. 9.2320, Precision. 0.9399, Recall. 0.9081
+2026-04-30 11:16:08,753 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_420_10_11_gt.npy
+2026-04-30 11:16:15,079 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_420_10_11_pred.npy
+2026-04-30 11:16:24,152 INFO [GF-t2m] Iter 440 : Total 0.37734 | CE 0.00000 | Geom 0.37734 | τ 0.0903 | TokenACC 0.00%
+2026-04-30 11:16:28,157 INFO --> Motion Quality Metrics: ContactF1=0.7304, PSD=0.0376, Diversity=9.2328, Precision=0.9435, Recall=0.9081
+2026-04-30 11:16:28,157 INFO --> 	 Eva. Iter 440 :, FID. 7.7562, ACC. 19.6820, EEG_ACC. 21.4488, R2. 0.7057, PCC. 0.8546, MSE. 0.2599, MAE(pos). 0.3335, RMSE. 0.5032, ADE. 2.3439, FDE. 2.4843, MAE(rot). 1.1019
+2026-04-30 11:16:28,158 INFO --> 	 Motion Quality: ContactF1. 0.7304, PSD. 0.0376, Diversity. 9.2328, Precision. 0.9435, Recall. 0.9081
+2026-04-30 11:16:34,754 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_440_10_11_gt.npy
+2026-04-30 11:16:41,217 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_440_10_11_pred.npy
+2026-04-30 11:16:50,255 INFO [GF-t2m] Iter 460 : Total 0.35338 | CE 0.00000 | Geom 0.35338 | τ 0.0899 | TokenACC 0.00%
+2026-04-30 11:16:54,296 INFO --> Motion Quality Metrics: ContactF1=0.7329, PSD=0.0377, Diversity=9.1579, Precision=0.9470, Recall=0.8975
+2026-04-30 11:16:54,296 INFO --> 	 Eva. Iter 460 :, FID. 7.8547, ACC. 19.4700, EEG_ACC. 21.4841, R2. 0.7058, PCC. 0.8569, MSE. 0.2547, MAE(pos). 0.3200, RMSE. 0.4990, ADE. 2.3007, FDE. 2.4612, MAE(rot). 1.1066
+2026-04-30 11:16:54,296 INFO --> 	 Motion Quality: ContactF1. 0.7329, PSD. 0.0377, Diversity. 9.1579, Precision. 0.9470, Recall. 0.8975
+2026-04-30 11:17:00,790 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_460_10_11_gt.npy
+2026-04-30 11:18:20,367 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_520_10_11_gt.npy
+2026-04-30 11:18:26,849 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_520_10_11_pred.npy
+2026-04-30 11:18:26,849 INFO --> --> 	 RMSE Improved from 0.49093 to 0.48373 !!!
+2026-04-30 11:18:36,076 INFO [GF-t2m] Iter 540 : Total 0.34318 | CE 0.00000 | Geom 0.34318 | τ 0.0883 | TokenACC 0.00%
+2026-04-30 11:18:40,161 INFO --> Motion Quality Metrics: ContactF1=0.7442, PSD=0.0376, Diversity=9.2136, Precision=0.9435, Recall=0.9046
+2026-04-30 11:18:40,161 INFO --> 	 Eva. Iter 540 :, FID. 7.6052, ACC. 19.7527, EEG_ACC. 21.4488, R2. 0.7091, PCC. 0.8586, MSE. 0.2511, MAE(pos). 0.3186, RMSE. 0.4954, ADE. 2.2892, FDE. 2.4661, MAE(rot). 1.1192
+2026-04-30 11:18:40,162 INFO --> 	 Motion Quality: ContactF1. 0.7442, PSD. 0.0376, Diversity. 9.2136, Precision. 0.9435, Recall. 0.9046
+2026-04-30 11:18:46,796 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_540_10_11_gt.npy
+2026-04-30 11:18:53,273 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_540_10_11_pred.npy
+2026-04-30 11:19:02,338 INFO [GF-t2m] Iter 560 : Total 0.34980 | CE 0.00000 | Geom 0.34980 | τ 0.0879 | TokenACC 0.00%
+2026-04-30 11:19:06,400 INFO --> Motion Quality Metrics: ContactF1=0.7543, PSD=0.0373, Diversity=9.2290, Precision=0.9435, Recall=0.9011
+2026-04-30 11:19:06,400 INFO --> 	 Eva. Iter 560 :, FID. 7.6317, ACC. 19.6466, EEG_ACC. 21.4488, R2. 0.7206, PCC. 0.8624, MSE. 0.2408, MAE(pos). 0.3096, RMSE. 0.4854, ADE. 2.2347, FDE. 2.4052, MAE(rot). 1.1098
+2026-04-30 11:19:06,400 INFO --> 	 Motion Quality: ContactF1. 0.7543, PSD. 0.0373, Diversity. 9.2290, Precision. 0.9435, Recall. 0.9011
+2026-04-30 11:19:12,960 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_560_10_11_gt.npy
+2026-04-30 11:19:19,538 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_560_10_11_pred.npy
+2026-04-30 11:19:28,574 INFO [GF-t2m] Iter 580 : Total 0.33733 | CE 0.00000 | Geom 0.33733 | τ 0.0875 | TokenACC 0.00%
+2026-04-30 11:19:33,423 INFO --> Motion Quality Metrics: ContactF1=0.7714, PSD=0.0371, Diversity=9.2267, Precision=0.9293, Recall=0.9223
+2026-04-30 11:19:33,423 INFO --> 	 Eva. Iter 580 :, FID. 7.9333, ACC. 19.5760, EEG_ACC. 21.4488, R2. 0.7165, PCC. 0.8606, MSE. 0.2456, MAE(pos). 0.3171, RMSE. 0.4902, ADE. 2.2633, FDE. 2.4535, MAE(rot). 1.1117
+2026-04-30 11:19:33,423 INFO --> 	 Motion Quality: ContactF1. 0.7714, PSD. 0.0371, Diversity. 9.2267, Precision. 0.9293, Recall. 0.9223
+2026-04-30 11:19:39,995 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_580_10_11_gt.npy
+2026-04-30 11:19:46,492 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_580_10_11_pred.npy
+2026-04-30 11:19:55,213 INFO [GF-t2m] Iter 600 : Total 0.34542 | CE 0.00000 | Geom 0.34542 | τ 0.0871 | TokenACC 0.00%
+2026-04-30 11:19:59,943 INFO --> Motion Quality Metrics: ContactF1=0.7561, PSD=0.0375, Diversity=9.2899, Precision=0.9399, Recall=0.9152
+2026-04-30 11:19:59,943 INFO --> 	 Eva. Iter 600 :, FID. 7.9934, ACC. 19.1519, EEG_ACC. 21.4841, R2. 0.7164, PCC. 0.8594, MSE. 0.2429, MAE(pos). 0.3168, RMSE. 0.4879, ADE. 2.2591, FDE. 2.4099, MAE(rot). 1.1134
+2026-04-30 11:19:59,943 INFO --> 	 Motion Quality: ContactF1. 0.7561, PSD. 0.0375, Diversity. 9.2899, Precision. 0.9399, Recall. 0.9152
+2026-04-30 11:20:06,567 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_600_10_11_gt.npy
+2026-04-30 11:20:13,070 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_600_10_11_pred.npy
+2026-04-30 11:20:22,293 INFO [GF-t2m] Iter 620 : Total 0.33561 | CE 0.00000 | Geom 0.33561 | τ 0.0867 | TokenACC 0.00%
+2026-04-30 11:20:26,412 INFO --> Motion Quality Metrics: ContactF1=0.7554, PSD=0.0377, Diversity=9.2529, Precision=0.9505, Recall=0.8975
+2026-04-30 11:20:26,412 INFO --> 	 Eva. Iter 620 :, FID. 7.9230, ACC. 19.1873, EEG_ACC. 21.3428, R2. 0.7054, PCC. 0.8586, MSE. 0.2480, MAE(pos). 0.3211, RMSE. 0.4933, ADE. 2.2993, FDE. 2.4687, MAE(rot). 1.1224
+2026-04-30 11:20:26,412 INFO --> 	 Motion Quality: ContactF1. 0.7554, PSD. 0.0377, Diversity. 9.2529, Precision. 0.9505, Recall. 0.8975
+2026-04-30 11:20:33,016 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_620_10_11_gt.npy
+2026-04-30 11:20:39,405 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_620_10_11_pred.npy
+2026-04-30 11:20:48,464 INFO [GF-t2m] Iter 640 : Total 0.33529 | CE 0.00000 | Geom 0.33529 | τ 0.0863 | TokenACC 0.00%
+2026-04-30 11:20:52,572 INFO --> Motion Quality Metrics: ContactF1=0.7497, PSD=0.0375, Diversity=9.3013, Precision=0.9470, Recall=0.8905
+2026-04-30 11:20:52,572 INFO --> 	 Eva. Iter 640 :, FID. 7.8827, ACC. 18.9399, EEG_ACC. 21.4134, R2. 0.7107, PCC. 0.8587, MSE. 0.2479, MAE(pos). 0.3155, RMSE. 0.4923, ADE. 2.2807, FDE. 2.4567, MAE(rot). 1.1254
+2026-04-30 11:20:52,572 INFO --> 	 Motion Quality: ContactF1. 0.7497, PSD. 0.0375, Diversity. 9.3013, Precision. 0.9470, Recall. 0.8905
+2026-04-30 11:20:59,298 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_640_10_11_gt.npy
+2026-04-30 11:21:05,921 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_640_10_11_pred.npy
+2026-04-30 11:21:14,666 INFO [GF-t2m] Iter 660 : Total 0.33666 | CE 0.00000 | Geom 0.33666 | τ 0.0859 | TokenACC 0.00%
+2026-04-30 11:21:18,752 INFO --> Motion Quality Metrics: ContactF1=0.7564, PSD=0.0376, Diversity=9.2629, Precision=0.9470, Recall=0.8905
+2026-04-30 11:21:18,752 INFO --> 	 Eva. Iter 660 :, FID. 8.0737, ACC. 18.7633, EEG_ACC. 21.3074, R2. 0.7242, PCC. 0.8613, MSE. 0.2378, MAE(pos). 0.3123, RMSE. 0.4827, ADE. 2.2334, FDE. 2.4408, MAE(rot). 1.1174
+2026-04-30 11:21:18,752 INFO --> 	 Motion Quality: ContactF1. 0.7564, PSD. 0.0376, Diversity. 9.2629, Precision. 0.9470, Recall. 0.8905
+2026-04-30 11:21:25,273 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_660_10_11_gt.npy
+2026-04-30 11:21:31,810 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_660_10_11_pred.npy
+2026-04-30 11:21:31,810 INFO --> --> 	 RMSE Improved from 0.48373 to 0.48275 !!!
+2026-04-30 11:21:41,389 INFO [GF-t2m] Iter 680 : Total 0.33150 | CE 0.00000 | Geom 0.33150 | τ 0.0855 | TokenACC 0.00%
+2026-04-30 11:21:45,396 INFO --> Motion Quality Metrics: ContactF1=0.7606, PSD=0.0374, Diversity=9.2598, Precision=0.9435, Recall=0.9011
+2026-04-30 11:21:45,396 INFO --> 	 Eva. Iter 680 :, FID. 8.2093, ACC. 18.4099, EEG_ACC. 21.3428, R2. 0.7153, PCC. 0.8610, MSE. 0.2441, MAE(pos). 0.3177, RMSE. 0.4885, ADE. 2.2786, FDE. 2.4766, MAE(rot). 1.1375
+2026-04-30 11:21:45,397 INFO --> 	 Motion Quality: ContactF1. 0.7606, PSD. 0.0374, Diversity. 9.2598, Precision. 0.9435, Recall. 0.9011
+2026-04-30 11:21:52,074 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_680_10_11_gt.npy
+2026-04-30 11:21:58,541 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_680_10_11_pred.npy
+2026-04-30 11:22:07,760 INFO [GF-t2m] Iter 700 : Total 0.33034 | CE 0.00000 | Geom 0.33034 | τ 0.0851 | TokenACC 0.00%
+2026-04-30 11:24:20,335 INFO [GF-t2m] Iter 800 : Total 0.32622 | CE 0.00000 | Geom 0.32622 | τ 0.0831 | TokenACC 0.00%
+2026-04-30 11:24:25,321 INFO --> Motion Quality Metrics: ContactF1=0.7601, PSD=0.0374, Diversity=9.2967, Precision=0.9152, Recall=0.8693
+2026-04-30 11:24:25,321 INFO --> 	 Eva. Iter 800 :, FID. 8.5879, ACC. 17.7385, EEG_ACC. 20.8127, R2. 0.7181, PCC. 0.8613, MSE. 0.2430, MAE(pos). 0.3179, RMSE. 0.4878, ADE. 2.2616, FDE. 2.4330, MAE(rot). 1.1552
+2026-04-30 11:24:25,321 INFO --> 	 Motion Quality: ContactF1. 0.7601, PSD. 0.0374, Diversity. 9.2967, Precision. 0.9152, Recall. 0.8693
+2026-04-30 11:24:31,880 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_800_10_11_gt.npy
+2026-04-30 11:24:38,413 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_800_10_11_pred.npy
+2026-04-30 11:24:47,480 INFO [GF-t2m] Iter 820 : Total 0.31960 | CE 0.00000 | Geom 0.31960 | τ 0.0827 | TokenACC 0.00%
+2026-04-30 11:24:52,279 INFO --> Motion Quality Metrics: ContactF1=0.7512, PSD=0.0376, Diversity=9.2456, Precision=0.9364, Recall=0.8905
+2026-04-30 11:24:52,280 INFO --> 	 Eva. Iter 820 :, FID. 8.3651, ACC. 18.0565, EEG_ACC. 21.1307, R2. 0.7225, PCC. 0.8647, MSE. 0.2351, MAE(pos). 0.3090, RMSE. 0.4803, ADE. 2.2330, FDE. 2.4049, MAE(rot). 1.1658
+2026-04-30 11:24:52,280 INFO --> 	 Motion Quality: ContactF1. 0.7512, PSD. 0.0376, Diversity. 9.2456, Precision. 0.9364, Recall. 0.8905
+2026-04-30 11:24:58,877 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_820_10_11_gt.npy
+2026-04-30 11:25:05,603 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_820_10_11_pred.npy
+2026-04-30 11:25:14,449 INFO [GF-t2m] Iter 840 : Total 0.31947 | CE 0.00000 | Geom 0.31947 | τ 0.0824 | TokenACC 0.00%
+2026-04-30 11:25:18,548 INFO --> Motion Quality Metrics: ContactF1=0.7530, PSD=0.0374, Diversity=9.2579, Precision=0.9293, Recall=0.8869
+2026-04-30 11:25:18,548 INFO --> 	 Eva. Iter 840 :, FID. 8.2868, ACC. 18.0919, EEG_ACC. 21.2367, R2. 0.7247, PCC. 0.8631, MSE. 0.2347, MAE(pos). 0.3088, RMSE. 0.4800, ADE. 2.2272, FDE. 2.3915, MAE(rot). 1.1624
+2026-04-30 11:25:18,548 INFO --> 	 Motion Quality: ContactF1. 0.7530, PSD. 0.0374, Diversity. 9.2579, Precision. 0.9293, Recall. 0.8869
+2026-04-30 11:25:25,214 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_840_10_11_gt.npy
+2026-04-30 11:25:32,077 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_840_10_11_pred.npy
+2026-04-30 11:25:41,217 INFO [GF-t2m] Iter 860 : Total 0.32189 | CE 0.00000 | Geom 0.32189 | τ 0.0820 | TokenACC 0.00%
+2026-04-30 11:25:45,279 INFO --> Motion Quality Metrics: ContactF1=0.7535, PSD=0.0375, Diversity=9.3047, Precision=0.9293, Recall=0.8940
+2026-04-30 11:25:45,279 INFO --> 	 Eva. Iter 860 :, FID. 8.3507, ACC. 18.6572, EEG_ACC. 21.3428, R2. 0.7253, PCC. 0.8665, MSE. 0.2309, MAE(pos). 0.3128, RMSE. 0.4760, ADE. 2.2384, FDE. 2.4122, MAE(rot). 1.1552
+2026-04-30 11:25:45,279 INFO --> 	 Motion Quality: ContactF1. 0.7535, PSD. 0.0375, Diversity. 9.3047, Precision. 0.9293, Recall. 0.8940
+2026-04-30 11:38:16,979 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1420_10_11_gt.npy
+2026-04-30 11:38:23,444 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1420_10_11_pred.npy
+2026-04-30 11:38:32,306 INFO [GF-t2m] Iter 1440 : Total 0.29170 | CE 0.00000 | Geom 0.29170 | τ 0.0717 | TokenACC 0.00%
+2026-04-30 11:38:36,454 INFO --> Motion Quality Metrics: ContactF1=0.7606, PSD=0.0372, Diversity=9.3853, Precision=0.9046, Recall=0.8445
+2026-04-30 11:38:36,455 INFO --> 	 Eva. Iter 1440 :, FID. 9.9528, ACC. 18.5866, EEG_ACC. 20.8481, R2. 0.7397, PCC. 0.8723, MSE. 0.2180, MAE(pos). 0.3025, RMSE. 0.4623, ADE. 2.1641, FDE. 2.3369, MAE(rot). 1.1952
+2026-04-30 11:38:36,455 INFO --> 	 Motion Quality: ContactF1. 0.7606, PSD. 0.0372, Diversity. 9.3853, Precision. 0.9046, Recall. 0.8445
+2026-04-30 11:38:43,055 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1440_10_11_gt.npy
+2026-04-30 11:38:49,916 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1440_10_11_pred.npy
+2026-04-30 11:38:59,097 INFO [GF-t2m] Iter 1460 : Total 0.29139 | CE 0.00000 | Geom 0.29139 | τ 0.0714 | TokenACC 0.00%
+2026-04-30 11:39:03,316 INFO --> Motion Quality Metrics: ContactF1=0.7520, PSD=0.0372, Diversity=9.3030, Precision=0.9011, Recall=0.8410
+2026-04-30 11:39:03,316 INFO --> 	 Eva. Iter 1460 :, FID. 9.8615, ACC. 18.5159, EEG_ACC. 20.8481, R2. 0.7362, PCC. 0.8719, MSE. 0.2213, MAE(pos). 0.3019, RMSE. 0.4655, ADE. 2.1688, FDE. 2.3617, MAE(rot). 1.2042
+2026-04-30 11:39:03,317 INFO --> 	 Motion Quality: ContactF1. 0.7520, PSD. 0.0372, Diversity. 9.3030, Precision. 0.9011, Recall. 0.8410
+2026-04-30 11:39:09,950 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1460_10_11_gt.npy
+2026-04-30 11:39:16,366 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1460_10_11_pred.npy
+2026-04-30 11:39:25,528 INFO [GF-t2m] Iter 1480 : Total 0.28900 | CE 0.00000 | Geom 0.28900 | τ 0.0710 | TokenACC 0.00%
+2026-04-30 11:39:29,842 INFO --> Motion Quality Metrics: ContactF1=0.7533, PSD=0.0374, Diversity=9.3078, Precision=0.9117, Recall=0.8587
+2026-04-30 11:39:29,842 INFO --> 	 Eva. Iter 1480 :, FID. 9.7536, ACC. 18.5159, EEG_ACC. 21.0247, R2. 0.7359, PCC. 0.8688, MSE. 0.2243, MAE(pos). 0.3016, RMSE. 0.4691, ADE. 2.1697, FDE. 2.3625, MAE(rot). 1.2153
+2026-04-30 11:39:29,842 INFO --> 	 Motion Quality: ContactF1. 0.7533, PSD. 0.0374, Diversity. 9.3078, Precision. 0.9117, Recall. 0.8587
+2026-04-30 11:39:36,294 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1480_10_11_gt.npy
+2026-04-30 11:39:42,835 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1480_10_11_pred.npy
+2026-04-30 11:39:51,589 INFO [GF-t2m] Iter 1500 : Total 0.28883 | CE 0.00000 | Geom 0.28883 | τ 0.0707 | TokenACC 0.00%
+2026-04-30 11:39:56,356 INFO --> Motion Quality Metrics: ContactF1=0.7639, PSD=0.0374, Diversity=9.3662, Precision=0.9117, Recall=0.8516
+2026-04-30 11:39:56,357 INFO --> 	 Eva. Iter 1500 :, FID. 9.6958, ACC. 18.6926, EEG_ACC. 20.8481, R2. 0.7302, PCC. 0.8694, MSE. 0.2266, MAE(pos). 0.3063, RMSE. 0.4714, ADE. 2.1928, FDE. 2.3975, MAE(rot). 1.2136
+2026-04-30 11:39:56,357 INFO --> 	 Motion Quality: ContactF1. 0.7639, PSD. 0.0374, Diversity. 9.3662, Precision. 0.9117, Recall. 0.8516
+2026-04-30 11:40:02,959 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1500_10_11_gt.npy
+2026-04-30 11:40:09,369 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1500_10_11_pred.npy
+2026-04-30 11:40:19,573 INFO [GF-t2m] Iter 1520 : Total 0.28492 | CE 0.00000 | Geom 0.28492 | τ 0.0704 | TokenACC 0.00%
+2026-04-30 11:40:23,740 INFO --> Motion Quality Metrics: ContactF1=0.7570, PSD=0.0375, Diversity=9.3754, Precision=0.9152, Recall=0.8551
+2026-04-30 11:40:23,741 INFO --> 	 Eva. Iter 1520 :, FID. 9.6092, ACC. 18.7986, EEG_ACC. 20.6007, R2. 0.7334, PCC. 0.8689, MSE. 0.2253, MAE(pos). 0.3028, RMSE. 0.4701, ADE. 2.1799, FDE. 2.3812, MAE(rot). 1.2074
+2026-04-30 11:40:23,741 INFO --> 	 Motion Quality: ContactF1. 0.7570, PSD. 0.0375, Diversity. 9.3754, Precision. 0.9152, Recall. 0.8551
+2026-04-30 11:40:30,342 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1520_10_11_gt.npy
+2026-04-30 11:40:36,825 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1520_10_11_pred.npy
+2026-04-30 11:40:46,041 INFO [GF-t2m] Iter 1540 : Total 0.28333 | CE 0.00000 | Geom 0.28333 | τ 0.0701 | TokenACC 0.00%
+2026-04-30 11:40:50,198 INFO --> Motion Quality Metrics: ContactF1=0.7579, PSD=0.0375, Diversity=9.2870, Precision=0.9152, Recall=0.8551
+2026-04-30 11:40:50,199 INFO --> 	 Eva. Iter 1540 :, FID. 9.6622, ACC. 18.7633, EEG_ACC. 20.8834, R2. 0.7380, PCC. 0.8702, MSE. 0.2220, MAE(pos). 0.3018, RMSE. 0.4665, ADE. 2.1616, FDE. 2.3475, MAE(rot). 1.2061
+2026-04-30 11:40:50,199 INFO --> 	 Motion Quality: ContactF1. 0.7579, PSD. 0.0375, Diversity. 9.2870, Precision. 0.9152, Recall. 0.8551
+2026-04-30 11:40:56,822 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1540_10_11_gt.npy
+2026-04-30 11:41:03,206 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1540_10_11_pred.npy
+2026-04-30 11:41:11,965 INFO [GF-t2m] Iter 1560 : Total 0.28811 | CE 0.00000 | Geom 0.28811 | τ 0.0697 | TokenACC 0.00%
+2026-04-30 11:41:16,048 INFO --> Motion Quality Metrics: ContactF1=0.7577, PSD=0.0374, Diversity=9.3147, Precision=0.9187, Recall=0.8551
+2026-04-30 11:41:16,049 INFO --> 	 Eva. Iter 1560 :, FID. 9.7139, ACC. 18.6219, EEG_ACC. 20.7774, R2. 0.7351, PCC. 0.8708, MSE. 0.2234, MAE(pos). 0.3026, RMSE. 0.4677, ADE. 2.1728, FDE. 2.3719, MAE(rot). 1.2101
+2026-04-30 11:41:16,049 INFO --> 	 Motion Quality: ContactF1. 0.7577, PSD. 0.0374, Diversity. 9.3147, Precision. 0.9187, Recall. 0.8551
+2026-04-30 11:41:22,758 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1560_10_11_gt.npy
+2026-04-30 11:41:29,557 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1560_10_11_pred.npy
+2026-04-30 11:41:38,717 INFO [GF-t2m] Iter 1580 : Total 0.29066 | CE 0.00000 | Geom 0.29066 | τ 0.0694 | TokenACC 0.00%
+2026-04-30 11:41:42,861 INFO --> Motion Quality Metrics: ContactF1=0.7599, PSD=0.0374, Diversity=9.3371, Precision=0.9223, Recall=0.8551
+2026-04-30 11:41:42,861 INFO --> 	 Eva. Iter 1580 :, FID. 9.6425, ACC. 18.4099, EEG_ACC. 20.6714, R2. 0.7394, PCC. 0.8713, MSE. 0.2194, MAE(pos). 0.2979, RMSE. 0.4644, ADE. 2.1512, FDE. 2.3345, MAE(rot). 1.2088
+2026-04-30 11:41:42,861 INFO --> 	 Motion Quality: ContactF1. 0.7599, PSD. 0.0374, Diversity. 9.3371, Precision. 0.9223, Recall. 0.8551
+2026-04-30 11:41:49,544 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1580_10_11_gt.npy
+2026-04-30 11:41:56,023 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1580_10_11_pred.npy
+2026-04-30 11:42:05,282 INFO [GF-t2m] Iter 1600 : Total 0.27861 | CE 0.00000 | Geom 0.27861 | τ 0.0691 | TokenACC 0.00%
+2026-04-30 11:42:09,428 INFO --> Motion Quality Metrics: ContactF1=0.7573, PSD=0.0374, Diversity=9.3335, Precision=0.9223, Recall=0.8375
+2026-04-30 11:42:09,429 INFO --> 	 Eva. Iter 1600 :, FID. 9.5439, ACC. 18.3039, EEG_ACC. 20.6714, R2. 0.7345, PCC. 0.8709, MSE. 0.2206, MAE(pos). 0.3007, RMSE. 0.4655, ADE. 2.1765, FDE. 2.3669, MAE(rot). 1.2122
+2026-04-30 11:42:09,429 INFO --> 	 Motion Quality: ContactF1. 0.7573, PSD. 0.0374, Diversity. 9.3335, Precision. 0.9223, Recall. 0.8375
+2026-04-30 11:42:16,177 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1600_10_11_gt.npy
+2026-04-30 11:42:22,644 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1600_10_11_pred.npy
+2026-04-30 11:42:31,430 INFO [GF-t2m] Iter 1620 : Total 0.28650 | CE 0.00000 | Geom 0.28650 | τ 0.0688 | TokenACC 0.00%
+2026-04-30 11:42:35,614 INFO --> Motion Quality Metrics: ContactF1=0.7633, PSD=0.0374, Diversity=9.3056, Precision=0.9152, Recall=0.8551
+2026-04-30 11:42:35,615 INFO --> 	 Eva. Iter 1620 :, FID. 9.6682, ACC. 18.3392, EEG_ACC. 20.7774, R2. 0.7339, PCC. 0.8694, MSE. 0.2250, MAE(pos). 0.3011, RMSE. 0.4699, ADE. 2.1708, FDE. 2.3506, MAE(rot). 1.2068
+2026-04-30 11:42:35,615 INFO --> 	 Motion Quality: ContactF1. 0.7633, PSD. 0.0374, Diversity. 9.3056, Precision. 0.9152, Recall. 0.8551
+2026-04-30 11:42:42,278 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1620_10_11_gt.npy
+2026-04-30 11:42:48,743 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1620_10_11_pred.npy
+2026-04-30 11:42:57,950 INFO [GF-t2m] Iter 1640 : Total 0.28089 | CE 0.00000 | Geom 0.28089 | τ 0.0685 | TokenACC 0.00%
+2026-04-30 11:43:02,320 INFO --> Motion Quality Metrics: ContactF1=0.7568, PSD=0.0376, Diversity=9.3215, Precision=0.9187, Recall=0.8445
+2026-04-30 11:43:02,320 INFO --> 	 Eva. Iter 1640 :, FID. 9.6179, ACC. 18.3392, EEG_ACC. 20.8127, R2. 0.7340, PCC. 0.8701, MSE. 0.2235, MAE(pos). 0.3036, RMSE. 0.4682, ADE. 2.1818, FDE. 2.3773, MAE(rot). 1.2124
+2026-04-30 11:43:02,320 INFO --> 	 Motion Quality: ContactF1. 0.7568, PSD. 0.0376, Diversity. 9.3215, Precision. 0.9187, Recall. 0.8445
+2026-04-30 11:43:09,710 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1640_10_11_gt.npy
+2026-04-30 11:43:16,208 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1640_10_11_pred.npy
+2026-04-30 11:43:25,413 INFO [GF-t2m] Iter 1660 : Total 0.27996 | CE 0.00000 | Geom 0.27996 | τ 0.0681 | TokenACC 0.00%
+2026-04-30 11:43:29,815 INFO --> Motion Quality Metrics: ContactF1=0.7550, PSD=0.0375, Diversity=9.2492, Precision=0.9293, Recall=0.8551
+2026-04-30 11:43:29,815 INFO --> 	 Eva. Iter 1660 :, FID. 9.5669, ACC. 18.3039, EEG_ACC. 20.5654, R2. 0.7390, PCC. 0.8711, MSE. 0.2210, MAE(pos). 0.3016, RMSE. 0.4654, ADE. 2.1613, FDE. 2.3410, MAE(rot). 1.2193
+2026-04-30 11:43:29,815 INFO --> 	 Motion Quality: ContactF1. 0.7550, PSD. 0.0375, Diversity. 9.2492, Precision. 0.9293, Recall. 0.8551
+2026-04-30 11:43:36,436 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1660_10_11_gt.npy
+2026-04-30 11:43:43,240 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1660_10_11_pred.npy
+2026-04-30 11:43:52,044 INFO [GF-t2m] Iter 1680 : Total 0.28255 | CE 0.00000 | Geom 0.28255 | τ 0.0678 | TokenACC 0.00%
+2026-04-30 11:43:56,151 INFO --> Motion Quality Metrics: ContactF1=0.7541, PSD=0.0374, Diversity=9.2757, Precision=0.9223, Recall=0.8269
+2026-04-30 11:43:56,152 INFO --> 	 Eva. Iter 1680 :, FID. 9.7983, ACC. 18.4452, EEG_ACC. 20.8127, R2. 0.7338, PCC. 0.8715, MSE. 0.2215, MAE(pos). 0.3037, RMSE. 0.4660, ADE. 2.1813, FDE. 2.3666, MAE(rot). 1.2225
+2026-04-30 11:43:56,152 INFO --> 	 Motion Quality: ContactF1. 0.7541, PSD. 0.0374, Diversity. 9.2757, Precision. 0.9223, Recall. 0.8269
+2026-04-30 11:44:02,712 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1680_10_11_gt.npy
+2026-04-30 11:44:09,167 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1680_10_11_pred.npy
+2026-04-30 11:44:18,634 INFO [GF-t2m] Iter 1700 : Total 0.28432 | CE 0.00000 | Geom 0.28432 | τ 0.0675 | TokenACC 0.00%
+2026-04-30 11:44:22,790 INFO --> Motion Quality Metrics: ContactF1=0.7590, PSD=0.0374, Diversity=9.2532, Precision=0.9258, Recall=0.8481
+2026-04-30 11:44:22,791 INFO --> 	 Eva. Iter 1700 :, FID. 9.8343, ACC. 18.5512, EEG_ACC. 20.7420, R2. 0.7387, PCC. 0.8732, MSE. 0.2186, MAE(pos). 0.2997, RMSE. 0.4627, ADE. 2.1614, FDE. 2.3744, MAE(rot). 1.2243
+2026-04-30 11:44:22,791 INFO --> 	 Motion Quality: ContactF1. 0.7590, PSD. 0.0374, Diversity. 9.2532, Precision. 0.9258, Recall. 0.8481
+2026-04-30 11:44:29,306 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1700_10_11_gt.npy
+2026-04-30 11:44:35,766 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1700_10_11_pred.npy
+2026-04-30 11:44:44,906 INFO [GF-t2m] Iter 1720 : Total 0.28108 | CE 0.00000 | Geom 0.28108 | τ 0.0672 | TokenACC 0.00%
+2026-04-30 11:44:48,996 INFO --> Motion Quality Metrics: ContactF1=0.7571, PSD=0.0375, Diversity=9.3020, Precision=0.9046, Recall=0.8127
+2026-04-30 11:44:48,996 INFO --> 	 Eva. Iter 1720 :, FID. 9.9981, ACC. 18.6219, EEG_ACC. 20.7774, R2. 0.7364, PCC. 0.8711, MSE. 0.2214, MAE(pos). 0.3011, RMSE. 0.4658, ADE. 2.1658, FDE. 2.3580, MAE(rot). 1.2241
+2026-04-30 11:44:48,996 INFO --> 	 Motion Quality: ContactF1. 0.7571, PSD. 0.0375, Diversity. 9.3020, Precision. 0.9046, Recall. 0.8127
+2026-04-30 11:44:55,463 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1720_10_11_gt.npy
+2026-04-30 11:45:02,006 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1720_10_11_pred.npy
+2026-04-30 11:45:10,967 INFO [GF-t2m] Iter 1740 : Total 0.28328 | CE 0.00000 | Geom 0.28328 | τ 0.0669 | TokenACC 0.00%
+2026-04-30 11:45:15,069 INFO --> Motion Quality Metrics: ContactF1=0.7589, PSD=0.0373, Diversity=9.2969, Precision=0.9046, Recall=0.8339
+2026-04-30 11:45:15,069 INFO --> 	 Eva. Iter 1740 :, FID. 9.8061, ACC. 18.6926, EEG_ACC. 20.9187, R2. 0.7429, PCC. 0.8722, MSE. 0.2152, MAE(pos). 0.2982, RMSE. 0.4599, ADE. 2.1427, FDE. 2.3355, MAE(rot). 1.2239
+2026-04-30 11:45:15,069 INFO --> 	 Motion Quality: ContactF1. 0.7589, PSD. 0.0373, Diversity. 9.2969, Precision. 0.9046, Recall. 0.8339
+2026-04-30 11:45:21,593 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1740_10_11_gt.npy
+2026-04-30 11:45:28,047 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1740_10_11_pred.npy
+2026-04-30 11:45:28,047 INFO --> --> 	 RMSE Improved from 0.46180 to 0.45992 !!!
+2026-04-30 11:45:37,800 INFO [GF-t2m] Iter 1760 : Total 0.28302 | CE 0.00000 | Geom 0.28302 | τ 0.0666 | TokenACC 0.00%
+2026-04-30 11:45:41,949 INFO --> Motion Quality Metrics: ContactF1=0.7544, PSD=0.0374, Diversity=9.3454, Precision=0.8975, Recall=0.8198
+2026-04-30 11:45:41,949 INFO --> 	 Eva. Iter 1760 :, FID. 9.6981, ACC. 18.6219, EEG_ACC. 20.7774, R2. 0.7383, PCC. 0.8729, MSE. 0.2168, MAE(pos). 0.2994, RMSE. 0.4612, ADE. 2.1612, FDE. 2.3483, MAE(rot). 1.2222
+2026-04-30 11:45:41,949 INFO --> 	 Motion Quality: ContactF1. 0.7544, PSD. 0.0374, Diversity. 9.3454, Precision. 0.8975, Recall. 0.8198
+2026-04-30 11:45:48,622 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1760_10_11_gt.npy
+2026-04-30 11:45:55,094 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1760_10_11_pred.npy
+2026-04-30 11:46:04,338 INFO [GF-t2m] Iter 1780 : Total 0.28553 | CE 0.00000 | Geom 0.28553 | τ 0.0663 | TokenACC 0.00%
+2026-04-30 11:46:08,513 INFO --> Motion Quality Metrics: ContactF1=0.7537, PSD=0.0374, Diversity=9.3692, Precision=0.8905, Recall=0.8339
+2026-04-30 11:46:08,514 INFO --> 	 Eva. Iter 1780 :, FID. 9.8875, ACC. 18.5866, EEG_ACC. 20.7420, R2. 0.7420, PCC. 0.8736, MSE. 0.2150, MAE(pos). 0.2985, RMSE. 0.4594, ADE. 2.1494, FDE. 2.3532, MAE(rot). 1.2255
+2026-04-30 11:46:08,514 INFO --> 	 Motion Quality: ContactF1. 0.7537, PSD. 0.0374, Diversity. 9.3692, Precision. 0.8905, Recall. 0.8339
+2026-04-30 11:46:15,052 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1780_10_11_gt.npy
+2026-04-30 11:46:21,837 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1780_10_11_pred.npy
+2026-04-30 11:46:21,837 INFO --> --> 	 RMSE Improved from 0.45992 to 0.45940 !!!
+2026-04-30 11:46:31,082 INFO [GF-t2m] Iter 1800 : Total 0.28032 | CE 0.00000 | Geom 0.28032 | τ 0.0660 | TokenACC 0.00%
+2026-04-30 11:46:36,179 INFO --> Motion Quality Metrics: ContactF1=0.7466, PSD=0.0374, Diversity=9.3339, Precision=0.9011, Recall=0.8269
+2026-04-30 11:46:36,179 INFO --> 	 Eva. Iter 1800 :, FID. 9.8691, ACC. 18.6572, EEG_ACC. 20.7774, R2. 0.7442, PCC. 0.8748, MSE. 0.2122, MAE(pos). 0.2964, RMSE. 0.4567, ADE. 2.1364, FDE. 2.3510, MAE(rot). 1.2355
+2026-04-30 11:46:36,179 INFO --> 	 Motion Quality: ContactF1. 0.7466, PSD. 0.0374, Diversity. 9.3339, Precision. 0.9011, Recall. 0.8269
+2026-04-30 11:46:42,858 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1800_10_11_gt.npy
+2026-04-30 11:46:49,440 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1800_10_11_pred.npy
+2026-04-30 11:46:49,440 INFO --> --> 	 RMSE Improved from 0.45940 to 0.45675 !!!
+2026-04-30 11:46:59,185 INFO [GF-t2m] Iter 1820 : Total 0.28163 | CE 0.00000 | Geom 0.28163 | τ 0.0657 | TokenACC 0.00%
+2026-04-30 11:47:03,298 INFO --> Motion Quality Metrics: ContactF1=0.7641, PSD=0.0373, Diversity=9.3408, Precision=0.9046, Recall=0.8269
+2026-04-30 11:47:03,298 INFO --> 	 Eva. Iter 1820 :, FID. 9.8988, ACC. 18.6572, EEG_ACC. 20.7774, R2. 0.7426, PCC. 0.8732, MSE. 0.2147, MAE(pos). 0.2977, RMSE. 0.4592, ADE. 2.1435, FDE. 2.3556, MAE(rot). 1.2200
+2026-04-30 11:47:03,299 INFO --> 	 Motion Quality: ContactF1. 0.7641, PSD. 0.0373, Diversity. 9.3408, Precision. 0.9046, Recall. 0.8269
+2026-04-30 11:47:09,894 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1820_10_11_gt.npy
+2026-04-30 11:47:16,652 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1820_10_11_pred.npy
+2026-04-30 11:47:26,010 INFO [GF-t2m] Iter 1840 : Total 0.27606 | CE 0.00000 | Geom 0.27606 | τ 0.0654 | TokenACC 0.00%
+2026-04-30 11:47:30,145 INFO --> Motion Quality Metrics: ContactF1=0.7587, PSD=0.0373, Diversity=9.3454, Precision=0.9046, Recall=0.8233
+2026-04-30 11:47:30,145 INFO --> 	 Eva. Iter 1840 :, FID. 9.8272, ACC. 18.5866, EEG_ACC. 20.7774, R2. 0.7391, PCC. 0.8730, MSE. 0.2165, MAE(pos). 0.3003, RMSE. 0.4611, ADE. 2.1623, FDE. 2.3651, MAE(rot). 1.2266
+2026-04-30 11:47:30,145 INFO --> 	 Motion Quality: ContactF1. 0.7587, PSD. 0.0373, Diversity. 9.3454, Precision. 0.9046, Recall. 0.8233
+2026-04-30 11:47:36,643 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1840_10_11_gt.npy
+2026-04-30 11:47:43,187 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1840_10_11_pred.npy
+2026-04-30 11:47:51,985 INFO [GF-t2m] Iter 1860 : Total 0.27410 | CE 0.00000 | Geom 0.27410 | τ 0.0651 | TokenACC 0.00%
+2026-04-30 11:47:56,146 INFO --> Motion Quality Metrics: ContactF1=0.7516, PSD=0.0374, Diversity=9.3098, Precision=0.9081, Recall=0.8481
+2026-04-30 11:47:56,147 INFO --> 	 Eva. Iter 1860 :, FID. 9.8503, ACC. 18.4806, EEG_ACC. 20.6714, R2. 0.7400, PCC. 0.8737, MSE. 0.2168, MAE(pos). 0.2979, RMSE. 0.4609, ADE. 2.1524, FDE. 2.3419, MAE(rot). 1.2296
+2026-04-30 11:47:56,147 INFO --> 	 Motion Quality: ContactF1. 0.7516, PSD. 0.0374, Diversity. 9.3098, Precision. 0.9081, Recall. 0.8481
+2026-04-30 11:48:02,675 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1860_10_11_gt.npy
+2026-04-30 11:48:09,122 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1860_10_11_pred.npy
+2026-04-30 11:48:18,394 INFO [GF-t2m] Iter 1880 : Total 0.28283 | CE 0.00000 | Geom 0.28283 | τ 0.0648 | TokenACC 0.00%
+2026-04-30 11:48:22,542 INFO --> Motion Quality Metrics: ContactF1=0.7586, PSD=0.0373, Diversity=9.3148, Precision=0.9223, Recall=0.8269
+2026-04-30 11:48:22,543 INFO --> 	 Eva. Iter 1880 :, FID. 10.0181, ACC. 18.5866, EEG_ACC. 20.4947, R2. 0.7425, PCC. 0.8733, MSE. 0.2139, MAE(pos). 0.2976, RMSE. 0.4583, ADE. 2.1454, FDE. 2.3445, MAE(rot). 1.2305
+2026-04-30 11:48:22,543 INFO --> 	 Motion Quality: ContactF1. 0.7586, PSD. 0.0373, Diversity. 9.3148, Precision. 0.9223, Recall. 0.8269
+2026-04-30 11:48:29,341 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1880_10_11_gt.npy
+2026-04-30 11:48:36,219 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1880_10_11_pred.npy
+2026-04-30 11:48:45,492 INFO [GF-t2m] Iter 1900 : Total 0.27314 | CE 0.00000 | Geom 0.27314 | τ 0.0645 | TokenACC 0.00%
+2026-04-30 11:48:49,595 INFO --> Motion Quality Metrics: ContactF1=0.7614, PSD=0.0373, Diversity=9.3186, Precision=0.9187, Recall=0.8233
+2026-04-30 11:48:49,595 INFO --> 	 Eva. Iter 1900 :, FID. 10.0041, ACC. 18.3039, EEG_ACC. 20.5300, R2. 0.7401, PCC. 0.8731, MSE. 0.2153, MAE(pos). 0.2980, RMSE. 0.4598, ADE. 2.1505, FDE. 2.3518, MAE(rot). 1.2314
+2026-04-30 11:48:49,595 INFO --> 	 Motion Quality: ContactF1. 0.7614, PSD. 0.0373, Diversity. 9.3186, Precision. 0.9187, Recall. 0.8233
+2026-04-30 11:48:56,119 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1900_10_11_gt.npy
+2026-04-30 11:49:02,719 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1900_10_11_pred.npy
+2026-04-30 11:49:11,547 INFO [GF-t2m] Iter 1920 : Total 0.27919 | CE 0.00000 | Geom 0.27919 | τ 0.0642 | TokenACC 0.00%
+2026-04-30 11:49:15,761 INFO --> Motion Quality Metrics: ContactF1=0.7589, PSD=0.0374, Diversity=9.3319, Precision=0.9117, Recall=0.8198
+2026-04-30 11:49:15,761 INFO --> 	 Eva. Iter 1920 :, FID. 10.0759, ACC. 18.1979, EEG_ACC. 20.5300, R2. 0.7433, PCC. 0.8746, MSE. 0.2126, MAE(pos). 0.2984, RMSE. 0.4567, ADE. 2.1434, FDE. 2.3379, MAE(rot). 1.2343
+2026-04-30 11:49:15,761 INFO --> 	 Motion Quality: ContactF1. 0.7589, PSD. 0.0374, Diversity. 9.3319, Precision. 0.9117, Recall. 0.8198
+2026-04-30 11:49:22,345 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1920_10_11_gt.npy
+2026-04-30 11:49:29,081 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1920_10_11_pred.npy
+2026-04-30 11:49:29,081 INFO --> --> 	 RMSE Improved from 0.45675 to 0.45671 !!!
+2026-04-30 11:49:38,839 INFO [GF-t2m] Iter 1940 : Total 0.27496 | CE 0.00000 | Geom 0.27496 | τ 0.0639 | TokenACC 0.00%
+2026-04-30 11:49:43,912 INFO --> Motion Quality Metrics: ContactF1=0.7591, PSD=0.0371, Diversity=9.3361, Precision=0.9046, Recall=0.8127
+2026-04-30 11:49:43,912 INFO --> 	 Eva. Iter 1940 :, FID. 10.0480, ACC. 18.3039, EEG_ACC. 20.6714, R2. 0.7462, PCC. 0.8750, MSE. 0.2114, MAE(pos). 0.2982, RMSE. 0.4557, ADE. 2.1370, FDE. 2.3215, MAE(rot). 1.2348
+2026-04-30 11:49:43,912 INFO --> 	 Motion Quality: ContactF1. 0.7591, PSD. 0.0371, Diversity. 9.3361, Precision. 0.9046, Recall. 0.8127
+2026-04-30 11:49:50,556 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1940_10_11_gt.npy
+2026-04-30 11:49:57,139 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1940_10_11_pred.npy
+2026-04-30 11:49:57,139 INFO --> --> 	 RMSE Improved from 0.45671 to 0.45568 !!!
+2026-04-30 11:50:07,110 INFO [GF-t2m] Iter 1960 : Total 0.27326 | CE 0.00000 | Geom 0.27326 | τ 0.0636 | TokenACC 0.00%
+2026-04-30 11:50:11,255 INFO --> Motion Quality Metrics: ContactF1=0.7671, PSD=0.0372, Diversity=9.3614, Precision=0.9046, Recall=0.8233
+2026-04-30 11:50:11,255 INFO --> 	 Eva. Iter 1960 :, FID. 10.0239, ACC. 18.2686, EEG_ACC. 20.5654, R2. 0.7463, PCC. 0.8759, MSE. 0.2107, MAE(pos). 0.2948, RMSE. 0.4551, ADE. 2.1311, FDE. 2.3168, MAE(rot). 1.2382
+2026-04-30 11:50:11,255 INFO --> 	 Motion Quality: ContactF1. 0.7671, PSD. 0.0372, Diversity. 9.3614, Precision. 0.9046, Recall. 0.8233
+2026-04-30 11:50:17,865 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1960_10_11_gt.npy
+2026-04-30 11:50:24,774 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1960_10_11_pred.npy
+2026-04-30 11:50:24,774 INFO --> --> 	 RMSE Improved from 0.45568 to 0.45510 !!!
+2026-04-30 11:50:34,092 INFO [GF-t2m] Iter 1980 : Total 0.27322 | CE 0.00000 | Geom 0.27322 | τ 0.0633 | TokenACC 0.00%
+2026-04-30 11:50:38,186 INFO --> Motion Quality Metrics: ContactF1=0.7610, PSD=0.0372, Diversity=9.3499, Precision=0.9046, Recall=0.8304
+2026-04-30 11:50:38,187 INFO --> 	 Eva. Iter 1980 :, FID. 10.0426, ACC. 18.0212, EEG_ACC. 20.6007, R2. 0.7478, PCC. 0.8760, MSE. 0.2094, MAE(pos). 0.2946, RMSE. 0.4538, ADE. 2.1243, FDE. 2.3053, MAE(rot). 1.2347
+2026-04-30 11:50:38,187 INFO --> 	 Motion Quality: ContactF1. 0.7610, PSD. 0.0372, Diversity. 9.3499, Precision. 0.9046, Recall. 0.8304
+2026-04-30 11:50:44,843 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1980_10_11_gt.npy
+2026-04-30 11:50:51,323 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_1980_10_11_pred.npy
+2026-04-30 11:50:51,323 INFO --> --> 	 RMSE Improved from 0.45510 to 0.45376 !!!
+2026-04-30 11:52:04,869 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2040_10_11_gt.npy
+2026-04-30 11:52:12,558 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2040_10_11_pred.npy
+2026-04-30 11:52:21,866 INFO [GF-t2m] Iter 2060 : Total 0.27675 | CE 0.00000 | Geom 0.27675 | τ 0.0621 | TokenACC 0.00%
+2026-04-30 11:52:27,231 INFO --> Motion Quality Metrics: ContactF1=0.7668, PSD=0.0375, Diversity=9.3086, Precision=0.9152, Recall=0.8233
+2026-04-30 11:52:27,231 INFO --> 	 Eva. Iter 2060 :, FID. 9.8199, ACC. 18.0919, EEG_ACC. 20.4947, R2. 0.7418, PCC. 0.8741, MSE. 0.2151, MAE(pos). 0.2973, RMSE. 0.4593, ADE. 2.1474, FDE. 2.3453, MAE(rot). 1.2337
+2026-04-30 11:52:27,231 INFO --> 	 Motion Quality: ContactF1. 0.7668, PSD. 0.0375, Diversity. 9.3086, Precision. 0.9152, Recall. 0.8233
+2026-04-30 11:52:33,855 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2060_10_11_gt.npy
+2026-04-30 11:52:40,414 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2060_10_11_pred.npy
+2026-04-30 11:52:49,761 INFO [GF-t2m] Iter 2080 : Total 0.27063 | CE 0.00000 | Geom 0.27063 | τ 0.0618 | TokenACC 0.00%
+2026-04-30 11:52:54,104 INFO --> Motion Quality Metrics: ContactF1=0.7640, PSD=0.0374, Diversity=9.3527, Precision=0.9117, Recall=0.8304
+2026-04-30 11:52:54,105 INFO --> 	 Eva. Iter 2080 :, FID. 9.9400, ACC. 18.1979, EEG_ACC. 20.2827, R2. 0.7445, PCC. 0.8747, MSE. 0.2127, MAE(pos). 0.2984, RMSE. 0.4571, ADE. 2.1430, FDE. 2.3225, MAE(rot). 1.2378
+2026-04-30 11:52:54,105 INFO --> 	 Motion Quality: ContactF1. 0.7640, PSD. 0.0374, Diversity. 9.3527, Precision. 0.9117, Recall. 0.8304
+2026-04-30 11:53:00,730 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2080_10_11_gt.npy
+2026-04-30 11:53:07,326 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2080_10_11_pred.npy
+2026-04-30 11:53:16,100 INFO [GF-t2m] Iter 2100 : Total 0.26794 | CE 0.00000 | Geom 0.26794 | τ 0.0616 | TokenACC 0.00%
+2026-04-30 11:53:20,205 INFO --> Motion Quality Metrics: ContactF1=0.7699, PSD=0.0373, Diversity=9.3125, Precision=0.9152, Recall=0.8339
+2026-04-30 11:53:20,205 INFO --> 	 Eva. Iter 2100 :, FID. 9.8008, ACC. 18.1272, EEG_ACC. 20.4947, R2. 0.7451, PCC. 0.8745, MSE. 0.2121, MAE(pos). 0.2965, RMSE. 0.4565, ADE. 2.1374, FDE. 2.3241, MAE(rot). 1.2387
+2026-04-30 11:53:20,205 INFO --> 	 Motion Quality: ContactF1. 0.7699, PSD. 0.0373, Diversity. 9.3125, Precision. 0.9152, Recall. 0.8339
+2026-04-30 11:53:26,765 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2100_10_11_gt.npy
+2026-04-30 11:53:33,273 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2100_10_11_pred.npy
+2026-04-30 11:53:42,579 INFO [GF-t2m] Iter 2120 : Total 0.27653 | CE 0.00000 | Geom 0.27653 | τ 0.0613 | TokenACC 0.00%
+2026-04-30 11:53:46,776 INFO --> Motion Quality Metrics: ContactF1=0.7633, PSD=0.0374, Diversity=9.3249, Precision=0.9152, Recall=0.8269
+2026-04-30 11:53:46,776 INFO --> 	 Eva. Iter 2120 :, FID. 9.8428, ACC. 18.1625, EEG_ACC. 20.4240, R2. 0.7410, PCC. 0.8748, MSE. 0.2147, MAE(pos). 0.2984, RMSE. 0.4587, ADE. 2.1529, FDE. 2.3445, MAE(rot). 1.2380
+2026-04-30 11:53:46,776 INFO --> 	 Motion Quality: ContactF1. 0.7633, PSD. 0.0374, Diversity. 9.3249, Precision. 0.9152, Recall. 0.8269
+2026-04-30 11:53:53,398 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2120_10_11_gt.npy
+2026-04-30 11:53:59,794 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2120_10_11_pred.npy
+2026-04-30 11:54:09,080 INFO [GF-t2m] Iter 2140 : Total 0.27496 | CE 0.00000 | Geom 0.27496 | τ 0.0610 | TokenACC 0.00%
+2026-04-30 11:54:13,222 INFO --> Motion Quality Metrics: ContactF1=0.7615, PSD=0.0375, Diversity=9.3344, Precision=0.9187, Recall=0.8269
+2026-04-30 11:54:13,223 INFO --> 	 Eva. Iter 2140 :, FID. 9.9001, ACC. 18.1272, EEG_ACC. 20.2827, R2. 0.7385, PCC. 0.8737, MSE. 0.2173, MAE(pos). 0.3010, RMSE. 0.4612, ADE. 2.1669, FDE. 2.3567, MAE(rot). 1.2368
+2026-04-30 11:54:13,223 INFO --> 	 Motion Quality: ContactF1. 0.7615, PSD. 0.0375, Diversity. 9.3344, Precision. 0.9187, Recall. 0.8269
+2026-04-30 11:54:19,861 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2140_10_11_gt.npy
+2026-04-30 11:54:26,319 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2140_10_11_pred.npy
+2026-04-30 11:54:35,094 INFO [GF-t2m] Iter 2160 : Total 0.27954 | CE 0.00000 | Geom 0.27954 | τ 0.0607 | TokenACC 0.00%
+2026-04-30 11:54:39,199 INFO --> Motion Quality Metrics: ContactF1=0.7662, PSD=0.0374, Diversity=9.3525, Precision=0.9223, Recall=0.8198
+2026-04-30 11:54:39,199 INFO --> 	 Eva. Iter 2160 :, FID. 9.7308, ACC. 18.1979, EEG_ACC. 20.1767, R2. 0.7449, PCC. 0.8747, MSE. 0.2125, MAE(pos). 0.2959, RMSE. 0.4567, ADE. 2.1354, FDE. 2.3271, MAE(rot). 1.2418
+2026-04-30 11:54:39,199 INFO --> 	 Motion Quality: ContactF1. 0.7662, PSD. 0.0374, Diversity. 9.3525, Precision. 0.9223, Recall. 0.8198
+2026-04-30 11:54:46,126 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2160_10_11_gt.npy
+2026-04-30 11:54:52,532 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2160_10_11_pred.npy
+2026-04-30 11:55:01,815 INFO [GF-t2m] Iter 2180 : Total 0.26955 | CE 0.00000 | Geom 0.26955 | τ 0.0604 | TokenACC 0.00%
+2026-04-30 11:55:05,920 INFO --> Motion Quality Metrics: ContactF1=0.7683, PSD=0.0373, Diversity=9.3543, Precision=0.9117, Recall=0.8410
+2026-04-30 11:55:05,920 INFO --> 	 Eva. Iter 2180 :, FID. 9.9545, ACC. 18.1625, EEG_ACC. 20.2827, R2. 0.7427, PCC. 0.8736, MSE. 0.2160, MAE(pos). 0.2976, RMSE. 0.4603, ADE. 2.1447, FDE. 2.3242, MAE(rot). 1.2362
+2026-04-30 11:55:05,921 INFO --> 	 Motion Quality: ContactF1. 0.7683, PSD. 0.0373, Diversity. 9.3543, Precision. 0.9117, Recall. 0.8410
+2026-04-30 11:55:12,466 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2180_10_11_gt.npy
+2026-04-30 11:55:18,856 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2180_10_11_pred.npy
+2026-04-30 11:55:28,139 INFO [GF-t2m] Iter 2200 : Total 0.27429 | CE 0.00000 | Geom 0.27429 | τ 0.0602 | TokenACC 0.00%
+2026-04-30 11:55:32,405 INFO --> Motion Quality Metrics: ContactF1=0.7695, PSD=0.0374, Diversity=9.3258, Precision=0.9011, Recall=0.8375
+2026-04-30 11:55:32,406 INFO --> 	 Eva. Iter 2200 :, FID. 9.9267, ACC. 18.2332, EEG_ACC. 20.2473, R2. 0.7446, PCC. 0.8741, MSE. 0.2137, MAE(pos). 0.2965, RMSE. 0.4582, ADE. 2.1373, FDE. 2.3195, MAE(rot). 1.2367
+2026-04-30 11:55:32,406 INFO --> 	 Motion Quality: ContactF1. 0.7695, PSD. 0.0374, Diversity. 9.3258, Precision. 0.9011, Recall. 0.8375
+2026-04-30 11:55:39,108 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2200_10_11_gt.npy
+2026-04-30 11:55:45,555 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2200_10_11_pred.npy
+2026-04-30 11:55:54,359 INFO [GF-t2m] Iter 2220 : Total 0.27205 | CE 0.00000 | Geom 0.27205 | τ 0.0599 | TokenACC 0.00%
+2026-04-30 11:55:58,587 INFO --> Motion Quality Metrics: ContactF1=0.7643, PSD=0.0373, Diversity=9.3167, Precision=0.9187, Recall=0.8445
+2026-04-30 11:55:58,588 INFO --> 	 Eva. Iter 2220 :, FID. 9.6762, ACC. 18.1625, EEG_ACC. 20.2827, R2. 0.7448, PCC. 0.8749, MSE. 0.2142, MAE(pos). 0.2967, RMSE. 0.4582, ADE. 2.1371, FDE. 2.3119, MAE(rot). 1.2401
+2026-04-30 11:55:58,588 INFO --> 	 Motion Quality: ContactF1. 0.7643, PSD. 0.0373, Diversity. 9.3167, Precision. 0.9187, Recall. 0.8445
+2026-04-30 11:56:05,271 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2220_10_11_gt.npy
+2026-04-30 11:56:11,780 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2220_10_11_pred.npy
+2026-04-30 11:56:21,557 INFO [GF-t2m] Iter 2240 : Total 0.27083 | CE 0.00000 | Geom 0.27083 | τ 0.0596 | TokenACC 0.00%
+2026-04-30 11:56:26,221 INFO --> Motion Quality Metrics: ContactF1=0.7685, PSD=0.0373, Diversity=9.3323, Precision=0.9117, Recall=0.8587
+2026-04-30 11:56:26,221 INFO --> 	 Eva. Iter 2240 :, FID. 9.6412, ACC. 18.0919, EEG_ACC. 20.4240, R2. 0.7473, PCC. 0.8755, MSE. 0.2116, MAE(pos). 0.2951, RMSE. 0.4557, ADE. 2.1270, FDE. 2.3146, MAE(rot). 1.2361
+2026-04-30 11:56:26,221 INFO --> 	 Motion Quality: ContactF1. 0.7685, PSD. 0.0373, Diversity. 9.3323, Precision. 0.9117, Recall. 0.8587
+2026-04-30 11:56:32,821 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2240_10_11_gt.npy
+2026-04-30 11:56:39,252 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2240_10_11_pred.npy
+2026-04-30 11:56:48,529 INFO [GF-t2m] Iter 2260 : Total 0.27640 | CE 0.00000 | Geom 0.27640 | τ 0.0593 | TokenACC 0.00%
+2026-04-30 11:56:52,678 INFO --> Motion Quality Metrics: ContactF1=0.7684, PSD=0.0372, Diversity=9.2664, Precision=0.9152, Recall=0.8516
+2026-04-30 11:56:52,678 INFO --> 	 Eva. Iter 2260 :, FID. 9.6470, ACC. 18.2332, EEG_ACC. 20.2473, R2. 0.7464, PCC. 0.8754, MSE. 0.2113, MAE(pos). 0.2968, RMSE. 0.4555, ADE. 2.1330, FDE. 2.3101, MAE(rot). 1.2337
+2026-04-30 11:56:52,678 INFO --> 	 Motion Quality: ContactF1. 0.7684, PSD. 0.0372, Diversity. 9.2664, Precision. 0.9152, Recall. 0.8516
+2026-04-30 11:56:59,289 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2260_10_11_gt.npy
+2026-04-30 11:57:05,742 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2260_10_11_pred.npy
+2026-04-30 11:57:14,562 INFO [GF-t2m] Iter 2280 : Total 0.27483 | CE 0.00000 | Geom 0.27483 | τ 0.0590 | TokenACC 0.00%
+2026-04-30 11:57:18,685 INFO --> Motion Quality Metrics: ContactF1=0.7688, PSD=0.0373, Diversity=9.2922, Precision=0.9152, Recall=0.8551
+2026-04-30 11:57:18,685 INFO --> 	 Eva. Iter 2280 :, FID. 9.7336, ACC. 18.3746, EEG_ACC. 20.3180, R2. 0.7457, PCC. 0.8760, MSE. 0.2118, MAE(pos). 0.2965, RMSE. 0.4559, ADE. 2.1348, FDE. 2.3276, MAE(rot). 1.2346
+2026-04-30 11:57:18,685 INFO --> 	 Motion Quality: ContactF1. 0.7688, PSD. 0.0373, Diversity. 9.2922, Precision. 0.9152, Recall. 0.8551
+2026-04-30 11:57:25,369 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2280_10_11_gt.npy
+2026-04-30 11:57:32,195 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2280_10_11_pred.npy
+2026-04-30 11:57:41,532 INFO [GF-t2m] Iter 2300 : Total 0.27443 | CE 0.00000 | Geom 0.27443 | τ 0.0588 | TokenACC 0.00%
+2026-04-30 11:57:45,655 INFO --> Motion Quality Metrics: ContactF1=0.7649, PSD=0.0373, Diversity=9.3294, Precision=0.9187, Recall=0.8587
+2026-04-30 11:57:45,655 INFO --> 	 Eva. Iter 2300 :, FID. 9.6652, ACC. 18.2686, EEG_ACC. 20.4240, R2. 0.7493, PCC. 0.8776, MSE. 0.2069, MAE(pos). 0.2940, RMSE. 0.4509, ADE. 2.1188, FDE. 2.3056, MAE(rot). 1.2395
+2026-04-30 11:57:45,655 INFO --> 	 Motion Quality: ContactF1. 0.7649, PSD. 0.0373, Diversity. 9.3294, Precision. 0.9187, Recall. 0.8587
+2026-04-30 11:57:52,184 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2300_10_11_gt.npy
+2026-04-30 11:57:58,563 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2300_10_11_pred.npy
+2026-04-30 11:57:58,563 INFO --> --> 	 RMSE Improved from 0.45376 to 0.45086 !!!
+2026-04-30 11:58:08,374 INFO [GF-t2m] Iter 2320 : Total 0.27957 | CE 0.00000 | Geom 0.27957 | τ 0.0585 | TokenACC 0.00%
+2026-04-30 11:58:12,565 INFO --> Motion Quality Metrics: ContactF1=0.7630, PSD=0.0375, Diversity=9.2832, Precision=0.9187, Recall=0.8622
+2026-04-30 11:58:12,565 INFO --> 	 Eva. Iter 2320 :, FID. 9.6132, ACC. 18.1272, EEG_ACC. 20.3534, R2. 0.7459, PCC. 0.8761, MSE. 0.2118, MAE(pos). 0.2942, RMSE. 0.4558, ADE. 2.1306, FDE. 2.3199, MAE(rot). 1.2409
+2026-04-30 11:58:12,565 INFO --> 	 Motion Quality: ContactF1. 0.7630, PSD. 0.0375, Diversity. 9.2832, Precision. 0.9187, Recall. 0.8622
+2026-04-30 11:58:19,363 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2320_10_11_gt.npy
+2026-04-30 11:58:25,823 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2320_10_11_pred.npy
+2026-04-30 11:58:34,736 INFO [GF-t2m] Iter 2340 : Total 0.27209 | CE 0.00000 | Geom 0.27209 | τ 0.0582 | TokenACC 0.00%
+2026-04-30 11:58:38,945 INFO --> Motion Quality Metrics: ContactF1=0.7592, PSD=0.0375, Diversity=9.3613, Precision=0.9223, Recall=0.8445
+2026-04-30 11:58:38,945 INFO --> 	 Eva. Iter 2340 :, FID. 9.8070, ACC. 18.3039, EEG_ACC. 20.3534, R2. 0.7419, PCC. 0.8741, MSE. 0.2165, MAE(pos). 0.2979, RMSE. 0.4605, ADE. 2.1471, FDE. 2.3320, MAE(rot). 1.2377
+2026-04-30 11:58:38,945 INFO --> 	 Motion Quality: ContactF1. 0.7592, PSD. 0.0375, Diversity. 9.3613, Precision. 0.9223, Recall. 0.8445
+2026-04-30 11:58:45,546 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2340_10_11_gt.npy
+2026-04-30 11:58:52,042 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2340_10_11_pred.npy
+2026-04-30 11:59:01,347 INFO [GF-t2m] Iter 2360 : Total 0.27180 | CE 0.00000 | Geom 0.27180 | τ 0.0580 | TokenACC 0.00%
+2026-04-30 11:59:05,539 INFO --> Motion Quality Metrics: ContactF1=0.7634, PSD=0.0373, Diversity=9.3905, Precision=0.9187, Recall=0.8657
+2026-04-30 11:59:05,539 INFO --> 	 Eva. Iter 2360 :, FID. 9.9796, ACC. 18.3746, EEG_ACC. 20.3534, R2. 0.7455, PCC. 0.8753, MSE. 0.2120, MAE(pos). 0.2940, RMSE. 0.4561, ADE. 2.1291, FDE. 2.3230, MAE(rot). 1.2386
+2026-04-30 11:59:05,539 INFO --> 	 Motion Quality: ContactF1. 0.7634, PSD. 0.0373, Diversity. 9.3905, Precision. 0.9187, Recall. 0.8657
+2026-04-30 11:59:12,065 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2360_10_11_gt.npy
+2026-04-30 11:59:18,529 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2360_10_11_pred.npy
+2026-04-30 11:59:27,795 INFO [GF-t2m] Iter 2380 : Total 0.27055 | CE 0.00000 | Geom 0.27055 | τ 0.0577 | TokenACC 0.00%
+2026-04-30 11:59:33,151 INFO --> Motion Quality Metrics: ContactF1=0.7665, PSD=0.0374, Diversity=9.3819, Precision=0.9117, Recall=0.8445
+2026-04-30 11:59:33,152 INFO --> 	 Eva. Iter 2380 :, FID. 9.6327, ACC. 18.3039, EEG_ACC. 20.3887, R2. 0.7444, PCC. 0.8748, MSE. 0.2143, MAE(pos). 0.2979, RMSE. 0.4584, ADE. 2.1395, FDE. 2.3225, MAE(rot). 1.2357
+2026-04-30 11:59:33,152 INFO --> 	 Motion Quality: ContactF1. 0.7665, PSD. 0.0374, Diversity. 9.3819, Precision. 0.9117, Recall. 0.8445
+2026-04-30 11:59:39,753 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2380_10_11_gt.npy
+2026-04-30 11:59:46,181 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2380_10_11_pred.npy
+2026-04-30 11:59:54,956 INFO [GF-t2m] Iter 2400 : Total 0.27445 | CE 0.00000 | Geom 0.27445 | τ 0.0574 | TokenACC 0.00%
+2026-04-30 11:59:59,673 INFO --> Motion Quality Metrics: ContactF1=0.7599, PSD=0.0374, Diversity=9.3013, Precision=0.9152, Recall=0.8375
+2026-04-30 11:59:59,674 INFO --> 	 Eva. Iter 2400 :, FID. 9.5929, ACC. 18.3746, EEG_ACC. 20.3180, R2. 0.7422, PCC. 0.8738, MSE. 0.2174, MAE(pos). 0.2963, RMSE. 0.4614, ADE. 2.1414, FDE. 2.3329, MAE(rot). 1.2432
+2026-04-30 11:59:59,674 INFO --> 	 Motion Quality: ContactF1. 0.7599, PSD. 0.0374, Diversity. 9.3013, Precision. 0.9152, Recall. 0.8375
+2026-04-30 12:00:06,365 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2400_10_11_gt.npy
+2026-04-30 12:00:13,097 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2400_10_11_pred.npy
+2026-04-30 12:00:22,425 INFO [GF-t2m] Iter 2420 : Total 0.27248 | CE 0.00000 | Geom 0.27248 | τ 0.0572 | TokenACC 0.00%
+2026-04-30 12:00:26,611 INFO --> Motion Quality Metrics: ContactF1=0.7648, PSD=0.0375, Diversity=9.3122, Precision=0.9258, Recall=0.8551
+2026-04-30 12:00:26,611 INFO --> 	 Eva. Iter 2420 :, FID. 9.6801, ACC. 18.1625, EEG_ACC. 20.4240, R2. 0.7476, PCC. 0.8749, MSE. 0.2110, MAE(pos). 0.2944, RMSE. 0.4553, ADE. 2.1253, FDE. 2.3126, MAE(rot). 1.2482
+2026-04-30 12:00:26,612 INFO --> 	 Motion Quality: ContactF1. 0.7648, PSD. 0.0375, Diversity. 9.3122, Precision. 0.9258, Recall. 0.8551
+2026-04-30 12:00:33,211 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2420_10_11_gt.npy
+2026-04-30 12:00:39,646 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2420_10_11_pred.npy
+2026-04-30 12:00:48,946 INFO [GF-t2m] Iter 2440 : Total 0.27630 | CE 0.00000 | Geom 0.27630 | τ 0.0569 | TokenACC 0.00%
+2026-04-30 12:00:53,115 INFO --> Motion Quality Metrics: ContactF1=0.7650, PSD=0.0374, Diversity=9.3091, Precision=0.9187, Recall=0.8410
+2026-04-30 12:00:53,116 INFO --> 	 Eva. Iter 2440 :, FID. 9.6445, ACC. 18.3039, EEG_ACC. 20.4594, R2. 0.7444, PCC. 0.8750, MSE. 0.2126, MAE(pos). 0.2989, RMSE. 0.4569, ADE. 2.1443, FDE. 2.3245, MAE(rot). 1.2425
+2026-04-30 12:00:53,116 INFO --> 	 Motion Quality: ContactF1. 0.7650, PSD. 0.0374, Diversity. 9.3091, Precision. 0.9187, Recall. 0.8410
+2026-04-30 12:01:00,024 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2440_10_11_gt.npy
+2026-04-30 12:01:06,499 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2440_10_11_pred.npy
+2026-04-30 12:01:15,321 INFO [GF-t2m] Iter 2460 : Total 0.27199 | CE 0.00000 | Geom 0.27199 | τ 0.0566 | TokenACC 0.00%
+2026-04-30 12:01:19,486 INFO --> Motion Quality Metrics: ContactF1=0.7602, PSD=0.0374, Diversity=9.3608, Precision=0.9223, Recall=0.8481
+2026-04-30 12:01:19,486 INFO --> 	 Eva. Iter 2460 :, FID. 9.6236, ACC. 18.3039, EEG_ACC. 20.4240, R2. 0.7450, PCC. 0.8759, MSE. 0.2121, MAE(pos). 0.2950, RMSE. 0.4563, ADE. 2.1341, FDE. 2.3186, MAE(rot). 1.2429
+2026-04-30 12:01:19,486 INFO --> 	 Motion Quality: ContactF1. 0.7602, PSD. 0.0374, Diversity. 9.3608, Precision. 0.9223, Recall. 0.8481
+2026-04-30 12:01:26,065 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2460_10_11_gt.npy
+2026-04-30 12:01:32,932 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2460_10_11_pred.npy
+2026-04-30 12:01:42,226 INFO [GF-t2m] Iter 2480 : Total 0.27703 | CE 0.00000 | Geom 0.27703 | τ 0.0564 | TokenACC 0.00%
+2026-04-30 12:01:46,332 INFO --> Motion Quality Metrics: ContactF1=0.7641, PSD=0.0374, Diversity=9.2983, Precision=0.9258, Recall=0.8445
+2026-04-30 12:01:46,332 INFO --> 	 Eva. Iter 2480 :, FID. 9.6027, ACC. 18.2686, EEG_ACC. 20.4947, R2. 0.7454, PCC. 0.8752, MSE. 0.2126, MAE(pos). 0.2957, RMSE. 0.4568, ADE. 2.1334, FDE. 2.3113, MAE(rot). 1.2401
+2026-04-30 12:01:46,332 INFO --> 	 Motion Quality: ContactF1. 0.7641, PSD. 0.0374, Diversity. 9.2983, Precision. 0.9258, Recall. 0.8445
+2026-04-30 12:01:52,955 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2480_10_11_gt.npy
+2026-04-30 12:01:59,405 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2480_10_11_pred.npy
+2026-04-30 12:02:08,703 INFO [GF-t2m] Iter 2500 : Total 0.27101 | CE 0.00000 | Geom 0.27101 | τ 0.0561 | TokenACC 0.00%
+2026-04-30 12:02:12,903 INFO --> Motion Quality Metrics: ContactF1=0.7628, PSD=0.0374, Diversity=9.2994, Precision=0.9187, Recall=0.8516
+2026-04-30 12:02:12,903 INFO --> 	 Eva. Iter 2500 :, FID. 9.5352, ACC. 18.1272, EEG_ACC. 20.4594, R2. 0.7455, PCC. 0.8756, MSE. 0.2118, MAE(pos). 0.2961, RMSE. 0.4558, ADE. 2.1343, FDE. 2.3134, MAE(rot). 1.2417
+2026-04-30 12:02:12,903 INFO --> 	 Motion Quality: ContactF1. 0.7628, PSD. 0.0374, Diversity. 9.2994, Precision. 0.9187, Recall. 0.8516
+2026-04-30 12:02:19,748 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2500_10_11_gt.npy
+2026-04-30 12:02:26,230 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2500_10_11_pred.npy
+2026-04-30 12:02:35,087 INFO [GF-t2m] Iter 2520 : Total 0.26456 | CE 0.00000 | Geom 0.26456 | τ 0.0559 | TokenACC 0.00%
+2026-04-30 12:02:39,307 INFO --> Motion Quality Metrics: ContactF1=0.7649, PSD=0.0374, Diversity=9.3277, Precision=0.9187, Recall=0.8516
+2026-04-30 12:02:39,308 INFO --> 	 Eva. Iter 2520 :, FID. 9.6261, ACC. 18.3039, EEG_ACC. 20.4240, R2. 0.7457, PCC. 0.8756, MSE. 0.2115, MAE(pos). 0.2943, RMSE. 0.4557, ADE. 2.1317, FDE. 2.3163, MAE(rot). 1.2512
+2026-04-30 12:02:39,308 INFO --> 	 Motion Quality: ContactF1. 0.7649, PSD. 0.0374, Diversity. 9.3277, Precision. 0.9187, Recall. 0.8516
+2026-04-30 12:02:45,863 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2520_10_11_gt.npy
+2026-04-30 12:02:53,761 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2520_10_11_pred.npy
+2026-04-30 12:03:03,112 INFO [GF-t2m] Iter 2540 : Total 0.27005 | CE 0.00000 | Geom 0.27005 | τ 0.0556 | TokenACC 0.00%
+2026-04-30 12:03:07,570 INFO --> Motion Quality Metrics: ContactF1=0.7666, PSD=0.0374, Diversity=9.2707, Precision=0.9152, Recall=0.8516
+2026-04-30 12:03:07,570 INFO --> 	 Eva. Iter 2540 :, FID. 9.6175, ACC. 18.3039, EEG_ACC. 20.3887, R2. 0.7461, PCC. 0.8753, MSE. 0.2118, MAE(pos). 0.2961, RMSE. 0.4560, ADE. 2.1328, FDE. 2.3123, MAE(rot). 1.2476
+2026-04-30 12:03:07,570 INFO --> 	 Motion Quality: ContactF1. 0.7666, PSD. 0.0374, Diversity. 9.2707, Precision. 0.9152, Recall. 0.8516
+2026-04-30 12:03:14,275 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2540_10_11_gt.npy
+2026-04-30 12:04:07,131 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2580_10_11_gt.npy
+2026-04-30 12:04:13,618 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2580_10_11_pred.npy
+2026-04-30 12:04:22,965 INFO [GF-t2m] Iter 2600 : Total 0.26569 | CE 0.00000 | Geom 0.26569 | τ 0.0548 | TokenACC 0.00%
+2026-04-30 12:04:27,107 INFO --> Motion Quality Metrics: ContactF1=0.7718, PSD=0.0373, Diversity=9.3416, Precision=0.9187, Recall=0.8587
+2026-04-30 12:04:27,107 INFO --> 	 Eva. Iter 2600 :, FID. 9.6235, ACC. 18.0919, EEG_ACC. 20.4594, R2. 0.7496, PCC. 0.8769, MSE. 0.2073, MAE(pos). 0.2931, RMSE. 0.4514, ADE. 2.1170, FDE. 2.3088, MAE(rot). 1.2419
+2026-04-30 12:04:27,107 INFO --> 	 Motion Quality: ContactF1. 0.7718, PSD. 0.0373, Diversity. 9.3416, Precision. 0.9187, Recall. 0.8587
+2026-04-30 12:04:33,725 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2600_10_11_gt.npy
+2026-04-30 12:04:40,204 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2600_10_11_pred.npy
+2026-04-30 12:04:49,502 INFO [GF-t2m] Iter 2620 : Total 0.27021 | CE 0.00000 | Geom 0.27021 | τ 0.0546 | TokenACC 0.00%
+2026-04-30 12:04:53,679 INFO --> Motion Quality Metrics: ContactF1=0.7687, PSD=0.0374, Diversity=9.2714, Precision=0.9187, Recall=0.8445
+2026-04-30 12:04:53,679 INFO --> 	 Eva. Iter 2620 :, FID. 9.4402, ACC. 18.2686, EEG_ACC. 20.4947, R2. 0.7470, PCC. 0.8755, MSE. 0.2113, MAE(pos). 0.2943, RMSE. 0.4555, ADE. 2.1261, FDE. 2.3072, MAE(rot). 1.2474
+2026-04-30 12:04:53,679 INFO --> 	 Motion Quality: ContactF1. 0.7687, PSD. 0.0374, Diversity. 9.2714, Precision. 0.9187, Recall. 0.8445
+2026-04-30 12:05:00,200 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2620_10_11_gt.npy
+2026-04-30 12:05:06,599 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2620_10_11_pred.npy
+2026-04-30 12:05:15,383 INFO [GF-t2m] Iter 2640 : Total 0.26377 | CE 0.00000 | Geom 0.26377 | τ 0.0543 | TokenACC 0.00%
+2026-04-30 12:05:19,520 INFO --> Motion Quality Metrics: ContactF1=0.7686, PSD=0.0372, Diversity=9.3011, Precision=0.9223, Recall=0.8481
+2026-04-30 12:05:19,520 INFO --> 	 Eva. Iter 2640 :, FID. 9.5243, ACC. 18.3039, EEG_ACC. 20.4947, R2. 0.7473, PCC. 0.8759, MSE. 0.2106, MAE(pos). 0.2944, RMSE. 0.4548, ADE. 2.1252, FDE. 2.3149, MAE(rot). 1.2473
+2026-04-30 12:05:19,520 INFO --> 	 Motion Quality: ContactF1. 0.7686, PSD. 0.0372, Diversity. 9.3011, Precision. 0.9223, Recall. 0.8481
+2026-04-30 12:05:26,040 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2640_10_11_gt.npy
+2026-04-30 12:05:32,427 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2640_10_11_pred.npy
+2026-04-30 12:05:41,735 INFO [GF-t2m] Iter 2660 : Total 0.27190 | CE 0.00000 | Geom 0.27190 | τ 0.0541 | TokenACC 0.00%
+2026-04-30 12:05:45,921 INFO --> Motion Quality Metrics: ContactF1=0.7663, PSD=0.0373, Diversity=9.2676, Precision=0.9258, Recall=0.8375
+2026-04-30 12:05:45,921 INFO --> 	 Eva. Iter 2660 :, FID. 9.6067, ACC. 18.2332, EEG_ACC. 20.5300, R2. 0.7471, PCC. 0.8760, MSE. 0.2103, MAE(pos). 0.2940, RMSE. 0.4545, ADE. 2.1249, FDE. 2.3087, MAE(rot). 1.2460
+2026-04-30 12:05:45,921 INFO --> 	 Motion Quality: ContactF1. 0.7663, PSD. 0.0373, Diversity. 9.2676, Precision. 0.9258, Recall. 0.8375
+2026-04-30 12:05:52,472 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2660_10_11_gt.npy
+2026-04-30 12:05:59,000 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2660_10_11_pred.npy
+2026-04-30 12:06:08,284 INFO [GF-t2m] Iter 2680 : Total 0.27498 | CE 0.00000 | Geom 0.27498 | τ 0.0538 | TokenACC 0.00%
+2026-04-30 12:06:12,573 INFO --> Motion Quality Metrics: ContactF1=0.7653, PSD=0.0373, Diversity=9.3334, Precision=0.9223, Recall=0.8445
+2026-04-30 12:06:12,574 INFO --> 	 Eva. Iter 2680 :, FID. 9.6427, ACC. 18.1272, EEG_ACC. 20.4947, R2. 0.7477, PCC. 0.8766, MSE. 0.2092, MAE(pos). 0.2948, RMSE. 0.4533, ADE. 2.1253, FDE. 2.3123, MAE(rot). 1.2423
+2026-04-30 12:06:12,574 INFO --> 	 Motion Quality: ContactF1. 0.7653, PSD. 0.0373, Diversity. 9.3334, Precision. 0.9223, Recall. 0.8445
+2026-04-30 12:06:19,087 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2680_10_11_gt.npy
+2026-04-30 12:06:25,571 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2680_10_11_pred.npy
+2026-04-30 12:06:34,399 INFO [GF-t2m] Iter 2700 : Total 0.26657 | CE 0.00000 | Geom 0.26657 | τ 0.0536 | TokenACC 0.00%
+2026-04-30 12:06:39,011 INFO --> Motion Quality Metrics: ContactF1=0.7643, PSD=0.0373, Diversity=9.3326, Precision=0.9293, Recall=0.8587
+2026-04-30 12:06:39,011 INFO --> 	 Eva. Iter 2700 :, FID. 9.4142, ACC. 18.1272, EEG_ACC. 20.4947, R2. 0.7464, PCC. 0.8762, MSE. 0.2104, MAE(pos). 0.2948, RMSE. 0.4546, ADE. 2.1305, FDE. 2.3118, MAE(rot). 1.2488
+2026-04-30 12:06:39,011 INFO --> 	 Motion Quality: ContactF1. 0.7643, PSD. 0.0373, Diversity. 9.3326, Precision. 0.9293, Recall. 0.8587
+2026-04-30 12:06:45,506 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2700_10_11_gt.npy
+2026-04-30 12:06:52,377 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2700_10_11_pred.npy
+2026-04-30 12:07:01,690 INFO [GF-t2m] Iter 2720 : Total 0.26872 | CE 0.00000 | Geom 0.26872 | τ 0.0533 | TokenACC 0.00%
+2026-04-30 12:07:05,900 INFO --> Motion Quality Metrics: ContactF1=0.7650, PSD=0.0373, Diversity=9.3033, Precision=0.9258, Recall=0.8551
+2026-04-30 12:07:05,900 INFO --> 	 Eva. Iter 2720 :, FID. 9.4829, ACC. 18.1979, EEG_ACC. 20.4594, R2. 0.7506, PCC. 0.8769, MSE. 0.2069, MAE(pos). 0.2924, RMSE. 0.4510, ADE. 2.1143, FDE. 2.3099, MAE(rot). 1.2457
+2026-04-30 12:07:05,900 INFO --> 	 Motion Quality: ContactF1. 0.7650, PSD. 0.0373, Diversity. 9.3033, Precision. 0.9258, Recall. 0.8551
+2026-04-30 12:07:12,485 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2720_10_11_gt.npy
+2026-04-30 12:07:18,957 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2720_10_11_pred.npy
+2026-04-30 12:07:28,463 INFO [GF-t2m] Iter 2740 : Total 0.26800 | CE 0.00000 | Geom 0.26800 | τ 0.0531 | TokenACC 0.00%
+2026-04-30 12:07:32,649 INFO --> Motion Quality Metrics: ContactF1=0.7668, PSD=0.0374, Diversity=9.2966, Precision=0.9258, Recall=0.8657
+2026-04-30 12:07:32,649 INFO --> 	 Eva. Iter 2740 :, FID. 9.4578, ACC. 18.2686, EEG_ACC. 20.4594, R2. 0.7470, PCC. 0.8758, MSE. 0.2107, MAE(pos). 0.2948, RMSE. 0.4548, ADE. 2.1273, FDE. 2.3241, MAE(rot). 1.2461
+2026-04-30 12:07:32,649 INFO --> 	 Motion Quality: ContactF1. 0.7668, PSD. 0.0374, Diversity. 9.2966, Precision. 0.9258, Recall. 0.8657
+2026-04-30 12:07:39,145 INFO Saved GT visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2740_10_11_gt.npy
+2026-04-30 12:07:45,582 INFO Saved PRED visualization: /content/output_GPT_Final/exp_debug/visualizations/iter_2740_10_11_pred.npy
+2026-04-30 12:07:54,425 INFO [GF-t2m] Iter 2760 : Total 0.27117 | CE 0.00000 | Geom 0.27117 | τ 0.0529 | TokenACC 0.00%

@@ -1,0 +1,6 @@
+# Ignore local MTRT data, editor history and Python caches.
+
+.history
+__pycache__
+/data
+/utils/__pycache__
