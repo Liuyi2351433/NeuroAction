@@ -8,4 +8,4 @@ Expected SHA-256 for `finest.tar`
 
 `881e45bea6fb84b15eca6e7cdd75d602b58a72f2038c223ee96ab75d4f684ada`
 
-[FBM setup](../README.md#fbm-setup) · [Evaluator code](../T2M/models/evaluator_wrapper.py)
+[FBM setup](../README.md#fbm-setup) · [Evaluator code](../NA/models/evaluator_wrapper.py)

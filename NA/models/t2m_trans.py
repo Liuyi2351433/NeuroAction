@@ -12,7 +12,7 @@ import torch.nn as nn
 from torch.nn import functional as F
 from torch.distributions import Categorical
 
-from T2M.models import pos_encoding
+from NA.models import pos_encoding
 
 class EEG2Motion_Transformer(nn.Module):
 

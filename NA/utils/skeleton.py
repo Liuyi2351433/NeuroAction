@@ -3,13 +3,13 @@
 # https://github.com/Mael-zys/T2M-GPT/blob/b1446f1239f0fce579f922b5b10dd1b1103669cc/utils/skeleton.py
 # T2M-GPT is licensed under Apache-2.0. See the repository root LICENSE.
 # NeuroAction replaces the wildcard import with explicit NumPy, PyTorch and
-# T2M.utils.quaternion imports. The Skeleton implementation is unchanged.
+# NA.utils.quaternion imports. The Skeleton implementation is unchanged.
 
 import numpy as np
 import scipy.ndimage.filters as filters
 import torch
 
-from T2M.utils.quaternion import (
+from NA.utils.quaternion import (
     cont6d_to_matrix,
     cont6d_to_matrix_np,
     qbetween_np,

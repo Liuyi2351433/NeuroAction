@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Decode every FBM code once; render with the existing training visualizer.
 
-Run from the T2M directory:
+Run from the NA directory:
     python visualize_fbm_codebook_units.py
 
 Defaults follow run_nips_06_fbm.log / run_nips_10_fbm.log. Each code yields
@@ -31,7 +31,7 @@ DEFAULT_CKPT = "/content/drive/MyDrive/last_vqvae/net_last_32_3.pth"
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo-root", type=Path, help="T2M directory containing models/ and utils/")
+    parser.add_argument("--repo-root", type=Path, help="NA directory containing models/ and utils/")
     parser.add_argument("--visualizer-dir", type=Path,
                         help="Directory containing training's visualize_npy_joints.py")
     parser.add_argument("--ckpt", type=Path, default=Path(DEFAULT_CKPT))
@@ -51,16 +51,16 @@ def find_repo_root(explicit):
         candidates = []
         for base in (Path.cwd(), Path(__file__).resolve().parent):
             for parent in (base, *base.parents):
-                candidates.extend((parent, parent / "T2M"))
+                candidates.extend((parent, parent / "NA"))
     for candidate in candidates:
         if ((candidate / "models/vqvae.py").is_file()
                 and (candidate / "utils/motion_process.py").is_file()):
             return candidate
-    raise FileNotFoundError("Cannot find T2M. Run there, or pass --repo-root /path/to/T2M")
+    raise FileNotFoundError("Cannot find NA. Run there, or pass --repo-root /path/to/NA")
 
 
 def load_training_visualizer(repo_root, explicit):
-    # Use the same visualizer as T2M.utils.eval_trans.
+    # Use the same visualizer as NA.utils.eval_trans.
     if explicit is not None:
         candidates = [explicit.resolve()]
     else:
@@ -75,7 +75,7 @@ def load_training_visualizer(repo_root, explicit):
             return module.visualize_npy_joints, module_path
     raise FileNotFoundError(
         "Training visualizer visualize_npy_joints.py not found. "
-        "Pass --visualizer-dir /path/to/T2M/visualization; no substitute renderer is used."
+        "Pass --visualizer-dir /path/to/NA/visualization; no substitute renderer is used."
     )
 
 
@@ -171,8 +171,8 @@ def main():
     import torch
     import matplotlib
     matplotlib.use("Agg")
-    from T2M.models.vqvae import HumanVQVAE
-    from T2M.utils.motion_process import recover_from_ric
+    from NA.models.vqvae import HumanVQVAE
+    from NA.utils.motion_process import recover_from_ric
 
     device = torch.device(args.device)
     if device.type != "cuda" or not torch.cuda.is_available():

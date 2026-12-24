@@ -43,8 +43,8 @@ from NeuroDyGait.models.contrawr import ContraWR
 from NeuroDyGait.models.EEGConformer import Conformer as EEGConformerBackbone
 from NeuroDyGait.models.st_transformer import STTransformer
 from NeuroDyGait.utils.utils import cosine_scheduler, get_metrics, prepare_FBM_dataset
-from T2M.models.evaluator_wrapper import EvaluatorModelWrapper
-from T2M.options.get_eval_option import get_opt
+from NA.models.evaluator_wrapper import EvaluatorModelWrapper
+from NA.options.get_eval_option import get_opt
 
 try:
     from MTRT.model import MTRT
@@ -199,7 +199,7 @@ class EEGConformerRegressor(torch.nn.Module):
 
 # Import advanced motion metrics
 try:
-    from T2M.utils.metrics_motion import compute_all_motion_metrics
+    from NA.utils.metrics_motion import compute_all_motion_metrics
     HAS_MOTION_METRICS = True
 except ImportError:
     HAS_MOTION_METRICS = False
@@ -208,14 +208,14 @@ except ImportError:
 
 # Visualization imports
 try:
-    from T2M.utils.motion_process import recover_from_ric
+    from NA.utils.motion_process import recover_from_ric
     HAS_RECOVER = True
 except ImportError:
     HAS_RECOVER = False
     print("[WARNING] Cannot import recover_from_ric, visualization will be skipped")
 
 try:
-    from T2M.visualization.visualize_npy_joints import visualize_npy_joints
+    from NA.visualization.visualize_npy_joints import visualize_npy_joints
     HAS_VISUALIZE = True
 except ImportError:
     HAS_VISUALIZE = False

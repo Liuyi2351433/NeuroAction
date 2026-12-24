@@ -2,12 +2,12 @@
 # Source: T2M-GPT by Jianrong Zhang et al. (CVPR 2023).
 # https://github.com/Mael-zys/T2M-GPT/blob/b1446f1239f0fce579f922b5b10dd1b1103669cc/utils/motion_process.py
 # T2M-GPT is licensed under Apache-2.0. See the repository root LICENSE.
-# NeuroAction imports the quaternion helpers from T2M.utils.
+# NeuroAction imports the quaternion helpers from NA.utils.
 # The motion recovery functions are unchanged.
 
 import torch
 
-from T2M.utils.quaternion import qinv, qrot, quaternion_to_cont6d
+from NA.utils.quaternion import qinv, qrot, quaternion_to_cont6d
 
 def recover_root_rot_pos(data):
     rot_vel = data[..., 0]

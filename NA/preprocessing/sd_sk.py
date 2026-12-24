@@ -12,8 +12,8 @@ import torch
 if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from T2M.utils.paramUtil import t2m_kinematic_chain, t2m_raw_offsets
-from T2M.utils.quaternion import (
+from NA.utils.paramUtil import t2m_kinematic_chain, t2m_raw_offsets
+from NA.utils.quaternion import (
     qbetween_np,
     qfix,
     qinv,
@@ -24,7 +24,7 @@ from T2M.utils.quaternion import (
     quaternion_to_cont6d,
     quaternion_to_cont6d_np,
 )
-from T2M.utils.skeleton import Skeleton
+from NA.utils.skeleton import Skeleton
 
 # Lower legs
 l_idx1, l_idx2 = 5, 8

@@ -36,12 +36,12 @@ from scipy.stats import pearsonr
 from torch.utils.tensorboard import SummaryWriter
 
 if not __package__:
-    import _bootstrap_t2m_path  # noqa: F401
+    import _bootstrap_na_path  # noqa: F401
 
-from T2M.dataset.TMFR_datasets import datast_thread_mill_vq as dataset_vq
-from T2M.models import vqvae
-from T2M.options import option_vq
-from T2M.utils import utils_model
+from NA.dataset.TMFR_datasets import datast_thread_mill_vq as dataset_vq
+from NA.models import vqvae
+from NA.options import option_vq
+from NA.utils import utils_model
 
 warnings.filterwarnings('ignore')
 

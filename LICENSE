@@ -29,7 +29,7 @@ https://github.com/Mael-zys/T2M-GPT/tree/b1446f1239f0fce579f922b5b10dd1b1103669c
 
 The motion models, options and utilities with T2M-GPT source headers,
 the FBM VQ data loader and portions of the training loops in
-T2M/FBM_train_script and T2M/TMFR_train_script use this implementation.
+NA/FBM_train_script and NA/TMFR_train_script use this implementation.
 Changes include EEG conditioning, dataset-specific input and output
 dimensions, training and evaluation, and import paths. Earlier sources
 for evaluator and quaternion code are credited in sections 2 and 7.
@@ -243,7 +243,7 @@ for evaluator and quaternion code are credited in sections 2 and 7.
 https://github.com/EricGuo5513/HumanML3D
 https://github.com/EricGuo5513/text-to-motion
 
-T2M/preprocessing/sd_sk.py adapts the HumanML3D motion pipeline.
+NA/preprocessing/sd_sk.py adapts the HumanML3D motion pipeline.
 The motion evaluator uses Guo et al.'s work via T2M-GPT. The two Guo
 repositories publish the same license and copyright notice, given once
 below. See checkpoints/README.md for the separate model download.
@@ -400,7 +400,7 @@ Copyright (c) 2018-present, Facebook, Inc. All rights reserved.
 https://github.com/facebookresearch/QuaterNet/blob/main/common/quaternion.py
 https://creativecommons.org/licenses/by-nc/4.0/
 
-T2M/utils/quaternion.py includes quaternion routines from QuaterNet
+NA/utils/quaternion.py includes quaternion routines from QuaterNet
 via T2M-GPT. The downstream file includes additional rotation utilities.
 NeuroAction replaces the deprecated NumPy float alias with float.
 
@@ -813,7 +813,7 @@ https://github.com/eeyhsong/EEG-Conformer/blob/main/LICENSE
 
 NeuroDyGait/models/st_transformer.py includes EEG-Transformer adaptations
 via NeuroDyGait. NeuroDyGait/models/EEGConformer.py and the Conformer
-in T2M/models/eeg_encoder.py implement the EEG Conformer architecture.
+in NA/models/eeg_encoder.py implement the EEG Conformer architecture.
 A method citation alone does not establish a copy of the upstream code.
 
 Both repositories include the same GNU GPL version 3 text followed by

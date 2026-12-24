@@ -81,18 +81,18 @@ Edit `dataset_base`, `output_base` and `meta_output_dir` at the top of the relev
 
 | Dataset | Input files | Preprocessing script |
 | --- | --- | --- |
-| FBM | Matching `-eeg.mat`, `-kin.mat`, `-emg.mat` and channel information in `.bvct` files | [FBM preprocessing](T2M/preprocessing/FBM_preprocess_contra_22joint.py) |
-| TM | Trial folders such as `SL07-T01` with `eeg.txt`, `joints.txt` and channel metadata | [TM preprocessing](T2M/preprocessing/TM_preprocess_contra_rawY_walkonly.py) |
-| FR | Session files ending in `_task-reachingandgrasping_eeg.mat` | [FR preprocessing](T2M/preprocessing/FR_preprocess_contra_rawXYZ.py) |
+| FBM | Matching `-eeg.mat`, `-kin.mat`, `-emg.mat` and channel information in `.bvct` files | [FBM preprocessing](NA/preprocessing/FBM_preprocess_contra_22joint.py) |
+| TM | Trial folders such as `SL07-T01` with `eeg.txt`, `joints.txt` and channel metadata | [TM preprocessing](NA/preprocessing/TM_preprocess_contra_rawY_walkonly.py) |
+| FR | Session files ending in `_task-reachingandgrasping_eeg.mat` | [FR preprocessing](NA/preprocessing/FR_preprocess_contra_rawXYZ.py) |
 
 For the paper's two-second windows and 0.5-second stride, set `window_time = 2` and `seg_freq = 2`. Use `eeg_feature_mode = 'waveform'`. For TM and FR, use `kin_lowpass_freq = 5.0`, leave the augmented targets disabled and set `calc_stats_sessions = ['01', '02']`. Limit `calc_stats_subjects` to the selected subjects.
 
 Run the command for the dataset you prepared.
 
 ```bash
-python -m T2M.preprocessing.FBM_preprocess_contra_22joint
-python -m T2M.preprocessing.TM_preprocess_contra_rawY_walkonly
-python -m T2M.preprocessing.FR_preprocess_contra_rawXYZ
+python -m NA.preprocessing.FBM_preprocess_contra_22joint
+python -m NA.preprocessing.TM_preprocess_contra_rawY_walkonly
+python -m NA.preprocessing.FR_preprocess_contra_rawXYZ
 ```
 
 The training example below assumes `output_base = 'data/TM/'` and `meta_output_dir = 'data/TM_meta/'`. After preprocessing, subject 07 should have the following files.
@@ -113,10 +113,10 @@ Each session pairs EEG windows with motion windows in the same order. The motion
 
 ### FBM setup
 
-- Keep the [reference skeleton](T2M/visualization/example/README.md) in `T2M/visualization/example/` and [SkeletonDiffusion-main](SkeletonDiffusion-main/README.md) next to `T2M/`.
-- The FBM loaders use `/content/FBM/` and `/content/FBM_meta/` by default. If you change these paths, update the [FBM loaders](T2M/dataset/FBM_datasets) and the [baseline loader](NeuroDyGait/pkl_dataset.py). Check the cache and log paths under `/content/` as well.
+- Keep the [reference skeleton](NA/visualization/example/README.md) in `NA/visualization/example/` and [SkeletonDiffusion-main](SkeletonDiffusion-main/README.md) next to `NA/`.
+- The FBM loaders use `/content/FBM/` and `/content/FBM_meta/` by default. If you change these paths, update the [FBM loaders](NA/dataset/FBM_datasets) and the [baseline loader](NeuroDyGait/pkl_dataset.py). Check the cache and log paths under `/content/` as well.
 - Download the pretrained motion evaluator using the [checkpoint instructions](checkpoints/README.md). Place `finest.tar` in `checkpoints/t2m/text_mot_match/model/`. Git excludes this archive. The evaluator is required for FBM training and distributional metrics.
-- The [FBM data guide](FBM数据集使用说明.md) and [session format guide](FBM预处理数据格式说明.md) provide additional setup and inspection examples in Chinese.
+- The [FBM data guide](FBM_Dataset_Guide.md) and [session format guide](FBM_Preprocessed_Data_Format.md) provide additional setup and inspection examples.
 
 ## Training
 
@@ -124,11 +124,11 @@ Each session pairs EEG windows with motion windows in the same order. The motion
 
 | Stage | FBM | TM and FR |
 | --- | --- | --- |
-| 1 · Learn motion primitives | [train_vq_fbm.py](T2M/FBM_train_script/train_vq_fbm.py) | [train_threadmill_vq.py](T2M/TMFR_train_script/train_threadmill_vq.py) |
-| 2 · Predict motion tokens from EEG | [train_t2m_trans.py](T2M/FBM_train_script/train_t2m_trans.py) | [train_threadmill_trans.py](T2M/TMFR_train_script/train_threadmill_trans.py) |
-| 3 · Refine the decoded motion | [train_t2m_trans_GF.py](T2M/FBM_train_script/train_t2m_trans_GF.py) | [train_threadmill_trans_GF.py](T2M/TMFR_train_script/train_threadmill_trans_GF.py) |
+| 1 · Learn motion primitives | [train_vq_fbm.py](NA/FBM_train_script/train_vq_fbm.py) | [train_threadmill_vq.py](NA/TMFR_train_script/train_threadmill_vq.py) |
+| 2 · Predict motion tokens from EEG | [train_t2m_trans.py](NA/FBM_train_script/train_t2m_trans.py) | [train_threadmill_trans.py](NA/TMFR_train_script/train_threadmill_trans.py) |
+| 3 · Refine the decoded motion | [train_t2m_trans_GF.py](NA/FBM_train_script/train_t2m_trans_GF.py) | [train_threadmill_trans_GF.py](NA/TMFR_train_script/train_threadmill_trans_GF.py) |
 
-Stage 1 has its own data selection. For TM and FR it reads sessions 01 and 02 from every subject in the input directory. Include only the intended subjects. For FBM, check the subject and session lists in [dataset_VQ_FBM.py](T2M/dataset/FBM_datasets/dataset_VQ_FBM.py). When last sessions differ across subjects, prepare a training-only directory that excludes each subject's test session.
+Stage 1 has its own data selection. For TM and FR it reads sessions 01 and 02 from every subject in the input directory. Include only the intended subjects. For FBM, check the subject and session lists in [dataset_VQ_FBM.py](NA/dataset/FBM_datasets/dataset_VQ_FBM.py). When last sessions differ across subjects, prepare a training-only directory that excludes each subject's test session.
 
 ### Worked example · TM subject 07
 
@@ -143,7 +143,7 @@ VQ=(--dataname t2m --kin-dim 6 --nb-code 16 --code-dim 256
     --output-emb-width 256 --width 256 --down-t 2 --stride-t 2
     --lr-scheduler-type cosine --weight-decay 0.001 --out-dir runs)
 
-python -m T2M.TMFR_train_script.train_threadmill_vq "${VQ[@]}" \
+python -m NA.TMFR_train_script.train_threadmill_vq "${VQ[@]}" \
   --data-dir data/TM --meta-dir data/TM_meta --eval-sessions 01 02 \
   --window-size 40 --recons-loss l1 --loss-vel 0 --commit 0.02 \
   --exp-name TM_VQ --lr 2e-4 --batch-size 128 --total-iter 100000 \
@@ -163,7 +163,7 @@ EEG=(--tm-data-dir data/TM --tm-meta-dir data/TM_meta
      --use-parallel-decode --if-maxtest --eeg-feature-mode trans_only --eeg-align-temperature 0.07
      --resume-pth runs/TM_VQ/net_best.pth)
 
-python -m T2M.TMFR_train_script.train_threadmill_trans "${VQ[@]}" "${EEG[@]}" \
+python -m NA.TMFR_train_script.train_threadmill_trans "${VQ[@]}" "${EEG[@]}" \
   --vq-name TM_07_01_02_v1 --exp-name TM_07_S2 --pkeep 1 \
   --eeg-align-loss-weight 1 --eeg-supcon-loss-weight 1 \
   --eeg-supcon-temperature 0.07 \
@@ -175,7 +175,7 @@ python -m T2M.TMFR_train_script.train_threadmill_trans "${VQ[@]}" "${EEG[@]}" \
 Load the paired EEG encoder and Transformer checkpoints from the same Stage 2 run. The VQ encoder and codebook remain fixed while the motion decoder is updated.
 
 ```bash
-python -m T2M.TMFR_train_script.train_threadmill_trans_GF "${VQ[@]}" "${EEG[@]}" \
+python -m NA.TMFR_train_script.train_threadmill_trans_GF "${VQ[@]}" "${EEG[@]}" \
   --resume-trans runs/TM_07_S2/trans_best_rmse.pth \
   --resume-eeg-encoder runs/TM_07_S2/eeg_encoder_best_rmse.pth \
   --gf-unfreeze-decoder --gf-geom-loss-type mse \
@@ -198,7 +198,7 @@ Change both subject lists, the session lists, the token cache name and the exper
 | TM | 6 | 16 | 2 | 10 | 256 |
 | FR | 3 | 12 | 3 | 5 | 256 |
 
-For FR, change the TM paths and checkpoint, use `--nb-code 12 --down-t 3`, set `--kin-dim 3` and `--eeg-channels 31`, and set `--eeg-token-num`, `--motion-token-num` and `--block-size` to 5. For FBM, use the FBM entry points with 59 EEG channels, `--window-size 40` in Stage 1 and `--seq-len 40` in Stages 2 and 3. Check the [VQ options](T2M/options/option_vq.py) and [Transformer options](T2M/options/option_transformer.py) before starting a run.
+For FR, change the TM paths and checkpoint, use `--nb-code 12 --down-t 3`, set `--kin-dim 3` and `--eeg-channels 31`, and set `--eeg-token-num`, `--motion-token-num` and `--block-size` to 5. For FBM, use the FBM entry points with 59 EEG channels, `--window-size 40` in Stage 1 and `--seq-len 40` in Stages 2 and 3. Check the [VQ options](NA/options/option_vq.py) and [Transformer options](NA/options/option_transformer.py) before starting a run.
 
 ### Representative runs
 
@@ -222,9 +222,6 @@ Each VQ-VAE learns a motion vocabulary shared across subjects. Both runs used 40
 | TM · 07 | [Stage 2](log/run_nips_07_TM.log) | 01, 02 → 03 | 512 | 1e-3 | 9,000 | `net_best_blk10_16_TM.pth` |
 | TM · 07 | [Stage 3](log/run_nips_f07_TM.log) | 01, 02 → 03 | 32 | 1e-5 | 1,000 | `net_best_blk10_16_TM.pth` |
 | FR · 05 | [Stage 2](log/run_nips_05_FR.log) | 01, 02 → 03 | 512 | 1e-3 | 12,000 | `net_best_FR_VQ12.pth` |
-| FR · 05 | [Additional fine-tuning](log/run_05_finetune_5_FR.log) | 01, 11, 21, 31, 41 → 03, 13, 23, 33, 43 | 512 | 5e-4 | 3,000 | `net_best_blk5_16_FR.pth` |
-
-The additional FR run resumes token prediction with a separate 16-code tokenizer and split sessions. Keep its weights and token cache separate from the 12-code FR run.
 
 ## Baselines
 
@@ -255,21 +252,21 @@ For FR, set `--dataset FR`, `--motor_dim 3` and the corresponding data and metad
 
 ## Evaluation and visualization
 
-Logs report per-subject results. Keep each run's split and configuration with its logs.
+Logs report per-subject results. Keep each run's split and configuration with its logs. The [evaluation guide](Evaluation_Metrics.md) explains which features each metric uses. The [motion format guide](Motion_Data_Formats_and_Conversions.md) covers conversion between joint coordinates, rotations and motion features.
 
 - **PCC, R² and RMSE** use 30 end-effector coordinates on FBM and all six or three motion channels on TM or FR.
 - **FID and Diversity** use the full FBM motion sequence and [Guo et al.'s pretrained evaluator](checkpoints/README.md).
 - **Motion previews** use [SkeletonDiffusion](SkeletonDiffusion-main/README.md) to render a joint array of shape `[frames, 22, 3]`. Supply your own array path when rendering a sequence.
 
 ```bash
-python -m T2M.visualization.visualize_npy_joints \
+python -m NA.visualization.visualize_npy_joints \
   --npy_file path/to/joints.npy --output_dir visualizations --fps 20
 ```
 
-To inspect individual FBM motion primitives, match `CONFIG` in the [codebook visualization script](T2M/visualize_fbm_codebook_units.py) to your FBM tokenizer. Replace the checkpoint and metadata paths below. Omit `--code-ids` to render every code.
+To inspect individual FBM motion primitives, match `CONFIG` in the [codebook visualization script](NA/visualize_fbm_codebook_units.py) to your FBM tokenizer. Replace the checkpoint and metadata paths below. Omit `--code-ids` to render every code.
 
 ```bash
-python -m T2M.visualize_fbm_codebook_units \
+python -m NA.visualize_fbm_codebook_units \
   --ckpt runs/FBM_VQ/net_last.pth --meta-dir /content/FBM_meta \
   --out-dir runs/codebook --code-ids 0 1
 ```

@@ -18,9 +18,9 @@ from scipy.signal import butter, filtfilt, hilbert
 if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from T2M.preprocessing.convert_fbm_to_amass_format import convert_fbm_kin_file_to_amass
-from T2M.preprocessing.sd_sk import joints_num, kinematic_chain, n_raw_offsets, process_file
-from T2M.utils.skeleton import Skeleton
+from NA.preprocessing.convert_fbm_to_amass_format import convert_fbm_kin_file_to_amass
+from NA.preprocessing.sd_sk import joints_num, kinematic_chain, n_raw_offsets, process_file
+from NA.utils.skeleton import Skeleton
 
 # Load the optional SkeletonDiffusion skeleton for input-space conversion.
 # Try the local package first, then a sibling checkout.

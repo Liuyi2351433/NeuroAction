@@ -12,14 +12,14 @@ import torch.optim as optim
 from torch.utils.tensorboard import SummaryWriter
 
 if not __package__:
-    import _bootstrap_t2m_path  # noqa: F401
+    import _bootstrap_na_path  # noqa: F401
 
-from T2M.dataset.FBM_datasets import dataset_TM_eval, dataset_VQ_FBM
-from T2M.models import vqvae
-from T2M.models.evaluator_wrapper import EvaluatorModelWrapper
-from T2M.options import option_vq
-from T2M.options.get_eval_option import get_opt
-from T2M.utils import eval_trans, losses, utils_model
+from NA.dataset.FBM_datasets import dataset_TM_eval, dataset_VQ_FBM
+from NA.models import vqvae
+from NA.models.evaluator_wrapper import EvaluatorModelWrapper
+from NA.options import option_vq
+from NA.options.get_eval_option import get_opt
+from NA.utils import eval_trans, losses, utils_model
 
 warnings.filterwarnings('ignore')
 

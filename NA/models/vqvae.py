@@ -7,8 +7,8 @@
 
 import torch.nn as nn
 
-from T2M.models.encdec import Decoder, Encoder
-from T2M.models.quantize_cnn import QuantizeEMA, QuantizeEMAReset, QuantizeReset, Quantizer
+from NA.models.encdec import Decoder, Encoder
+from NA.models.quantize_cnn import QuantizeEMA, QuantizeEMAReset, QuantizeReset, Quantizer
 
 
 class VQVAE_251(nn.Module):

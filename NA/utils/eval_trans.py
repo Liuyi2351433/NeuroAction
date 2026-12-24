@@ -14,8 +14,8 @@ from scipy import linalg
 from scipy.stats import pearsonr
 from sklearn.metrics import mean_squared_error, r2_score
 
-from T2M.utils.metrics_motion import compute_all_motion_metrics
-from T2M.utils.motion_process import recover_from_ric
+from NA.utils.metrics_motion import compute_all_motion_metrics
+from NA.utils.motion_process import recover_from_ric
 
 # Try to import root_mean_squared_error (available in sklearn >= 1.4)
 try:
@@ -39,7 +39,7 @@ def extract_subject_id(subject_str):
 
 # Import the optional motion visualizer.
 try:
-    from T2M.visualization.visualize_npy_joints import visualize_npy_joints
+    from NA.visualization.visualize_npy_joints import visualize_npy_joints
     HAS_VISUALIZE = True
 except ImportError:
     HAS_VISUALIZE = False

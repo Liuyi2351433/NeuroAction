@@ -71,16 +71,16 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 if __package__:
-    from ._bootstrap_t2m_path import resolve_tmfr_data_dirs
+    from ._bootstrap_na_path import resolve_tmfr_data_dirs
 else:
-    from _bootstrap_t2m_path import resolve_tmfr_data_dirs
+    from _bootstrap_na_path import resolve_tmfr_data_dirs
 
-from T2M.dataset.TMFR_datasets import dataset_threadmill_eval
-from T2M.dataset.TMFR_datasets.dataset_threadmill_train import TMMotionDataset
-from T2M.models import t2m_trans as trans, vqvae
-from T2M.models.eeg_encoder import Conformer
-from T2M.options import option_transformer as option_trans
-from T2M.utils import utils_model
+from NA.dataset.TMFR_datasets import dataset_threadmill_eval
+from NA.dataset.TMFR_datasets.dataset_threadmill_train import TMMotionDataset
+from NA.models import t2m_trans as trans, vqvae
+from NA.models.eeg_encoder import Conformer
+from NA.options import option_transformer as option_trans
+from NA.utils import utils_model
 
 warnings.filterwarnings('ignore')
 

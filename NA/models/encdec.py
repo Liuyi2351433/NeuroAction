@@ -7,7 +7,7 @@
 import torch.nn as nn
 import torch.nn.functional as F
 
-from T2M.models.resnet import Resnet1D
+from NA.models.resnet import Resnet1D
 
 
 class Encoder(nn.Module):

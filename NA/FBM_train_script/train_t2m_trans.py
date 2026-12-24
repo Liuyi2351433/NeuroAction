@@ -17,15 +17,15 @@ from torch.utils.tensorboard import SummaryWriter
 from tqdm import tqdm
 
 if not __package__:
-    import _bootstrap_t2m_path  # noqa: F401
+    import _bootstrap_na_path  # noqa: F401
 
-from T2M.dataset.FBM_datasets import dataset_TM_eval, dataset_TM_train, dataset_TM_train_idx
-from T2M.models import t2m_trans as trans, vqvae
-from T2M.models.eeg_encoder import Conformer  # EEG encoder: Conformer
-from T2M.models.evaluator_wrapper import EvaluatorModelWrapper
-from T2M.options import option_transformer as option_trans
-from T2M.options.get_eval_option import get_opt
-from T2M.utils import eval_trans, utils_model
+from NA.dataset.FBM_datasets import dataset_TM_eval, dataset_TM_train, dataset_TM_train_idx
+from NA.models import t2m_trans as trans, vqvae
+from NA.models.eeg_encoder import Conformer  # EEG encoder: Conformer
+from NA.models.evaluator_wrapper import EvaluatorModelWrapper
+from NA.options import option_transformer as option_trans
+from NA.options.get_eval_option import get_opt
+from NA.utils import eval_trans, utils_model
 
 warnings.filterwarnings('ignore')
 

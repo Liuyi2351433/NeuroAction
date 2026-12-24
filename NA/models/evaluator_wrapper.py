@@ -10,7 +10,7 @@ from os.path import join as pjoin
 import numpy as np
 import torch
 
-from T2M.models.modules import MotionEncoderBiGRUCo, MovementConvEncoder
+from NA.models.modules import MotionEncoderBiGRUCo, MovementConvEncoder
 
 
 def build_models(opt):

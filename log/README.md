@@ -6,8 +6,10 @@ Each file contains the original configuration and progress messages. See the [ru
 
 **Subject-specific EEG decoding**
 
-| Dataset | Subject | Token prediction | Follow-up run |
+| Dataset | Subject | Token prediction | Geometric refinement |
 | --- | --- | --- | --- |
-| FBM | 10 | [Stage 2](run_nips_10_fbm.log) | [Geometric refinement](run_nips_GF10_fbm.log) |
-| TM | 07 | [Stage 2](run_nips_07_TM.log) | [Geometric refinement](run_nips_f07_TM.log) |
-| FR | 05 | [12-code run](run_nips_05_FR.log) | [Separate 16-code fine-tuning run](run_05_finetune_5_FR.log) |
+| FBM | 10 | [Stage 2](run_nips_10_fbm.log) | [Stage 3](run_nips_GF10_fbm.log) |
+| TM | 07 | [Stage 2](run_nips_07_TM.log) | [Stage 3](run_nips_f07_TM.log) |
+| FR | 05 | [Stage 2](run_nips_05_FR.log) | — |
+
+An em dash (—) means no log is included for that stage.
