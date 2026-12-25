@@ -22,12 +22,6 @@ def get_args_parser():
     parser.add_argument('--window-size', type=int, default=80, help='training motion length')
     parser.add_argument('--num-workers', type=int, default=8, help='DataLoader worker processes')
     
-    # Training subjects and sessions.
-    # Stage 1 uses the split in dataset_VQ_FBM.py or train_threadmill_vq.py.
-    parser.add_argument('--train-subjects', type=str, nargs='+', default=None,
-                       help='List of subject IDs for training. If None, all available subjects will be used.')
-    parser.add_argument('--train-sessions', type=str, nargs='+', default=None,
-                       help='List of session IDs for training. If None, all available sessions for selected subjects will be used.')
 
     # Validation subjects and sessions.
     parser.add_argument('--eval-subjects', type=str, nargs='+', default=None, 
@@ -59,8 +53,6 @@ def get_args_parser():
     parser.add_argument("--output-emb-width", type=int, default=512, help="output embedding width")
     parser.add_argument('--vq-act', type=str, default='relu', choices = ['relu', 'silu', 'gelu'], help='dataset directory')
     parser.add_argument('--vq-norm', type=str, default=None, help='dataset directory')
-    parser.add_argument('--ae', action='store_true',
-                        help='Train MoLingo as a deterministic autoencoder instead of a variational autoencoder')
     
     ## quantizer
     parser.add_argument("--quantizer", type=str, default='ema_reset', choices = ['ema', 'orig', 'ema_reset', 'reset'], help="eps for optimal transport")
@@ -96,48 +88,4 @@ def get_args_parser():
     parser.add_argument('--vis-gt', action='store_true', help='whether visualize GT motions')
     parser.add_argument('--nb-vis', default=20, type=int, help='nb of visualizations')
      
-    # ============================================================
-    # MoMask Residual VQ options
-    # ============================================================
-    parser.add_argument(
-        "--num-quantizers",
-        type=int,
-        default=4,
-        help=(
-            "Number of residual quantizer layers for MoMask RVQ-VAE. "
-            "Each layer uses the same --nb-code and --code-dim. "
-            "For FBM, 4 or 6 is recommended. "
-            "For TM/FR low-dimensional kinematics, 2 or 4 is recommended."
-        )
-    )
-
-    parser.add_argument(
-        "--shared-codebook",
-        action="store_true",
-        help=(
-            "Share one codebook across all residual quantizer layers. "
-            "Default False means each RVQ layer has an independent codebook."
-        )
-    )
-
-    parser.add_argument(
-        "--quantize-dropout-prob",
-        type=float,
-        default=0.2,
-        help=(
-            "Probability of applying RVQ quantizer-layer dropout during training. "
-            "When triggered, later residual quantizer layers are dropped, forcing early layers "
-            "to learn stronger coarse representations."
-        )
-    )
-
-    parser.add_argument(
-        "--quantize-dropout-cutoff-index",
-        type=int,
-        default=0,
-        help=(
-            "Minimum quantizer index before layer dropout can start. "
-            "Default 0 means the first quantizer is always kept and later layers may be dropped."
-        )
-    )
     return parser.parse_args()

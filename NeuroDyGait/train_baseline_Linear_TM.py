@@ -1,6 +1,6 @@
 """
 Classical decoder baselines (LR / RR / UKF) on low-dimensional kinematics
-(TM, FBM_8angle, FR, ...).
+(TM and FR).
 
 LR/Ridge default to whole-window regression: one complete EEG window predicts
 one complete motion sequence. Every stored EEG sample is used unless the
@@ -187,7 +187,7 @@ def get_args(argv=None):
     # Paths / dataset (same meaning as train_baseline_TM.py)
     parser.add_argument("--out_dir", default="/content/results/")
     parser.add_argument("--dataset_dir", default="/content/TM/",
-                        help="Low-dimensional data root, e.g. /content/TM/ or /content/FBM_8angle/")
+                        help="Root directory for preprocessed TM or FR data.")
     parser.add_argument("--meta_dir", default="/content/TM_meta/", help="Directory with Y mean/std")
     parser.add_argument("--dataset", default="TM", help="Dataset name (logging / output folder)")
     parser.add_argument("--train_subjects", nargs="+", default=["01", "02"])

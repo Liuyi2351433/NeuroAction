@@ -11,7 +11,7 @@ from scipy.signal import butter, filtfilt, hilbert
 
 # ============================================================
 # Treadmill preprocessing script
-# - FIXED EEG channel parsing (strict 60 EEG channels)
+# - Parse exactly 60 EEG channels.
 # - Kinematic Y (see kin_y_use_augmented_12ch):
 #     True  : Y = [6 normalized angles, 6 normalized first-order diff velocities]  (12-dim)
 #     False : Y = 6 normalized angles only (same trim / lowpass / resample / minmax / windows)
@@ -559,7 +559,7 @@ def main():
             eeg_samples, eeg_names = preprocess_eeg(trial_dir)
             kin_samples = preprocess_kin(trial_dir)
 
-            kin_samples = np.transpose(kin_samples, (0, 2, 1))  # (N, T, 12)
+            kin_samples = np.transpose(kin_samples, (0, 2, 1))  # (N, T, 6 or 12)
 
             n_eeg = eeg_samples.shape[0]
             n_kin = kin_samples.shape[0]

@@ -370,8 +370,8 @@ def evaluation_transformer(out_dir, val_loader, net, trans, logger, writer, nb_i
     eeg_encoder produces multiple EEG tokens per sample. if_maxtest selects
     greedy decoding when true and categorical sampling otherwise. Parallel
     decoding is optional and disabled by default. eeg_projection and eeg_norm
-    are the EEGKinDecoder layers used to process the EEG features according
-    to eeg_feature_mode ('align_only', 'trans_only' or 'raw').
+    process the EEG features according to eeg_feature_mode
+    ('align_only', 'trans_only' or 'raw').
 
     Lower RMSE improves best_rmse and determines the best checkpoint.
     motion_fps sets the sampling rate for motion quality metrics (default 20 Hz).
@@ -409,7 +409,7 @@ def evaluation_transformer(out_dir, val_loader, net, trans, logger, writer, nb_i
                                    dtype=torch.long, device=pose.device)  # [bs]
         
         # Encode EEG.
-        eeg_batch = torch.stack([eeg[j].float().cuda() for j in range(bs)], dim=0)  # [bs, C_eeg, T] (C_eeg: 59 for FBM, 15 for Move4AS)
+        eeg_batch = torch.stack([eeg[j].float().cuda() for j in range(bs)], dim=0)  # [bs, C_eeg, T] (59 channels for FBM)
         feat_eeg_raw = eeg_encoder(eeg_batch)  # [bs, eeg_token_num, clip_dim] raw EEG features.
         
         # ============================================================
@@ -867,125 +867,3 @@ def calculate_frechet_feature_distance(feature_list1, feature_list2):
         sigma2=np.cov(feature_list2, rowvar=False),
     )
     return dist
-
-
-# NeuroAction evaluation of EEG-to-motion retrieval within each batch.
-@torch.no_grad()
-def evaluation_encoder(out_dir, val_loader, eeg_encoder, eval_wrapper, logger, writer, 
-                      nb_iter, best_r1=0.0, best_iter=0, save=True, eeg_projection=None, eeg_norm=None):
-    """Evaluate within-batch retrieval for a contrastively trained EEG encoder.
-
-    Use eeg_encoder and eval_wrapper to embed EEG and motion from val_loader.
-    Compute retrieval accuracy within each batch and average over batches.
-    logger and writer receive the results at nb_iter. Track the highest
-    R@1 in best_r1 and its iteration in best_iter. If save is enabled, write
-    checkpoints under out_dir, including optional eeg_projection and eeg_norm.
-
-    Return best_r1, the current average R@3 and R@5, best_iter, writer and logger.
-    """
-    eeg_encoder.eval()
-    
-    # Accumulate retrieval statistics.
-    total_r1 = 0.0
-    total_r3 = 0.0
-    total_r5 = 0.0
-    total_batches = 0
-    
-    for batch in val_loader:
-        eeg, vec, global_data, session, subject = batch
-        bs = vec.shape[0]
-        
-        # Transfer the batch to the GPU.
-        vec = vec.cuda().float()  # [B, window_size, 263]
-        m_length = torch.full((bs,), vec.shape[1], dtype=torch.long, device=vec.device)
-        
-        # Prepare the EEG inputs.
-        eeg_batch = torch.stack([eeg[j].float().cuda() for j in range(bs)], dim=0)  # [B, C_eeg, T] (C_eeg: 59 for FBM, 15 for Move4AS)
-        
-        # Extract EEG embeddings.
-        # The Conformer emits multiple tokens per sample.
-        eeg_tokens = eeg_encoder(eeg_batch)  # [B, eeg_token_num, clip_dim]
-        # Mean-pool tokens into a single retrieval vector.
-        eeg_embed = eeg_tokens.mean(dim=1)  # [B, clip_dim]
-        
-        # Extract motion embeddings.
-        motion_embed = eval_wrapper.get_motion_embeddings(vec, m_length)  # [B, dim_coemb_hidden]
-        
-        # L2 normalize
-        eeg_embed = torch.nn.functional.normalize(eeg_embed, dim=1)
-        motion_embed = torch.nn.functional.normalize(motion_embed, dim=1)
-        
-        # Compute the within-batch similarity matrix [B, B].
-        # sim[i, j] = similarity(eeg[i], motion[j])
-        sim_matrix = torch.matmul(eeg_embed, motion_embed.t()) / 0.07  # Apply temperature scaling.
-        
-        # Measure within-batch retrieval accuracy.
-        # Rank motion candidates for each EEG sample.
-        # The correct motion for EEG sample i is at index i on the diagonal.
-        
-        # Top-k indices: [B, k]
-        _, top_indices = torch.topk(sim_matrix, k=min(5, bs), dim=1)  # [B, min(5, B)]
-        
-        # Compute R@1, R@3 and R@5 within this batch.
-        correct_indices = torch.arange(bs, device=eeg_embed.device).unsqueeze(1)  # [B, 1]
-        
-        # R@1
-        batch_r1 = (top_indices[:, :1] == correct_indices).any(dim=1).float().mean().item()
-        
-        # Compute R@3 for batches of at least three.
-        if bs >= 3:
-            batch_r3 = (top_indices[:, :3] == correct_indices).any(dim=1).float().mean().item()
-        else:
-            batch_r3 = batch_r1  # Fall back to R@1 for smaller batches.
-        
-        # Compute R@5 for batches of at least five.
-        if bs >= 5:
-            batch_r5 = (top_indices[:, :5] == correct_indices).any(dim=1).float().mean().item()
-        else:
-            batch_r5 = batch_r3  # Fall back to R@3 for smaller batches.
-        
-        # Accumulate the batch scores.
-        total_r1 += batch_r1
-        total_r3 += batch_r3
-        total_r5 += batch_r5
-        total_batches += 1
-    
-    # Average recall across batches.
-    avg_r1 = (total_r1 / total_batches) * 100  # Express recall as a percentage.
-    avg_r3 = (total_r3 / total_batches) * 100
-    avg_r5 = (total_r5 / total_batches) * 100
-    
-    msg = f"--> \t Eva. Iter {nb_iter} : R@1. {avg_r1:.2f}%, R@3. {avg_r3:.2f}%, R@5. {avg_r5:.2f}% (averaged over {total_batches} batches)"
-    logger.info(msg)
-    
-    # Log recall to TensorBoard.
-    writer.add_scalar('./Test/R@1', avg_r1, nb_iter)
-    writer.add_scalar('./Test/R@3', avg_r3, nb_iter)
-    writer.add_scalar('./Test/R@5', avg_r5, nb_iter)
-    
-    # Save the best model.
-    if avg_r1 > best_r1:
-        msg = f"--> --> \t R@1 Improved from {best_r1:.2f}% to {avg_r1:.2f}% !!!"
-        logger.info(msg)
-        best_r1 = avg_r1
-        best_iter = nb_iter
-        if save:
-            # Save the EEG encoder with its projection and normalization layers.
-            eeg_state_dict = {'eeg_encoder': eeg_encoder.state_dict()}
-            if eeg_projection is not None:
-                eeg_state_dict['eeg_projection'] = eeg_projection.state_dict()
-            if eeg_norm is not None:
-                eeg_state_dict['eeg_norm'] = eeg_norm.state_dict()
-            torch.save(eeg_state_dict, os.path.join(out_dir, 'eeg_encoder_best_r1.pth'))
-    
-    # Save the latest model.
-    if save:
-        # Save the EEG encoder with its projection and normalization layers.
-        eeg_state_dict = {'eeg_encoder': eeg_encoder.state_dict()}
-        if eeg_projection is not None:
-            eeg_state_dict['eeg_projection'] = eeg_projection.state_dict()
-        if eeg_norm is not None:
-            eeg_state_dict['eeg_norm'] = eeg_norm.state_dict()
-        torch.save(eeg_state_dict, os.path.join(out_dir, 'eeg_encoder_last.pth'))
-    
-    return best_r1, avg_r3, avg_r5, best_iter, writer, logger

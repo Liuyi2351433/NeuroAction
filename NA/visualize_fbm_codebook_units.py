@@ -4,7 +4,7 @@
 Run from the NA directory:
     python visualize_fbm_codebook_units.py
 
-Defaults follow run_nips_06_fbm.log / run_nips_10_fbm.log. Each code yields
+Defaults match the FBM configuration in run_nips_10_fbm.log. Each code yields
 four motion frames, not a repeated-code sequence. GIF FPS defaults to 30,
 matching utils.eval_trans; the motion itself was sampled at 20 Hz.
 """
@@ -239,7 +239,7 @@ def main():
 
     manifest = dict(
         checkpoint=str(args.ckpt.resolve()), config=CONFIG,
-        source_logs=["run_nips_06_fbm.log", "run_nips_10_fbm.log"],
+        source_logs=["run_nips_10_fbm.log"],
         meta_dir=str(args.meta_dir.resolve()), visualizer=str(visualizer_path.resolve()),
         motion_sampling_fps=20, gif_playback_fps=args.fps,
         decoding="single code, zero-padded convolution boundaries; no token repetition",

@@ -259,9 +259,6 @@ if args.eeg_channels is None:
     if "FBM" in dn or "T2M" in dn:
         args.eeg_channels = 59
         logger.info(f"[AUTO-DETECT] Dataset '{args.dataname}' → FBM-like, EEG channels = 59")
-    elif "MOVE4AS" in dn or "MOVE" in dn:
-        args.eeg_channels = 15
-        logger.info(f"[AUTO-DETECT] Dataset '{args.dataname}' → Move4AS-like, EEG channels = 15")
     else:
         args.eeg_channels = 59
         logger.warning(f"[AUTO-DETECT] Unknown dataset '{args.dataname}', defaulting to 59 channels")
@@ -404,7 +401,7 @@ if args.resume_eeg_encoder is not None:
             eeg_norm.load_state_dict(ckpt_eeg['eeg_norm'], strict=True)
     else:
         raise KeyError(f"Unsupported EEG ckpt keys: {list(ckpt_eeg.keys())}")
-    logger.info("EEG encoder loaded from Stage 1.")
+    logger.info("EEG encoder loaded from Stage 2.")
 else:
     logger.warning("--resume-eeg-encoder not set; EEG encoder will be randomly initialized.")
 
@@ -428,7 +425,7 @@ if args.resume_trans is not None:
     logger.info(f"Loading Transformer from {args.resume_trans}")
     ckpt_trans = torch.load(args.resume_trans, map_location='cpu')
     trans_encoder.load_state_dict(ckpt_trans['trans'], strict=True)
-    logger.info("Transformer loaded from Stage 1.")
+    logger.info("Transformer loaded from Stage 2.")
 else:
     logger.warning("--resume-trans not set; Transformer will be randomly initialized.")
 trans_encoder.train()

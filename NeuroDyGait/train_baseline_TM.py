@@ -3,7 +3,7 @@
 """Train EEG baselines on low-dimensional kinematic sequences.
 
 PickleLoader_TM pairs EEG [B, C, T_eeg] with targets [B, T_kin, D].
-Set motor_dim to 6 for TM, 3 for FR, or 8 for FBM8. This entry point
+Set motor_dim to 6 for TM or 3 for FR. This entry point
 uses per-channel PCC, RMSE, and R2, then averages across channels.
 Checkpoint selection minimizes RMSE. FID and visualization are disabled.
 
@@ -726,7 +726,7 @@ def get_args():
 
     # Paths
     parser.add_argument('--out_dir',      default='/content/results/', help='输出目录')
-    parser.add_argument('--dataset_dir',  default='/content/TM/',      help='低维 Y 数据根目录，如 /content/TM/ 或 /content/FBM_8angle/')
+    parser.add_argument('--dataset_dir',  default='/content/TM/',      help='Root directory for preprocessed TM or FR data.')
     parser.add_argument('--meta_dir',     default='/content/TM_meta/', help='meta 目录（mean/std）')
     parser.add_argument('--log_interval', default=10,  type=int)
     parser.add_argument('--dataset',      default='TM', help='数据集名称（仅用于日志）')
@@ -799,7 +799,7 @@ def get_args():
     parser.add_argument('--conf_temporal_kernel',default=10,  type=int,
                         help='EEGConformer PatchEmbedding 时间卷积核大小')
 
-    # Default dimensions for TM. Set --motor_dim 3 for FR or --motor_dim 8 for FBM8.
+    # Default dimensions for TM. Set --motor_dim 3 for FR.
     parser.add_argument('--eeg_channels',    default=None, type=int,
                         help='EEG 通道数；None = 从数据自动检测')
     parser.add_argument('--eeg_time_steps',  default=200,  type=int,

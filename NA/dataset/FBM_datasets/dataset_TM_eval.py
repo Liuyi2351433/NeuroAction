@@ -100,7 +100,7 @@ class VQMotionDataset(data.Dataset):
                     continue
                 
                 # Read the motion vectors, available EEG and joint coordinates, and metadata.
-                eeg_all = session_data.get("EEG", None)  # [num_samples, C_eeg, T_eeg] (C_eeg: 59 for FBM, 15 for Move4AS)
+                eeg_all = session_data.get("EEG", None)  # [num_samples, 59, T_eeg]
                 vec_all = session_data["vec"]  # [num_samples, T, 263]
                 global_all = session_data.get("global", None)  # [num_samples, T, 22, 3]
                 num_samples = session_data.get("num_samples", vec_all.shape[0])

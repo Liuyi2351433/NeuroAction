@@ -53,26 +53,16 @@ def get_args_parser():
     ## gpt arch
     parser.add_argument("--block-size", type=int, default=10, help="seq len")
     parser.add_argument("--embed-dim-gpt", type=int, default=1024, help="embedding dimension")
-    parser.add_argument("--clip-dim", type=int, default=512, help="EEG encoder output dimension (formerly clip feature dimension)")
+    parser.add_argument("--clip-dim", type=int, default=512, help="EEG encoder output dimension.")
     parser.add_argument("--num-layers", type=int, default=8, help="nb of transformer layers")
     parser.add_argument("--n-head-gpt", type=int, default=8, help="nb of heads")
     parser.add_argument("--ff-rate", type=int, default=4, help="feedforward size")
     parser.add_argument("--drop-out-rate", type=float, default=0.5, help="dropout ratio in the pos encoding")
     
     ## eeg encoder arch (Conformer - multi-token output)
-    parser.add_argument("--eeg-channels", type=int, default=None, help="Number of EEG channels (59 for FBM, 15 for Move4AS). If None, auto-detect from dataset name.")
+    parser.add_argument("--eeg-channels", type=int, default=None, help="Number of EEG channels. Automatically inferred if unspecified.")
     parser.add_argument("--eeg-token-num", type=int, default=10,
-                        help=(
-                            "Number of EEG tokens output by the Conformer encoder (N_eeg). "
-                            "With dynamic alignment: N_eeg = motion_token_num + align_fore_tokens + align_back_tokens."
-                        ))
-    parser.add_argument("--motion-token-num", type=int, default=10,
-                        help=(
-                            "Number of aligned EEG condition tokens fed into the E2M Transformer (= M = motion token length). "
-                            "This controls Transformer positional / attention capacity for EEG input. "
-                            "If None, falls back to args.block_size. "
-                            "Must equal the VQ-VAE output token count for each window."
-                        ))
+                        help="Number of EEG tokens produced by the Conformer encoder.")
     parser.add_argument("--eeg-depth", type=int, default=6, help="Conformer transformer depth")
     parser.add_argument("--eeg-num-heads", type=int, default=8, help="Conformer number of attention heads")
     parser.add_argument("--eeg-attn-drop", type=float, default=0.5, help="Conformer attention dropout rate")
@@ -87,7 +77,6 @@ def get_args_parser():
 
     ## resume
     parser.add_argument("--resume-pth", type=str, default="net_best_fid.pth", help='resume vq pth')
-    parser.add_argument("--resume-gen-pth", type=str, default=None, help='resume GENERATION VQ-VAE pth; required in forced dual-codebook pipeline')
     parser.add_argument("--resume-trans", type=str, default=None, help='resume gpt pth')
     parser.add_argument("--resume-eeg-encoder", type=str, default=None, help='resume EEG encoder checkpoint')
     parser.add_argument("--freeze-eeg-encoder", action='store_true', help='freeze EEG encoder parameters (no gradients)')
@@ -97,7 +86,7 @@ def get_args_parser():
     ## output directory 
     parser.add_argument('--out-dir', type=str, default='/content/output_GPT_Final/', help='output directory')
     parser.add_argument('--exp-name', type=str, default='exp_debug', help='name of the experiment, will create a file inside out-dir')
-    parser.add_argument('--vq-name', type=str, default='exp_debug', help='name of the generated dataset .npy, will create a file inside out-dir')
+    parser.add_argument('--vq-name', type=str, default='exp_debug', help='Directory name for cached motion tokens in NPZ format.')
     ## other
     parser.add_argument('--print-iter', default=200, type=int, help='print frequency')
     parser.add_argument('--eval-iter', default=1000, type=int, help='evaluation frequency')
@@ -139,80 +128,10 @@ def get_args_parser():
                             'trans_only: projection+norm for transformer, raw for alignment; '
                             'raw: raw features for both alignment and transformer (不使用projection和norm)')
 
-    ## LaBraM EEG encoder pipeline
-    parser.add_argument('--labram-ckpt', type=str, default=None,
-                        help='Required for LaBraM EEG pipeline. Path to pretrained LaBraM checkpoint.')
-    parser.add_argument('--labram-patch-size', type=int, default=200,
-                        help='LaBraM EEG patch size. At 200 Hz, 200 points = 1 second.')
-    parser.add_argument('--labram-time-window', type=int, default=2,
-                        help='Number of LaBraM time patches. For 2s EEG at 200 Hz, use 2.')
-    parser.add_argument('--labram-eeg-scale', type=float, default=100.0,
-                        help='Scale applied by LaBraM data convention. Use 100.0 for uV input, 0 to disable.')
-    parser.add_argument('--labram-drop-rate', type=float, default=0.0,
-                        help='Dropout rate inside the LaBraM-Base backbone.')
-    parser.add_argument('--labram-attn-drop-rate', type=float, default=0.0,
-                        help='Attention dropout rate inside the LaBraM-Base backbone.')
-    parser.add_argument('--labram-drop-path-rate', type=float, default=0.1,
-                        help='Stochastic depth/drop-path rate inside the LaBraM-Base backbone.')
-    parser.add_argument('--finetune-labram', action='store_true',
-                        help='If set, update LaBraM backbone weights. Default keeps pretrained LaBraM frozen.')
-    parser.add_argument('--labram-query-layers', type=int, default=2,
-                        help='Number of TransformerEncoder layers after concatenating learnable EEG queries and LaBraM tokens.')
-    parser.add_argument('--labram-query-heads', type=int, default=4,
-                        help='Attention heads for query aggregation Transformer.')
-    parser.add_argument('--labram-query-ff-rate', type=int, default=4,
-                        help='Feed-forward expansion ratio for query aggregation Transformer.')
-    parser.add_argument('--labram-query-dropout', type=float, default=0.1,
-                        help='Dropout for query aggregation Transformer.')
-    
     ## kinematics dimension (for VQVAE_NEW used in threadmill)
     parser.add_argument("--kin-dim", type=int, default=263,
                         help="kinematics feature dimension for VQVAE_NEW "
                              "(e.g. 6 for Treadmill joint angles)")
-
-    # NeuroLM backbone replacing the Conformer EEG encoder.
-    parser.add_argument('--neurolm-ckpt-path', type=str, 
-                       help='NeuroLM 预训练 checkpoint 路径（必需），包含 tokenizer + GPT2 权重及 model_args')
-    parser.add_argument('--adaptor-ckpt-path', type=str, default=None,
-                       help='Adaptor checkpoint 路径（可选），格式：{eeg_projection, eeg_norm, adaptor_args}')
-    
-    # EEG feature aggregation mode and extraction path.
-    parser.add_argument('--eeg-aggregation-mode', type=str, default='none',
-                       choices=['none', 'gpt2_channel_pool', 
-                               'tokenizer_encoder', 'tokenizer_encoder_channel_pool',
-                               'tokenizer_codebook', 'tokenizer_codebook_channel_pool'],
-                       help='EEG 特征聚合模式（6种）：'
-                            'none: NeuroLM GPT2最后层所有token [num_chans×time, 768]; '
-                            'gpt2_channel_pool: GPT2→channel pooling [time, 768]; '
-                            'tokenizer_encoder: VQ encoder输出(不量化) [num_chans×time, 128]; '
-                            'tokenizer_encoder_channel_pool: VQ encoder→channel pooling [time, 128]; '
-                            'tokenizer_codebook: VQ codebook量化向量 [num_chans×time, 128]; '
-                            'tokenizer_codebook_channel_pool: VQ codebook→channel pooling [time, 128]')
-    parser.add_argument('--vq-tokenizer-ckpt-path', type=str, default=None,
-                       help='VQ tokenizer checkpoint 路径（tokenizer_* 模式必需），'
-                            '包含 encoder + codebook + decoder 权重及 encoder_args/decoder_args')
-    
-    # =========================
-    # EEG ablation / control experiments
-    # =========================
-    parser.add_argument(
-        '--eeg-shuffle-train',
-        action='store_true',
-        help='[Ablation] During training only, randomly shuffle EEG trials within each batch '
-             'so EEG is mismatched with the motion target. '
-             'Eval is unaffected (normal EEG-motion pairing).')
-    parser.add_argument(
-        '--eeg-zero-token',
-        action='store_true',
-        help='[Ablation] Replace the EEG encoder output with all-zeros before it is fed into '
-             'the E2M Transformer (feat_eeg_for_trans → zeros). '
-             'The EEG encoder still runs normally so alignment losses are unaffected. '
-             'Applied in BOTH train and eval.')
-    parser.add_argument(
-        '--eeg-reverse',
-        action='store_true',
-        help='[Ablation] Reverse the EEG time axis (torch.flip on dim=-1) before encoding. '
-             'Applied in BOTH train and eval.')
 
     ## ----------------------------------------------------------------
     ## Geometry Fine-tuning stage (train_threadmill_trans_GF.py)
@@ -227,12 +146,10 @@ def get_args_parser():
              '0 = disable CE loss (pure geometry supervision).')
     parser.add_argument(
         '--gf-tau-start', type=float, default=1.0,
-        help='Initial Gumbel-Softmax temperature for soft decode in GF stage. '
-             'Larger value = softer distribution, stronger geometry signal early on.')
+        help='Initial Gumbel-Softmax temperature for GF training.')
     parser.add_argument(
         '--gf-tau-end', type=float, default=0.1,
-        help='Final temperature after exponential annealing in GF stage. '
-             'Smaller value = sharper, closer to argmax.')
+        help='Target temperature for exponential annealing in GF training.')
     parser.add_argument(
         '--gf-geom-loss-type', type=str, default='mse',
         choices=['smoothl1', 'mse'],
@@ -248,96 +165,5 @@ def get_args_parser():
         '--gf-decoder-lr', type=float, default=None,
         help='[GF] 解冻 decoder 时的学习率。'
              '不指定则使用 --lr 的值。')
-     
-      ## dynamic EEG-motion token alignment (always enabled)
-    parser.add_argument('--align-fore-tokens', type=int, default=1,
-                        help='Number of extra EEG tokens before the synchronous token for each motion token')
-    parser.add_argument('--align-back-tokens', type=int, default=1,
-                        help='Number of extra EEG tokens after the synchronous token for each motion token')
-    parser.add_argument('--align-score-mode', type=str, default='mlp',
-                        choices=['mlp', 'cosine'],
-                        help=(
-                            'Training-time alpha computation. '
-                            'mlp: softmax(MLP(mean_pool(candidates))); '
-                            'cosine: softmax(cosine(candidate, GT_codebook_entry)/temp) '
-                            '— requires GT motion tokens during training.'
-                        ))
-    parser.add_argument('--align-infer-mode', type=str, default='student',
-                        choices=['student', 'ema'],
-                        help=(
-                            'How to obtain alpha at inference (no GT motion available). '
-                            'student: use scorer MLP '
-                            '(score_mode=mlp → same training MLP; '
-                            'score_mode=cosine → separate student MLP trained by KL vs cosine). '
-                            'ema: use EMA-buffered alpha distribution accumulated during training.'
-                        ))
-    parser.add_argument('--align-hidden-dim', type=int, default=None,
-                        help='Hidden dim of the scorer/student MLP; None → clip_dim')
-    parser.add_argument('--align-dropout', type=float, default=0.0,
-                        help='Dropout inside the scorer/student MLP')
-    parser.add_argument('--align-ema-momentum', type=float, default=0.99,
-                        help='EMA momentum for the candidate-offset prior buffer (infer_mode=ema)')
-    parser.add_argument('--align-cosine-temp', type=float, default=0.07,
-                        help='Temperature for cosine scoring (score_mode=cosine)')
-    parser.add_argument('--align-student-loss-weight', type=float, default=1.0,
-                        help=(
-                            'Weight for KL(cosine_teacher || student) distillation loss. '
-                            'Only active when score_mode=cosine + infer_mode=student. '
-                            'Other combinations have no extra alignment loss.'
-                        ))
-    parser.add_argument('--align-entropy-loss-weight', type=float, default=0.0,
-                        help=(
-                            'Weight for entropy loss on alpha, active for mlp modes '
-                            '(score_mode=mlp, any infer_mode). '
-                            'Positive value encourages sharper (peaked) alpha distributions, '
-                            'providing explicit alignment supervision when no teacher is available.'
-                        ))
-    parser.add_argument('--align-teacher-mix', type=float, default=0.0,
-                        help=(
-                            'Teacher mixing ratio λ in [0, 1] for cosine+student mode. '
-                            'alpha_for_trans = λ * cosine_teacher + (1-λ) * student. '
-                            '0 = pure student (no train-test mismatch, recommended). '
-                            '1 = pure teacher (old behaviour, has mismatch at inference). '
-                            'Values in (0,1) provide a stable warm-start; decrease toward 0 over training.'
-                        ))
-    parser.add_argument('--resume-aligner', type=str, default=None,
-                        help='Path to dynamic aligner checkpoint')
-    parser.add_argument('--aligner-lr', type=float, default=None,
-                        help='Learning rate for the dynamic aligner; None means --lr')
-
-    # ============================================================
-    # MoMask EEG generation options
-    # Paste these lines into option_transformer.py inside get_args_parser().
-    # ============================================================
-    parser.add_argument('--momask-dataset-kind', type=str, default='fbm', choices=['fbm', 'tm'],
-                        help='Dataset branch for MoMask EEG scripts: fbm uses dataset_TM_*; tm uses dataset_threadmill_*.')
-    parser.add_argument('--momask-token-dir', type=str, default=None,
-                        help='Directory for cached RVQ token npz files. If None, use a default path from --vq-name.')
-    parser.add_argument('--momask-time-steps', type=int, default=18,
-                        help='Number of iterative masked decoding steps for EEGMaskTransformer generation.')
-    parser.add_argument('--momask-cond-scale', type=float, default=3.0,
-                        help='Classifier-free guidance scale for EEGMaskTransformer generation.')
-    parser.add_argument('--momask-res-cond-scale', type=float, default=2.0,
-                        help='Classifier-free guidance scale for EEGResidualTransformer generation.')
-    parser.add_argument('--momask-temperature', type=float, default=1.0,
-                        help='Sampling temperature for MoMask-style generation.')
-    parser.add_argument('--momask-topk', type=float, default=0.9,
-                        help='Top-k filtering threshold used by MoMask generation.')
-    parser.add_argument('--resume-base-trans', type=str, default=None,
-                        help='Stage-1 EEGMaskTransformer checkpoint for residual training / full eval.')
-    parser.add_argument('--resume-res-trans', type=str, default=None,
-                        help='Stage-2 EEGResidualTransformer checkpoint for full eval.')
-    parser.add_argument('--cond-drop-prob', type=float, default=0.1,
-                        help='Classifier-free condition dropout probability for EEG-conditioned MoMask transformers.')
-    # MoMask RVQ args, needed when loading RVQVAE opt from this parser
-    parser.add_argument('--num-quantizers', type=int, default=4,
-                        help='Number of residual quantizer layers in the frozen MoMask RVQVAE.')
-    parser.add_argument('--shared-codebook', action='store_true',
-                        help='Whether the frozen MoMask RVQVAE used shared codebook across RVQ layers.')
-    parser.add_argument('--quantize-dropout-prob', type=float, default=0.2,
-                        help='RVQ quantize dropout prob; must match RVQVAE config for model construction.')
-    parser.add_argument('--quantize-dropout-cutoff-index', type=int, default=0,
-                        help='RVQ quantize dropout cutoff; MoMask model.py may hard-code this to 0.')
-
 
     return parser.parse_args()

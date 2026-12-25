@@ -43,7 +43,6 @@ class TMMotionDataset(data.Dataset):
         self.dataset_name  = dataset_name
         self.motion_dir    = data_dir
         self.meta_dir      = meta_dir
-        self.y_dim         = 6   # GHR, GKR, GAR, GHL, GKL, GAL
 
         # Load the training mean and standard deviation for each feature.
         mean = np.load(pjoin(self.meta_dir, 'mean.npy'))  # (D,)

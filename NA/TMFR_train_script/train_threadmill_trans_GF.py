@@ -195,9 +195,6 @@ def gumbel_ste_decode_kin(net, cls_pred, tau):
     pass, the STE approximates the discrete gradient with the gradient of
     softmax(·/τ). Annealing τ controls its smoothness.
 
-    CLUTCH includes a similar unused decode_from_gumbel_softmax_logits
-    function with soft weights. This implementation chooses hard samples.
-
     Tensor shapes through the decoder
         Transformer logits                        [B, T_tokens, nb_code]
         Gumbel-Softmax(hard=True, τ)              [B, T_tokens, nb_code]
@@ -632,7 +629,7 @@ if args.resume_eeg_encoder is not None:
             eeg_norm.load_state_dict(ckpt_eeg['eeg_norm'], strict=True)
     else:
         raise KeyError(f"Unsupported EEG ckpt keys: {list(ckpt_eeg.keys())}")
-    logger.info("EEG encoder loaded from Stage 1.")
+    logger.info("EEG encoder loaded from Stage 2.")
 else:
     logger.warning("--resume-eeg-encoder not set; EEG encoder will be randomly initialized.")
 
@@ -656,7 +653,7 @@ if args.resume_trans is not None:
     logger.info(f"Loading Transformer from {args.resume_trans}")
     ckpt_trans = torch.load(args.resume_trans, map_location='cpu')
     trans_encoder.load_state_dict(ckpt_trans['trans'], strict=True)
-    logger.info("Transformer loaded from Stage 1.")
+    logger.info("Transformer loaded from Stage 2.")
 else:
     logger.warning("--resume-trans not set; Transformer will be randomly initialized.")
 trans_encoder.train()

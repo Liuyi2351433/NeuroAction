@@ -76,7 +76,7 @@ shift_sec = 0.0
 # -----------------------------
 session_n_splits = 1
 
-# Use one worker for serial execution or multiple workers for file-level parallelism (default 12).
+# Use one worker for serial execution or multiple workers for file-level parallelism.
 # Aggregate per-file statistics in mat_files order to match serial mean and standard deviation.
 preprocess_num_workers = 1
 

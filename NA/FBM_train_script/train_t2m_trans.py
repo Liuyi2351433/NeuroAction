@@ -106,9 +106,6 @@ if args.eeg_channels is None:
     if "FBM" in args.dataname.upper() or "T2M" in args.dataname.upper():
         args.eeg_channels = 59
         logger.info(f"[AUTO-DETECT] Dataset '{args.dataname}' detected as FBM-like, setting EEG channels to 59")
-    elif "MOVE4AS" in args.dataname.upper() or "MOVE" in args.dataname.upper():
-        args.eeg_channels = 15
-        logger.info(f"[AUTO-DETECT] Dataset '{args.dataname}' detected as Move4AS-like, setting EEG channels to 15")
     else:
         # Default to the 59 FBM channels.
         args.eeg_channels = 59
@@ -131,7 +128,7 @@ eeg_encoder = Conformer(
     temporal_kernel=args.eeg_temporal_kernel,
 )
 
-# Restore the projection and normalization layers from EEGKinDecoder.
+# Initialize the EEG projection and layer normalization modules.
 # These layers align EEG embeddings with the VQ-VAE codebook during training.
 # Omitting either layer can distort EEG token accuracy.
 eeg_projection = nn.Linear(args.clip_dim, args.clip_dim)
@@ -142,7 +139,6 @@ if args.resume_eeg_encoder is not None:
     print(f'Loading EEG encoder checkpoint from {args.resume_eeg_encoder}')
     ckpt = torch.load(args.resume_eeg_encoder, map_location='cpu', weights_only=False)
     
-    # train_contra_FBM_Xintra.py saved the full EEGKinDecoder, including eeg_encoder, eeg_projection, eeg_norm and vqvae.
     # Extract the relevant parameters from the 'model' entry.
     if 'model' in ckpt:
         full_state_dict = ckpt['model']
@@ -167,9 +163,7 @@ if args.resume_eeg_encoder is not None:
         else:
             logger.warning("eeg_norm weights not found in checkpoint, using random initialization")
     elif 'eeg_encoder' in ckpt:
-        # Accept both checkpoint formats saved by eval_trans.py.
-        # Legacy format {'eeg_encoder': eeg_encoder.state_dict()}
-        # Current format {'eeg_encoder': ..., 'eeg_projection': ..., 'eeg_norm': ...}
+        # Encoder checkpoints may also include eeg_projection and eeg_norm weights.
         
         # The eeg_encoder entry is required.
         eeg_encoder.load_state_dict(ckpt['eeg_encoder'], strict=True)
@@ -357,7 +351,7 @@ for batch in tqdm(train_loader_raw, desc="Encoding motion to tokens"):
     
     # Include EEG when available.
     if eeg[0] is not None:
-        save_data['eeg'] = eeg[0].cpu().numpy()  # [C_eeg, T_eeg] (C_eeg: 59 for FBM, 15 for Move4AS)
+        save_data['eeg'] = eeg[0].cpu().numpy()  # [C_eeg, T_eeg] (59 channels for FBM)
     
     # Include global joint positions when available.
     if global_data[0] is not None:
@@ -396,7 +390,6 @@ train_loader_iter = dataset_TM_train_idx.cycle(train_loader)
 def compute_supcon_loss(embeddings, labels, temperature=0.07):
     """
     Compute token-level supervised contrastive loss within the current batch.
-    The implementation follows eeg_detector_v2.py.
 
     Args:
         embeddings: Normalized EEG embeddings of shape [B, token_num, emb_size].
@@ -473,7 +466,6 @@ def ensure_frozen_models_eval():
         if eeg_norm.training:
             eeg_norm.eval()
 
-# Use the EEG encoder in place of clip_model.
 # Use the first entry of args.fps as the motion sampling rate when it is a list.
 motion_fps = args.fps[0] if isinstance(args.fps, list) else args.fps
 best_rmse, best_iter, writer, logger = eval_trans.evaluation_transformer(
@@ -501,7 +493,7 @@ while nb_iter <= args.total_iter:
     # Encode each EEG window as multiple Conformer tokens.
     # ============================================================
     # Stack equal-length windows into a [B, C_eeg, T] batch.
-    eeg_batch = torch.stack([eeg[j].float().cuda() for j in range(bs)], dim=0)  # [B, C_eeg, T] (C_eeg: 59 for FBM, 15 for Move4AS)
+    eeg_batch = torch.stack([eeg[j].float().cuda() for j in range(bs)], dim=0)  # [B, C_eeg, T] (59 channels for FBM)
     
     # Run the Conformer to get multiple tokens per window.
     feat_eeg_raw = eeg_encoder(eeg_batch)  # Raw EEG features [bs, eeg_token_num, clip_dim].
@@ -530,7 +522,6 @@ while nb_iter <= args.total_iter:
 
     # ============================================================
     # Compute EEG alignment loss only for a trainable encoder and a positive weight.
-    # Follow the alignment objective in eeg_detector_v2.py.
     # ============================================================
     eeg_align_ce_loss = torch.tensor(0.0).cuda()
     eeg_align_cosine_loss = torch.tensor(0.0).cuda()
@@ -572,7 +563,7 @@ while nb_iter <= args.total_iter:
                 )
             
             # ============================================================
-            # Cosine loss from eeg_detector_v2.py.
+            # Cosine alignment loss.
             # ============================================================
             if args.eeg_cosine_loss_weight > 0:
                 # Look up codebook embeddings for gt_tokens_align.

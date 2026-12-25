@@ -13,7 +13,7 @@ Input format: pred, gt are torch.Tensor [B, T, 263]
     - 263: motion feature dimensions (see dimension mapping below)
 
 Dimension Mapping (263-D Motion Features):
-    - ROOT (0:4): root position XZ, Y height, Y velocity
+    - ROOT (0:4): root angular velocity about Y, local XZ velocities, root height
     - RIC (4:67): root-relative joint positions (21 joints × 3)
     - ROT6D (67:193): 6D rotation representation (21 joints × 6)
     - VEL (193:259): local velocities (22 joints × 3)
@@ -31,7 +31,7 @@ from scipy.signal import welch
 # Dimension Index Constants (Based on 263-D Motion Feature Table)
 # ============================================================================
 
-ROOT = slice(0, 4)          # Root: XZ position, Y height, Y velocity
+ROOT = slice(0, 4)          # Root angular velocity, local XZ velocities, height
 RIC = slice(4, 67)          # Root-relative positions: 21 joints × 3
 ROT6D = slice(67, 193)      # 6D rotation: 21 joints × 6
 VEL = slice(193, 259)       # Local velocities: 22 joints × 3
@@ -120,7 +120,7 @@ def psd_distance(pred: torch.Tensor,
         pred: [B, T, 263] predicted motion
         gt: [B, T, 263] ground truth motion
         fs: sampling frequency (Hz), default 20.0
-        dims: list of dimension indices to evaluate (default: root + foot velocities)
+        dims: list of dimension indices to evaluate (default: foot and hand velocities)
         nperseg: FFT window size for Welch's method
         dist: distance metric, "l2" or "kl"
     
@@ -390,7 +390,7 @@ def pr_coverage_knn(real_feat: torch.Tensor,
     Args:
         real_feat: [N, D] real motion embeddings
         gen_feat: [M, D] generated motion embeddings
-        k: number of nearest neighbors for radius estimation
+        k: select the radius at zero-based index min(k + 1, N - 1) in each sorted row.
     
     Returns:
         dict with:
@@ -404,9 +404,9 @@ def pr_coverage_knn(real_feat: torch.Tensor,
     d_rr = torch.cdist(real_feat, real_feat)  # [N, N]
     d_rg = torch.cdist(real_feat, gen_feat)   # [N, M]
     
-    # eps_i: distance to k-th nearest neighbor in real (excluding self)
+    # Each sorted row includes the distance from the sample to itself.
     d_sorted, _ = torch.sort(d_rr, dim=1)
-    kk = min(k + 1, d_sorted.shape[1] - 1)  # +1 to skip self
+    kk = min(k + 1, d_sorted.shape[1] - 1)  # Cap the index at the last available distance.
     eps = d_sorted[:, kk]  # [N]
     
     # Recall/Coverage: for each real i, exists gen j s.t. d(r_i, g_j) <= eps_i
@@ -423,9 +423,6 @@ def pr_coverage_knn(real_feat: torch.Tensor,
     }
 
 
-# ============================================================================
-# 7. Action Classification Accuracy & Confidence
-# ============================================================================
 
 # ============================================================================
 # Unified Interface

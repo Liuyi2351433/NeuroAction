@@ -101,7 +101,7 @@ def compute_supcon_loss(embeddings, labels, temperature=0.07):
 
 def build_scheduler(args, optimizer):
     """
-    Build a learning-rate scheduler from --lr-scheduler-type as in train_rvq.py.
+    Build a learning-rate scheduler from --lr-scheduler-type.
     multistep uses MultiStepLR with --lr-scheduler milestones and --gamma decay.
     cosine uses CosineAnnealingLR with --total-iter and --min-lr.
     none returns None to disable scheduling.
@@ -574,7 +574,7 @@ avg_eeg_acc      = 0.
 right_num        = 0
 nb_sample_train  = 0
 
-# Evaluate before fine-tuning.
+# Evaluate before the main training loop.
 best_rmse, best_iter, writer, logger = evaluation_transformer_tm(
     args.out_dir, val_loader, net, trans_encoder, logger, writer, nb_iter,
     best_rmse=float('inf'), best_iter=0,

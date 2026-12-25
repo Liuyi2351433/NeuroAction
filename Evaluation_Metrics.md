@@ -300,10 +300,12 @@ gen_emb = eval_wrapper.get_motion_embeddings(gen_motion, gen_length)     # [N_ge
 d_rr = torch.cdist(real_emb, real_emb)  # [N_real, N_real]
 d_rg = torch.cdist(real_emb, gen_emb)   # [N_real, N_gen]
 
-# 2. Use the distance to the kth neighbor as the radius for each real sample.
+# 2. Sort each row including the self-distance. With k = 5 and at least
+# seven real samples, the radius reaches the sixth other sample.
 k = 5
 d_sorted, _ = torch.sort(d_rr, dim=1)
-eps = d_sorted[:, k+1]  # [N_real], excluding the sample itself
+kk = min(k + 1, d_sorted.shape[1] - 1)
+eps = d_sorted[:, kk]  # [N_real]
 
 # 3. Check whether each generated sample lies within any real sample's radius.
 covered_gen = (d_rg <= eps[:, None]).any(dim=0)  # [N_gen]

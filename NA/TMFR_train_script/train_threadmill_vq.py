@@ -321,7 +321,7 @@ avg_recons, avg_ppl, avg_commit = 0., 0., 0.
 best_loss = float('inf')
 best_iter = 0
 
-# Evaluate before fine-tuning.
+# Evaluate after warm-up and before the main training loop.
 best_loss, best_iter, writer, logger = evaluation_vqvae_tm(
     args.out_dir, val_loader, net, logger, writer,
     0, best_loss, best_iter, criterion, args.kin_dim

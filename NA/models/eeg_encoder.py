@@ -16,12 +16,12 @@ class PatchEmbedding(nn.Module):
     """
     CNN -> Tokens
 
-    Input:  [B, 59, T]
+    Input:  [B, C, T]
     Output: [B, time_patches, emb_size]
 
     Pipeline:
-    - Conv over time (kernel=(1, 10))
-    - Conv over channels to fuse all channels (kernel=(59, 1)) -> height becomes 1
+    - Conv over time (kernel=(1, temporal_kernel))
+    - Conv over channels to fuse all channels (kernel=(n_chans, 1))
     - AdaptiveAvgPool2d to force exactly time_patches tokens along time axis
     - 1x1 conv to emb_size and flatten to token sequence
     """
@@ -61,7 +61,7 @@ class PatchEmbedding(nn.Module):
 
     def forward(self, x: Tensor) -> Tensor:
         """
-        x: [B, 59, T]
+        x: [B, C, T]
         return: [B, time_patches, emb_size]
         """
         if x.dim() != 3:
@@ -69,7 +69,7 @@ class PatchEmbedding(nn.Module):
         if x.size(1) != self.n_chans:
             raise ValueError(f"Expected {self.n_chans} channels, got {x.size(1)}")
 
-        x = x.unsqueeze(1)            # [B, 1, 59, T]
+        x = x.unsqueeze(1)            # [B, 1, C, T]
         x = self.shallownet(x)        # [B, 40, 1, T']
         x = self.pool(x)              # [B, 40, 1, time_patches]
         x = self.drop(x)
@@ -207,7 +207,7 @@ class Conformer(nn.Module):
     """
     EEG Conformer backbone
 
-    Input:  [B, 59, T]
+    Input:  [B, C, T]
     Output: [B, time_patches, emb_size]
     """
     def __init__(

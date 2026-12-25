@@ -166,7 +166,7 @@ best_rmse = float('inf')
 best_r2   = -float('inf')
 best_iter = 0
 
-# Evaluate before fine-tuning.
+# Evaluate after warm-up and before the main training loop.
 best_fid, best_pcc, best_rmse, best_r2, best_iter, writer, logger = eval_trans.evaluation_vqvae(
     args.out_dir, val_loader, net, logger, writer, 0,
     best_fid=best_fid, best_iter=best_iter, eval_wrapper=eval_wrapper,

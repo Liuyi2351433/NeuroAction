@@ -50,23 +50,12 @@ except ImportError:
 # Directory containing the raw FBM MAT files.
 # Keep the trailing slash because filenames are appended directly.
 dataset_base = '/content/dataset_f/'
-# dataset_base = '/EEG_TOP/FBM/'
 
 # Session output directory
-# Option 1. Colab path used by the data loaders.
 output_base = '/content/FBM/'
-# Option 2. Local dataset directory under the project root.
-# output_base = './dataset/'
-# Option 3. Custom path.
-# output_base = 'F:/eeg_top/FBM/FBM_59ch/'
 
 # Directory for mean.npy and std.npy.
-# Option 1. Default path used by the data loaders.
 meta_output_dir = '/content/FBM_meta/'
-# Option 2. Place the statistics next to the session output directory.
-# meta_output_dir = os.path.join(os.path.dirname(output_base.rstrip('/')), 'meta')
-# Option 3. Custom path.
-# meta_output_dir = 'F:/eeg_top/FBM/meta'
 # ============================================================================
 
 channel_names = {}
@@ -109,17 +98,7 @@ EEG_order = ['FP1', 'FP2', 'AF7', 'AF3', 'AFZ', 'AF4', 'AF8', 'F7', 'F5', 'F3', 
                 'CP4', 'CP6', 'TP8', 'P7', 'P5', 'P3', 'P1', 'PZ', 'P2', 'P4', \
                 'P6', 'P8', 'PO7', 'PO3', 'POZ', 'PO4', 'PO8', 'O1', 'OZ', 'O2'
             ]
-# joint_names = ['jL5S1', 'jL4L3', 'jL1T12', 'jT9T8', 'jT1C7', 'jC1Head', \
-#                     'jRightC7Shoulder', 'jRightShoulder', 'jRightElbow', 'jRightWrist', \
-#                     'jLeftC7Shoulder', 'jLeftShoulder', 'jLeftElbow', 'jLeftWrist', \
-#                     'jRightHip', 'jRightKnee', 'jRightAnkle', 'jRightBallFoot', \
-#                     'jLeftHip', 'jLeftKnee', 'jLeftAnkle', 'jLeftBallFoot']
-joint_names = ['jRightHip', 'jRightKnee', 'jRightAnkle', 'jRightBallFoot', \
-                    'jLeftHip', 'jLeftKnee', 'jLeftAnkle', 'jLeftBallFoot']
 EOG_channels = ['VEO', 'HEO']
-for dim in ['X', 'Y', 'Z']:
-    for name in joint_names:
-        standard_1020.append(name + dim)
 eeg_l_freq = 0.1
 eeg_h_freq = 48.0
 eeg_rsfreq = 100

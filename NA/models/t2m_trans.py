@@ -339,11 +339,7 @@ class CrossCondTransHead(nn.Module):
             module.weight.data.fill_(1.0)
 
     def forward_hidden(self, x):
-        """Return the final hidden states before the classification layer.
-
-        In the parallel flow pipeline, the final E2M hidden states provide
-        the conditioning vector z for the rectified-flow velocity MLP.
-        """
+        """Return the final hidden states before the classification layer."""
         x = self.blocks(x)
         x = self.ln_f(x)
         return x

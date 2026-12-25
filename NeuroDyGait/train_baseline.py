@@ -926,7 +926,7 @@ def main(args):
             loss_name='mse',
         )
         # FBM requires 10,520 outputs from the pooled embedding.
-        # Expand the prediction head without changing the convolution or Transformer layers.
+        # Two-layer regression head for full-body motion prediction.
         _st_head_hidden = max(2048, args.st_emb_size * 4)
         _base.classification = torch.nn.Sequential(
             torch.nn.ELU(),
@@ -972,7 +972,6 @@ def main(args):
 
     iter_num = 0
     save_filename_test = f"ckpt_{args.model_type}_baseline_best"
-    save_filename_val  = f"ckpt_{args.model_type}_baseline_best"
 
     best_test_monitor_metric = float("inf")
 
@@ -983,7 +982,6 @@ def main(args):
         model.load_state_dict(checkpoint["model"])
         iter_num = checkpoint.get("iter_num", 0)
         start_epoch = checkpoint["epoch"] + 1
-        # Older checkpoints may store FID in the same field.
         if checkpoint.get("monitor") == monitor:
             best_test_monitor_metric = checkpoint.get("best_test_monitor_metric", best_test_monitor_metric)
 
@@ -1051,7 +1049,7 @@ def main(args):
     # Training loop
     # ------------------------------------------------------------------
     for epoch in range(start_epoch, args.epochs):
-        # Dynamic ratio calculation (following train_contra_FBM.py pattern)
+        # Compute the sampling ratio for the current epoch.
         if epoch < 2:
             ratio = 5
         else:
@@ -1204,13 +1202,13 @@ def main(args):
 
 def get_args():
     """Define CLI arguments, only keeping those used by this script."""
-    parser = argparse.ArgumentParser("ContraDCN training script (MoBI/FBM)", add_help=False)
+    parser = argparse.ArgumentParser("FBM baseline training", add_help=False)
 
     # Paths and logging
     parser.add_argument("--out_dir", default="/content/results/", help="Output directory for logs and checkpoints.")
     parser.add_argument("--dataset_dir", default="/content/FBM/", help="Dataset root path.")
     parser.add_argument("--log_interval", default=10, type=int, help="Steps between logging to stdout/file.")
-    parser.add_argument("--dataset", default="FBM", help="Dataset name: 'MoBI' or 'Move4AS'.")
+    parser.add_argument("--dataset", default="FBM", help="Dataset name (FBM).")
 
     # Training hyperparameters
     parser.add_argument("--gradient_accumulation_steps", default=1, type=int)
@@ -1219,9 +1217,8 @@ def get_args():
     parser.add_argument("--warmup_epochs", default=5, type=int)
     parser.add_argument("--save_ckpt_freq", default=10, type=int)
 
-    # FBM Stage I learning rates: Max LR = 1e-4, Min LR = 1e-5
     parser.add_argument("--learning_rate", type=float, default=1e-4, help="Stage I max learning rate (FBM: 1e-4).")
-    parser.add_argument("--min_lr", type=float, default=1e-6, help="Stage I min learning rate (FBM: 1e-5).")
+    parser.add_argument("--min_lr", type=float, default=1e-6, help="Minimum learning rate.")
     parser.add_argument("--weight_decay", type=float, default=0.01)
     parser.add_argument("--beta1", type=float, default=0.9)
     parser.add_argument("--beta2", type=float, default=0.999)
@@ -1247,7 +1244,6 @@ def get_args():
     parser.add_argument("--embed_dim", default=256, type=int, help="Embedding dimension for EEGMotorContrastive")
     parser.add_argument("--dropout", default=0.1, type=float, help="Dropout rate for EEGMotorContrastive, deepConvNet and the FBM ContraWR readout")
     parser.add_argument("--n_domains", default=20, type=int, help="Number of domains for EEGMotorContrastive")
-    # Note: contra_ratio is now computed dynamically in the training loop: ratio = 5 (epoch<2) else min(epoch*2, batch_size)
     parser.add_argument("--contrastive_weight", default=1.0, type=float, help="Contrastive loss weight")
     parser.add_argument("--reconstruction_weight", default=1.0, type=float, help="Reconstruction loss weight")
     parser.add_argument("--prediction_weight", default=0.1, type=float, help="Prediction loss weight")
@@ -1282,7 +1278,7 @@ def get_args():
                         help='EEGConformer PatchEmbedding 时间卷积核大小')
 
     # Data dimensions
-    parser.add_argument("--eeg_channels", default=None, type=int, help="Number of EEG channels (default: auto-detect from dataset, FBM=59, Move4AS=15)")
+    parser.add_argument("--eeg_channels", default=None, type=int, help="Number of EEG channels (auto-detected by default, 59 for FBM).")
     parser.add_argument("--eeg_time_steps", default=200, type=int, help="EEG time steps (default: 200)")
     parser.add_argument("--motor_time_steps", default=40, type=int, help="Motor output sequence length (default: 40)")
     parser.add_argument("--motor_dim", default=263, type=int, help="Motor output dimension (default: 263)")
@@ -1294,7 +1290,7 @@ def get_args():
     parser.add_argument("--test_sessions", type=str, nargs='+', default=['11'], help="List of session IDs for testing")
     
     # Motion metrics
-    parser.add_argument("--motion_fps", type=float, default=20.0, help="Motion sampling rate in Hz (FBM=20.0, Move4AS may differ)")
+    parser.add_argument("--motion_fps", type=float, default=20.0, help="Motion sampling rate in Hz (20 for FBM).")
 
     # FBM Stage II learning rates: Max LR = 5e-5, Min LR = 5e-6
     parser.add_argument("--p2_learning_rate", default=5e-5, type=float, help="Stage II max learning rate (FBM: 5e-5).")

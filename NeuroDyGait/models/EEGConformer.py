@@ -4,17 +4,10 @@
 # EEG Conformer method reference (https://github.com/eeyhsong/EEG-Conformer)
 
 """
-EEG Conformer (Fixed / Runnable)
+EEG Conformer backbone for extracting temporal EEG features.
 
-- Input:  EEG  [B, 59, T]
-- Output: Features [B, N, emb_size]   (N = time_patches by default)
-Optionally you can add a classification head outside this module.
-
-Key fixes vs your version:
-1) PatchEmbedding: channel-conv uses kernel=(n_chans, 1) so height becomes 1 (no invalid up-pooling).
-2) Token count is controlled by time_patches (NOT num_patches//n_chans).
-3) MultiHeadAttention: fixed masked_fill typo, einsum strings, and scaling uses sqrt(head_dim).
-4) Added learnable positional embedding (common for Transformers).
+Input: EEG signals [B, C, T].
+Output: Patch embeddings [B, time_patches, emb_size].
 """
 
 import math

@@ -74,7 +74,7 @@ Follow the [FBM data guide](FBM_Dataset_Guide.md) and install the [pretrained mo
 - **FBM** — After preprocessing, manually rename each subject’s last valid session file to `11.pkl` (the highest session ID). The [loader](NA/dataset/FBM_datasets/dataset_VQ_FBM.py) reads `01.pkl` through `10.pkl` for training. Use `--eval-sessions 11` for evaluation.
 - **TM and FR** — Use sessions `01` and `02` for training.
 
-**Stages 2 and 3** run **one subject at a time**. Set the subject and session lists manually. Use a fresh `--vq-name` for each split or tokenizer. Stage 3 loads the EEG encoder and Transformer from the same Stage 2 run and reports results without saving a new checkpoint.
+**Stages 2 and 3** run **one subject at a time**. Set the subject and session lists manually. Use a fresh `--vq-name` for each split or tokenizer. Stage 3 loads the EEG encoder and Transformer from the same Stage 2 run.
 
 <details>
 <summary><strong>Training example · TM subject 07, all three stages</strong></summary>
@@ -97,7 +97,7 @@ python -m NA.TMFR_train_script.train_threadmill_vq "${VQ[@]}" \
 export TM_TOKEN_DIR=runs/token_cache
 EEG=(--tm-data-dir data/TM --tm-meta-dir data/TM_meta
      --train-subjects 07 --train-sessions 01 02 --eval-subjects 07 --eval-sessions 03
-     --seq-len 40 --eeg-channels 60 --eeg-token-num 10 --motion-token-num 10
+     --seq-len 40 --eeg-channels 60 --eeg-token-num 10
      --block-size 10 --clip-dim 256 --embed-dim-gpt 256 --num-layers 8
      --use-parallel-decode --if-maxtest --eeg-feature-mode trans_only --eeg-align-temperature 0.07
      --resume-pth runs/TM_VQ/net_best.pth)
