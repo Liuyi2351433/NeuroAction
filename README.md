@@ -9,14 +9,11 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://iclr.cc/Conferences/2027">ICLR 2027</a></strong><br>
-  The Fifteenth International Conference on Learning Representations
-</p>
-
-<p align="center">
+  <strong><a href="https://iclr.cc/Conferences/2027">ICLR 2027</a></strong> &nbsp;·&nbsp;
   <a href="https://arxiv.org/abs/2611.30817"><strong>arXiv</strong></a> &nbsp;·&nbsp;
   <a href="https://arxiv.org/pdf/2611.30817"><strong>Paper PDF</strong></a> &nbsp;·&nbsp;
-  <a href="#paper-figures"><strong>Figures</strong></a> &nbsp;·&nbsp;
+  <a href="assets/"><strong>Figures</strong></a> &nbsp;·&nbsp;
+  <a href="#training"><strong>Training</strong></a> &nbsp;·&nbsp;
   <a href="log/README.md"><strong>Training logs</strong></a> &nbsp;·&nbsp;
   <a href="#citation"><strong>BibTeX</strong></a>
 </p>
@@ -24,24 +21,14 @@
 <p align="center">
   <a href="assets/demo2.pdf"><img src=".github/teaser.png" width="100%" alt="Four pairs of skeleton sequences compare recorded motion with NeuroAction predictions for descending stairs, turning left, turning right and walking forward."></a>
   <br>
-  <em>Figure 1. Each pair shows recorded motion on the left and motion decoded from EEG on the right (FBM, subject 10, session 11).</em>
+  <em>Recorded motion (left) and motion decoded from EEG (right) for FBM subject 10, session 11.</em>
 </p>
 
-This repository contains the official PyTorch implementation of **NeuroAction**. Given two seconds of scalp EEG, NeuroAction decodes 40 frames of motion. We evaluate the model on full-body movement, treadmill walking, and upper-limb reaching and grasping.
-
-[Results](#main-results) · [Installation](#installation) · [Data](#data) · [Training](#training) · [Baselines](#baselines) · [Evaluation and visualization](#evaluation-and-visualization) · [Credits and licenses](#credits-and-licenses)
-
-## How it works
-
-1. **Learn a motion vocabulary.** A VQ-VAE learns a shared set of motion primitives from the training recordings of each dataset.
-2. **Predict primitives from EEG.** A prototype loss aligns EEG features with the motion codebook. A supervised contrastive loss brings EEG features for the same primitive closer together. The EEG-to-motion Transformer predicts all motion tokens in a window in parallel.
-3. **Refine the trajectory.** A geometric loss on decoded motion improves reconstruction while the motion encoder and codebook stay fixed.
-
-See the [model architecture](assets/model_full_nips.pdf) and [eight decoded primitives](assets/fbm_codebook_decodings.pdf).
+Official PyTorch implementation of [**NeuroAction**](assets/model_full_nips.pdf). Given two seconds of scalp EEG, the model predicts discrete motion primitives and decodes them into 40 frames of motion.
 
 ## Main results
 
-Stage 3 reconstruction scores from Table 1 of the [paper](https://arxiv.org/abs/2611.30817). Each value is the mean ± standard deviation across subjects.
+Stage 3 results from Table 1, reported as mean ± standard deviation across subjects. RMSE is specific to each motion target.
 
 | Dataset | Subjects | PCC ↑ | R² ↑ | RMSE ↓ |
 | :--- | ---: | ---: | ---: | ---: |
@@ -49,78 +36,32 @@ Stage 3 reconstruction scores from Table 1 of the [paper](https://arxiv.org/abs/
 | Reaching and grasping (FR) | 5 | 0.657 ± 0.152 | 0.250 ± 0.340 | 0.230 ± 0.038 |
 | Treadmill walking (TM) | 6 | 0.485 ± 0.211 | 0.184 ± 0.148 | 0.404 ± 0.052 |
 
-FBM scores cover 30 end-effector coordinates, FR scores cover three wrist acceleration components, and TM scores cover six joint angles. RMSE values are specific to each dataset.
-
 ## Installation
 
-Run the commands from the repository root. The main training scripts require a CUDA-capable GPU. The example uses Bash, Python 3.10 and PyTorch 2.5.1 with CUDA 11.8. For a different CUDA build, choose the corresponding wheel from the [PyTorch installation instructions](https://pytorch.org/get-started/previous-versions/#v251).
+Run from the repository root with Bash and a CUDA GPU. This example uses Python 3.10 and CUDA 11.8.
 
 ```bash
 python3.10 -m venv .venv
 source .venv/bin/activate
 python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu118
 python -m pip install -r requirements.txt
-python -c "import torch, mne, h5py, tensorboard; print(torch.__version__, torch.cuda.is_available())"
 ```
-
-Check that the last command prints `True` for CUDA. The root [requirements.txt](requirements.txt) covers preprocessing, NeuroAction, all nine baselines and visualization.
 
 ## Data
 
-Obtain each dataset from its original provider. The repository includes the processing scripts and an FBM reference skeleton. You will need the raw recordings to train the models. The [example logs](log/README.md) document runs without bundling the trained NeuroAction weights.
+Obtain the raw recordings separately. Set `dataset_base`, `output_base` and `meta_output_dir` in the linked script. For two-second windows with a 0.5-second stride, use `window_time = 2` and `seg_freq = 2`.
 
-| Dataset | EEG per window | Motion per window | Subjects | Test session |
-| --- | --- | --- | --- | --- |
-| FBM · full-body movement | 59 × 200 | 40 × 263 motion features | 02–10 | Last valid session for each subject |
-| TM · treadmill walking | 60 × 200 | 40 × 6 bilateral hip, knee and ankle angles | 01, 02, 05, 06, 07, 08 | 03 |
-| FR · reaching and grasping | 31 × 200 | 40 × 3 wrist acceleration | 05, 07, 13, 15, 22 | 03 |
-
-### Prepare the recordings
-
-Edit `dataset_base`, `output_base` and `meta_output_dir` at the top of the relevant script. Keep the original subject and session numbering, including leading zeros.
-
-| Dataset | Input files | Preprocessing script |
-| --- | --- | --- |
-| FBM | Matching `-eeg.mat`, `-kin.mat`, `-emg.mat` and channel information in `.bvct` files | [FBM preprocessing](NA/preprocessing/FBM_preprocess_contra_22joint.py) |
-| TM | Trial folders such as `SL07-T01` with `eeg.txt`, `joints.txt` and channel metadata | [TM preprocessing](NA/preprocessing/TM_preprocess_contra_rawY_walkonly.py) |
-| FR | Session files ending in `_task-reachingandgrasping_eeg.mat` | [FR preprocessing](NA/preprocessing/FR_preprocess_contra_rawXYZ.py) |
-
-For the paper's two-second windows and 0.5-second stride, set `window_time = 2` and `seg_freq = 2`. Use `eeg_feature_mode = 'waveform'`. For TM and FR, use `kin_lowpass_freq = 5.0`, leave the augmented targets disabled and set `calc_stats_sessions = ['01', '02']`. Limit `calc_stats_subjects` to the selected subjects.
-
-Run the command for the dataset you prepared.
-
-```bash
-python -m NA.preprocessing.FBM_preprocess_contra_22joint
-python -m NA.preprocessing.TM_preprocess_contra_rawY_walkonly
-python -m NA.preprocessing.FR_preprocess_contra_rawXYZ
-```
-
-The training example below assumes `output_base = 'data/TM/'` and `meta_output_dir = 'data/TM_meta/'`. After preprocessing, subject 07 should have the following files.
-
-```text
-data/
-├── TM/
-│   └── 07_01/
-│       ├── 01.pkl
-│       ├── 02.pkl
-│       └── 03.pkl
-└── TM_meta/
-    ├── mean.npy
-    └── std.npy
-```
-
-Each session pairs EEG windows with motion windows in the same order. The motion field is `vec` for FBM and `Y` for TM and FR.
+| Dataset | Preprocessing command | Motion target | Test session |
+| --- | --- | --- | --- |
+| [FBM](NA/preprocessing/FBM_preprocess_contra_22joint.py) | `python -m NA.preprocessing.FBM_preprocess_contra_22joint` | 263 features | Last valid session |
+| [TM](NA/preprocessing/TM_preprocess_contra_rawY_walkonly.py) | `python -m NA.preprocessing.TM_preprocess_contra_rawY_walkonly` | 6 joint angles | `03` |
+| [FR](NA/preprocessing/FR_preprocess_contra_rawXYZ.py) | `python -m NA.preprocessing.FR_preprocess_contra_rawXYZ` | 3-axis wrist acceleration | `03` |
 
 ### FBM setup
 
-- Keep the [reference skeleton](NA/visualization/example/README.md) in `NA/visualization/example/` and [SkeletonDiffusion-main](SkeletonDiffusion-main/README.md) next to `NA/`.
-- The FBM loaders use `/content/FBM/` and `/content/FBM_meta/` by default. If you change these paths, update the [FBM loaders](NA/dataset/FBM_datasets) and the [baseline loader](NeuroDyGait/pkl_dataset.py). Check the cache and log paths under `/content/` as well.
-- Download the pretrained motion evaluator using the [checkpoint instructions](checkpoints/README.md). Place `finest.tar` in `checkpoints/t2m/text_mot_match/model/`. Git excludes this archive. The evaluator is required for FBM training and distributional metrics.
-- The [FBM data guide](FBM_Dataset_Guide.md) and [session format guide](FBM_Preprocessed_Data_Format.md) provide additional setup and inspection examples.
+Follow the [FBM data guide](FBM_Dataset_Guide.md) and install the [pretrained motion evaluator](checkpoints/README.md) before training. The loaders default to `/content/FBM/` and `/content/FBM_meta/`. Keep the [reference skeleton](NA/visualization/example/README.md) in place.
 
 ## Training
-
-**Train the motion tokenizer once per dataset. Train the EEG decoder separately for each subject.** Set the subject and session lists manually for each run. Use the same split for NeuroAction and every baseline.
 
 | Stage | FBM | TM and FR |
 | --- | --- | --- |
@@ -128,15 +69,17 @@ Each session pairs EEG windows with motion windows in the same order. The motion
 | 2 · Predict motion tokens from EEG | [train_t2m_trans.py](NA/FBM_train_script/train_t2m_trans.py) | [train_threadmill_trans.py](NA/TMFR_train_script/train_threadmill_trans.py) |
 | 3 · Refine the decoded motion | [train_t2m_trans_GF.py](NA/FBM_train_script/train_t2m_trans_GF.py) | [train_threadmill_trans_GF.py](NA/TMFR_train_script/train_threadmill_trans_GF.py) |
 
-Stage 1 has its own data selection. For TM and FR it reads sessions 01 and 02 from every subject in the input directory. Include only the intended subjects. For FBM, check the subject and session lists in [dataset_VQ_FBM.py](NA/dataset/FBM_datasets/dataset_VQ_FBM.py). When last sessions differ across subjects, prepare a training-only directory that excludes each subject's test session.
+**Stage 1** trains one tokenizer per dataset across **all subjects** (`subjects = None`).
 
-### Worked example · TM subject 07
+- **FBM** — After preprocessing, manually rename each subject’s last valid session file to `11.pkl` (the highest session ID). The [loader](NA/dataset/FBM_datasets/dataset_VQ_FBM.py) reads `01.pkl` through `10.pkl` for training. Use `--eval-sessions 11` for evaluation.
+- **TM and FR** — Use sessions `01` and `02` for training.
 
-Run the blocks in order in a single Bash session. Stage 1 illustrates how to produce a compatible tokenizer. Stages 2 and 3 use the training settings from the [TM logs](log/README.md) with local paths and new experiment names. Reduce the batch size if needed for GPU memory or small training sets. Training loaders drop incomplete batches.
+**Stages 2 and 3** run **one subject at a time**. Set the subject and session lists manually. Use a fresh `--vq-name` for each split or tokenizer. Stage 3 loads the EEG encoder and Transformer from the same Stage 2 run and reports results without saving a new checkpoint.
 
-#### Stage 1 · Motion tokenizer
+<details>
+<summary><strong>Training example · TM subject 07, all three stages</strong></summary>
 
-Use the same VQ settings in all three stages. This example monitors reconstruction on sessions 01 and 02 and keeps session 03 out of tokenizer training. The Stage 1 evaluation loader needs at least 32 windows for a full batch.
+Set `output_base = 'data/TM/'` and `meta_output_dir = 'data/TM_meta/'` during preprocessing. Run these commands in one Bash session.
 
 ```bash
 VQ=(--dataname t2m --kin-dim 6 --nb-code 16 --code-dim 256
@@ -149,10 +92,6 @@ python -m NA.TMFR_train_script.train_threadmill_vq "${VQ[@]}" \
   --exp-name TM_VQ --lr 2e-4 --batch-size 128 --total-iter 100000 \
   --warm-up-iter 1000 --eval-iter 1000
 ```
-
-#### Stage 2 · EEG-to-motion alignment
-
-Keep the tokenizer fixed. The two alignment losses use the motion codebook as the source of prototypes and token assignments as labels. Choose a fresh `--vq-name` whenever the subject, sessions or tokenizer change. The loader reads all cached windows in that directory.
 
 ```bash
 export TM_TOKEN_DIR=runs/token_cache
@@ -170,10 +109,6 @@ python -m NA.TMFR_train_script.train_threadmill_trans "${VQ[@]}" "${EEG[@]}" \
   --lr 1e-3 --batch-size 512 --total-iter 9000 --eval-iter 100 --print-iter 100
 ```
 
-#### Stage 3 · Geometric refinement
-
-Load the paired EEG encoder and Transformer checkpoints from the same Stage 2 run. The VQ encoder and codebook remain fixed while the motion decoder is updated.
-
 ```bash
 python -m NA.TMFR_train_script.train_threadmill_trans_GF "${VQ[@]}" "${EEG[@]}" \
   --resume-trans runs/TM_07_S2/trans_best_rmse.pth \
@@ -186,55 +121,29 @@ python -m NA.TMFR_train_script.train_threadmill_trans_GF "${VQ[@]}" "${EEG[@]}" 
   --eval-iter 5 --print-iter 5
 ```
 
-Keep the Stage 3 evaluation logs. The scripts evaluate the refined decoder in memory and do not save its updated weights as a separate checkpoint.
-
-### Switching datasets or subjects
-
-Change both subject lists, the session lists, the token cache name and the experiment directories together. Keep the tokenizer settings consistent across stages. With stride 2 the main configurations are as follows.
-
-| Dataset | Motion features | Codes | `--down-t` | Tokens per window | EEG and Transformer width |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| FBM | 263 | 32 | 2 | 10 | 512 |
-| TM | 6 | 16 | 2 | 10 | 256 |
-| FR | 3 | 12 | 3 | 5 | 256 |
-
-For FR, change the TM paths and checkpoint, use `--nb-code 12 --down-t 3`, set `--kin-dim 3` and `--eeg-channels 31`, and set `--eeg-token-num`, `--motion-token-num` and `--block-size` to 5. For FBM, use the FBM entry points with 59 EEG channels, `--window-size 40` in Stage 1 and `--seq-len 40` in Stages 2 and 3. Check the [VQ options](NA/options/option_vq.py) and [Transformer options](NA/options/option_transformer.py) before starting a run.
+</details>
 
 ### Representative runs
 
-The [log index](log/README.md) links to the original runs. Each file begins with its configuration. The paths in those files belong to the original training environment. The shared scripts may print `t2m` or `TM` even for FR. Use the data paths, channel counts and codebook size to identify the run. Pass the matching local VQ checkpoint to `--resume-pth`. The iteration counts below are configured budgets. Individual logs may end earlier.
+Pass the matching local VQ checkpoint to `--resume-pth`. See the [training logs](log/README.md) for run settings.
 
-#### Stage 1 · Motion tokenizer training
-
-Each VQ-VAE learns a motion vocabulary shared across subjects. Both runs used 40-frame windows, Smooth L1 reconstruction loss and a velocity loss weight of 0.5.
-
-| Dataset | Training log | Codes | Code dimension | Batch size | Learning rate | Iteration budget | Last logged iteration |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| FBM | [run_32_3.log](log/run_32_3.log) | 32 | 512 | 256 | 2e-4 | 400,000 | 400,000 |
-| FR | [run_FR_VQ12.log](log/run_FR_VQ12.log) | 12 | 256 | 1,024 | 2e-4 | 50,000 | 31,700 |
-
-#### Subject-specific EEG decoding
-
-| Dataset · subject | Run | Train → test sessions | Batch size | Learning rate | Iterations | VQ checkpoint filename |
-| --- | --- | --- | ---: | ---: | ---: | --- |
-| FBM · 10 | [Stage 2](log/run_nips_10_fbm.log) | 01–10 → 11 | 512 | 5e-4 | 12,000 | `net_last_32_3.pth` |
-| FBM · 10 | [Stage 3](log/run_nips_GF10_fbm.log) | 01–10 → 11 | 256 | 1e-5 | 3,000 | `net_last_32_3.pth` |
-| TM · 07 | [Stage 2](log/run_nips_07_TM.log) | 01, 02 → 03 | 512 | 1e-3 | 9,000 | `net_best_blk10_16_TM.pth` |
-| TM · 07 | [Stage 3](log/run_nips_f07_TM.log) | 01, 02 → 03 | 32 | 1e-5 | 1,000 | `net_best_blk10_16_TM.pth` |
-| FR · 05 | [Stage 2](log/run_nips_05_FR.log) | 01, 02 → 03 | 512 | 1e-3 | 12,000 | `net_best_FR_VQ12.pth` |
+| Dataset | Subject | Train → test | Codes | VQ checkpoint in the logs |
+| --- | --- | --- | ---: | --- |
+| FBM | 10 | 01–10 → 11 | 32 | `net_last_32_3.pth` |
+| TM | 07 | 01, 02 → 03 | 16 | `net_best_blk10_16_TM.pth` |
+| FR | 05 | 01, 02 → 03 | 12 | `net_best_FR_VQ12.pth` |
 
 ## Baselines
 
-Use the same subject and sessions as in Stages 2 and 3. The baseline scripts use underscores in their argument names.
+Use the same subject and sessions as in Stages 2 and 3.
 
 | Family | FBM | TM and FR | Model selector |
 | --- | --- | --- | --- |
 | Deep learning | [train_baseline.py](NeuroDyGait/train_baseline.py) | [train_baseline_TM.py](NeuroDyGait/train_baseline_TM.py) | `--model_type` |
 | Classical decoding | [train_baseline_Linear.py](NeuroDyGait/train_baseline_Linear.py) | [train_baseline_Linear_TM.py](NeuroDyGait/train_baseline_Linear_TM.py) | `--decode_type` |
 
-Deep models accept `EEGMotorContrastive` (NeuroDyGait), `MTRT`, `ContraWR`, `deepConvNet`, `EEGConformer` or `STTransformer`. Classical decoders accept `LR`, `RR` or `UKF`. LR and RR predict the whole window. UKF updates its state one frame at a time and resets at each window.
-
-The example below trains MTRT and fits ridge regression on sessions 01 and 02 of TM subject 07, then evaluates both on session 03.
+<details>
+<summary><strong>Baseline example · MTRT and ridge regression on TM subject 07</strong></summary>
 
 ```bash
 SPLIT=(--dataset TM --dataset_dir data/TM --meta_dir data/TM_meta
@@ -248,45 +157,18 @@ python -m NeuroDyGait.train_baseline_Linear_TM "${SPLIT[@]}" \
   --decode_type RR --regression_mode window
 ```
 
-For FR, set `--dataset FR`, `--motor_dim 3` and the corresponding data and metadata paths. On FBM, the four general-purpose EEG models use a `256 → 2048 → 10520` readout and reshape its output to 40 frames of 263 features each.
+</details>
 
 ## Evaluation and visualization
 
-Logs report per-subject results. Keep each run's split and configuration with its logs. The [evaluation guide](Evaluation_Metrics.md) explains which features each metric uses. The [motion format guide](Motion_Data_Formats_and_Conversions.md) covers conversion between joint coordinates, rotations and motion features.
-
-- **PCC, R² and RMSE** use 30 end-effector coordinates on FBM and all six or three motion channels on TM or FR.
-- **FID and Diversity** use the full FBM motion sequence and [Guo et al.'s pretrained evaluator](checkpoints/README.md).
-- **Motion previews** use [SkeletonDiffusion](SkeletonDiffusion-main/README.md) to render a joint array of shape `[frames, 22, 3]`. Supply your own array path when rendering a sequence.
+See the [evaluation metrics](Evaluation_Metrics.md) and [motion formats](Motion_Data_Formats_and_Conversions.md). The following command renders an FBM joint array of shape `[frames, 22, 3]`.
 
 ```bash
 python -m NA.visualization.visualize_npy_joints \
   --npy_file path/to/joints.npy --output_dir visualizations --fps 20
 ```
 
-To inspect individual FBM motion primitives, match `CONFIG` in the [codebook visualization script](NA/visualize_fbm_codebook_units.py) to your FBM tokenizer. Replace the checkpoint and metadata paths below. Omit `--code-ids` to render every code.
-
-```bash
-python -m NA.visualize_fbm_codebook_units \
-  --ckpt runs/FBM_VQ/net_last.pth --meta-dir /content/FBM_meta \
-  --out-dir runs/codebook --code-ids 0 1
-```
-
-Each code directory contains the decoded motion, a GIF and individual PNG frames. The second frame, `frame_001.png`, corresponds to the view used in Figure 10.
-
-## Paper figures
-
-| Main paper | Appendix |
-| :--- | :--- |
-| [Fig. 1 · Full-body motion decoded from EEG](assets/demo2.pdf) | [Fig. 7 · EEG frequency bands on FBM](assets/freqband_analysis.png) |
-| [Fig. 2 · NeuroAction architecture](assets/model_full_nips.pdf) | [Fig. 8 · Token-level RSA across subjects](assets/RSA_FULL_NIPS.pdf) |
-| [Fig. 3 · Hip angle and wrist acceleration](assets/TMFR_COM.pdf) | [Fig. 9 · t-SNE of motion trajectories](assets/motion_tsne_nips.pdf) |
-| [Fig. 4 · Full-body predictions across methods](assets/big_comp_nips_crop.pdf) | [Fig. 10 · Poses decoded from the FBM codebook](assets/fbm_codebook_decodings.pdf) |
-| [Fig. 5 · EEG–motion representational similarity analysis (RSA)](assets/RSA.pdf) | |
-| [Fig. 6 · t-SNE of EEG token embeddings](assets/TSNE.pdf) | |
-
 ## Citation
-
-If you use NeuroAction in your research, please cite our paper.
 
 ```bibtex
 @inproceedings{liu2027neuroaction,
@@ -300,11 +182,4 @@ If you use NeuroAction in your research, please cite our paper.
 
 ## Credits and licenses
 
-The [root LICENSE](LICENSE) identifies third-party code, its sources and applicable terms. It does not grant a separate license for original NeuroAction contributions. Check the terms for datasets and pretrained weights with their respective providers.
-
-- **Motion modeling.** [T2M-GPT](https://github.com/Mael-zys/T2M-GPT) by [Zhang et al.](https://arxiv.org/abs/2301.06052) supplies the basis for the tokenizer, Transformer, training loops and evaluation utilities. NeuroAction adds EEG conditioning, parallel motion-token prediction and dataset-specific motion dimensions.
-- **Motion processing.** [HumanML3D](https://github.com/EricGuo5513/HumanML3D) and [text-to-motion](https://github.com/EricGuo5513/text-to-motion) by Guo et al. underpin the FBM representation and evaluator. The quaternion utilities include [QuaterNet](https://github.com/facebookresearch/QuaterNet) code under CC BY-NC 4.0. [SkeletonDiffusion](https://github.com/Ceveloper/SkeletonDiffusion) provides the skeleton and drawing utilities.
-- **EEG models.** Baseline implementations draw on [NeuroDyGait](https://github.com/FuXi1999/NeuroDyGait) by [Fu et al.](https://arxiv.org/abs/2506.22488), [MTR](https://github.com/Jacoo-Zhao/MTR) for [MTRT](MTRT/README.md), [FBCNet](https://github.com/ravikiran-mane/FBCNet), [PyHealth](https://github.com/sunlabuiuc/PyHealth) and [EEG-Transformer](https://github.com/eeyhsong/EEG-Transformer). The EEG encoder follows the [EEG-Conformer](https://github.com/eeyhsong/EEG-Conformer) architecture.
-- **Classical decoders.** The windowed implementations of LR, RR and UKF adapt [EEG-neural-decoding](https://github.com/shonaka/EEG-neural-decoding) by Nakagome et al.
-
-The reviewed NeuroDyGait and MTR repositories did not specify redistribution terms. Confirm permission with the respective authors before redistributing those portions. See the upstream notices in [LICENSE](LICENSE) for the EEG-Transformer and EEG-Conformer commercial-use provisions.
+NeuroAction builds on [T2M-GPT](https://github.com/Mael-zys/T2M-GPT), [HumanML3D](https://github.com/EricGuo5513/HumanML3D), [text-to-motion](https://github.com/EricGuo5513/text-to-motion) and [EEG-Conformer](https://github.com/eeyhsong/EEG-Conformer). See [LICENSE](LICENSE) for all third-party credits and terms, including unconfirmed redistribution permissions for [NeuroDyGait](https://github.com/FuXi1999/NeuroDyGait) and [MTR](https://github.com/Jacoo-Zhao/MTR). The file grants no separate license for original NeuroAction contributions.

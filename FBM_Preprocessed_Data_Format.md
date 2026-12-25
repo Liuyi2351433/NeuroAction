@@ -15,7 +15,9 @@ The [preprocessing script](NA/preprocessing/FBM_preprocess_contra_22joint.py) sa
     └── std.npy
 ```
 
-Files follow the pattern `<output_base>/<subject>_01/<session>.pkl`. The directory suffix `_01` is fixed. The filename gives the actual session ID. For example, `05_01/08.pkl` contains all of session `08` for subject `05`. The number of windows retained after alignment, `N`, may differ across sessions.
+The preprocessor writes `<output_base>/<subject>_01/<session>.pkl`. The directory suffix `_01` is fixed. For example, `05_01/08.pkl` contains all of session `08` for subject `05`. The number of windows retained after alignment, `N`, may differ across sessions.
+
+Run the file check below before [renaming the last session for Stage 1](FBM_Dataset_Guide.md#4-train-neuroaction-in-three-stages). After renaming, the filename may be `11.pkl` while the stored `session` field still holds the original ID.
 
 ## Six fields in each session PKL file
 

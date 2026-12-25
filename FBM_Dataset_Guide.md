@@ -56,7 +56,10 @@ The script skips session `00`, subjects with IDs below `02`, and sessions missin
 
 ## 4. Train NeuroAction in three stages
 
-1. [Learn the VQ motion prior](NA/FBM_train_script/train_vq_fbm.py). Each window contains 40 frames, so pass `--window-size 40`. By default, the training loader scans sessions `01` through `10` for all subjects. Check `subjects`, `sessions`, and `self.motion_dir` in [dataset_VQ_FBM.py](NA/dataset/FBM_datasets/dataset_VQ_FBM.py). If the held-out session varies by subject, point the loader to a directory containing only training PKL files. The `--eval-subjects` and `--eval-sessions` options control only the evaluation split.
+1. [Learn the VQ motion prior](NA/FBM_train_script/train_vq_fbm.py) once across all subjects. After preprocessing, manually rename each subject's last valid session file to `11.pkl`. For example, if subject `05` ends at session `09`, rename `05_01/09.pkl` to `05_01/11.pkl`. Leave an existing final `11.pkl` as is. Keep the original session ID inside the PKL and record the filename change so you can restore it for the subject-specific examples below.
+
+   The [VQ training loader](NA/dataset/FBM_datasets/dataset_VQ_FBM.py) uses `subjects = None` and filters by filename, pooling the available sessions `01` through `10` across all subjects. Pass `--window-size 40 --eval-sessions 11` and leave `--eval-subjects` unset to evaluate on each subject's last session. The [FBM Stage 1 log](log/run_32_3.log) shows this configuration.
+
 2. [Train the EEG encoder and Transformer](NA/FBM_train_script/train_t2m_trans.py). Set `--resume-pth` to the VQ checkpoint. The `--vq-name` option determines the cache directory `/content/HumanML3D/<vq-name>/`. The [cache loader](NA/dataset/FBM_datasets/dataset_TM_train_idx.py) reads every NPZ file in that directory. Use a fresh, empty directory whenever the subject, split, or VQ checkpoint changes.
 3. [Refine the motion geometry](NA/FBM_train_script/train_t2m_trans_GF.py). This stage reads session PKL files directly. Use the same split and VQ weights as in Stage 2. Pass the matching Stage 2 checkpoints for this subject via `--resume-trans` and `--resume-eeg-encoder`. The training logs contain the evaluation results. The script does not save the refined VQ decoder separately.
 
