@@ -2,7 +2,7 @@
 # Adapted for NeuroAction from T2M-GPT by Jianrong Zhang et al. (CVPR 2023).
 # https://github.com/Mael-zys/T2M-GPT/blob/main/options/option_vq.py
 # T2M-GPT is licensed under Apache-2.0. See the repository root LICENSE.
-# NeuroAction adds dataset paths, kinematic dimensions and split settings for motion training.
+# NeuroAction adds TM/FR data paths and motion dimensions, plus subject and session filters for evaluation.
 
 import argparse
 

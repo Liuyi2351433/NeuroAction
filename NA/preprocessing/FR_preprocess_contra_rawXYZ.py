@@ -1,4 +1,4 @@
-# FR preprocessing for NeuroAction.
+# Pair FR EEG windows with wrist acceleration and optional velocity and displacement features.
 
 import os
 import pickle
@@ -756,8 +756,7 @@ def main():
         results = [process_one_mat_file(task) for task in tasks]
     else:
         print(f'Running file-level parallel preprocessing with {max_workers} worker processes.')
-        # executor.map preserves task order, so logs and floating-point stats are merged
-        # in exactly the same mat_files order as the original serial loop.
+        # Merge logs and statistics in input file order.
         with ProcessPoolExecutor(max_workers=max_workers) as executor:
             results = list(executor.map(process_one_mat_file, tasks))
 

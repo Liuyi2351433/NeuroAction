@@ -1,7 +1,6 @@
 # Use DeepConvNet to map multichannel EEG windows to motion sequences.
-# NeuroAction baseline adapted from NeuroDyGait by Xi Fu et al. (https://arxiv.org/abs/2506.22488).
-# https://github.com/FuXi1999/NeuroDyGait/blob/main/models/deepConvNet.py
-# Network implementation reference — https://github.com/ravikiran-mane/FBCNet/blob/master/codes/centralRepo/networks.py
+# The network follows the FBCNet implementation (MIT, see the repository root LICENSE).
+# https://github.com/ravikiran-mane/FBCNet/blob/master/codes/centralRepo/networks.py
 
 import inspect
 
@@ -9,7 +8,6 @@ import torch
 import torch.nn as nn
 
 
-# refer to https://github.com/ravikiran-mane/FBCNet/blob/master/codes/centralRepo/networks.py
 class deepConvNet(nn.Module):
     def convBlock(self, inF, outF, dropoutP, kernalSize, poolSize, *args, **kwargs):
         return nn.Sequential(

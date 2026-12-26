@@ -2,7 +2,6 @@
 # Source: T2M-GPT by Jianrong Zhang et al. (CVPR 2023).
 # https://github.com/Mael-zys/T2M-GPT/blob/main/models/encdec.py
 # T2M-GPT is licensed under Apache-2.0. See the repository root LICENSE.
-# NeuroAction also includes DecoderInterpolate for explicit target lengths.
 
 import torch.nn as nn
 import torch.nn.functional as F

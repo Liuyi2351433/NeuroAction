@@ -10,8 +10,8 @@ def get_skeleton_class(**kwargs):
     
     Parameters:
         **kwargs: Dictionary containing the parameters to determine the skeleton class.
-            - motion_repr_type: Type of motion representation (e.g., 'CenterPose', 'Vanilla').
-            - dataset_name: Name of the dataset (e.g., 'AMASS', 'Human3.6M').
+            - motion_repr_type: Type of motion representation (e.g., 'SkeletonCenterPose', 'SkeletonVanilla').
+            - dataset_name: Name of the dataset (e.g., 'amass', 'h36m').
     
     Returns:
         CompoundSkeletonClass: A class that combines kinematic and motion representation functionalities.

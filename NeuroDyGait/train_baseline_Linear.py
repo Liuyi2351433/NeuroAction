@@ -5,7 +5,7 @@ HumanML3D features).
 LR/Ridge default to whole-window regression: flatten all EEG samples in the
 2-s window, then predict every motion frame in one multi-output regression.
 EEG stays at its stored sampling rate unless --window_eeg_fs is specified.
---regression_mode frame restores the source-style lagged per-frame regression.
+--regression_mode frame uses lagged EEG features for frame-wise regression.
 UKF consumes/returns full windows but filters recursively at the motion rate;
 the two window-regression options do not change UKF. Data loading
 (``prepare_FBM_dataset``) and evaluation (``evaluate``: end-effector R2 / PCC /
@@ -111,7 +111,7 @@ def main(args):
     data_loader_test = torch.utils.data.DataLoader(dataset_test, batch_size=int(1.5 * args.batch_size), **loader_kwargs)
 
     # ------------------------------------------------------------------
-    # Preprocess complete EEG windows or source-style lag features
+    # Preprocess full EEG windows or lagged frame features.
     # ------------------------------------------------------------------
     featurizer = build_featurizer(args)
     frames_train, Y_train = collect_window_arrays(data_loader_train, featurizer, t_kin, fit_scaler=True, log_fn=log)
@@ -226,7 +226,7 @@ def get_args(argv=None):
     parser.add_argument("--rr_alpha", default=1.0, type=float, help="Ridge L2 strength")
 
     # UKF
-    parser.add_argument("--kalman_order", default=1, type=int, choices=[1], help="Source default first-order UKF")
+    parser.add_argument("--kalman_order", default=1, type=int, choices=[1], help="First-order unscented Kalman filter")
     parser.add_argument("--kalman_lambda_F", default=1.0, type=float, help="Ridge term for F")
     parser.add_argument("--kalman_lambda_B", default=5.0, type=float, help="Ridge term for B")
     parser.add_argument("--ukf_kappa", default=1.0, type=float)

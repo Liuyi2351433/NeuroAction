@@ -1,32 +1,9 @@
+# Train the EEG encoder and Transformer to predict motion tokens for TM or FR.
+# Set --kin-dim to 6 for TM joint angles or 3 for FR wrist acceleration.
+#
 # Parts of the Transformer training loop are adapted from T2M-GPT for TM and FR.
 # https://github.com/Mael-zys/T2M-GPT/blob/b1446f1239f0fce579f922b5b10dd1b1103669cc/train_t2m_trans.py
 # See the repository root LICENSE for Apache-2.0 terms.
-
-"""
-train_threadmill_trans.py
-=========================
-Train the EEG encoder and motion Transformer jointly for TM or FR.
-
-Differences from train_t2m_trans.py
-  - Use dataset_threadmill_train, dataset_threadmill_eval and
-    dataset_threadmill_train_idx. Raw batches contain (eeg, y, session, subject)
-    without the global_data field.
-  - Build VQVAE_NEW(kin_dim=args.kin_dim) and access its codebook through
-    net.quantizer.codebook.
-  - The local evaluation_transformer_tm computes PCC, RMSE, R2 and token
-    accuracy without FID or EvaluatorModelWrapper.
-  - Keep the same losses, Transformer, EEG encoder and checkpoint and log formats.
-
-Set --kin-dim to the number of motion channels (6 for TM or 3 for FR).
-
-Shared modules
-  option_transformer.get_args_parser
-  models.vqvae.VQVAE_NEW
-  models.t2m_trans.EEG2Motion_Transformer
-  models.eeg_encoder.Conformer
-  utils.utils_model.get_logger and initial_optim
-  dataset.TMFR_datasets.dataset_threadmill_train, eval and train_idx
-"""
 
 import gc
 import json

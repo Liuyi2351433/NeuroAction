@@ -1,54 +1,10 @@
+# Fine-tune the TM/FR EEG-to-motion Transformer with geometric supervision.
+# Use straight-through Gumbel-Softmax to decode motion tokens and compute
+# the geometry loss on TM joint angles or FR wrist acceleration.
+#
 # Parts of the Transformer initialization and logging are adapted from T2M-GPT for TM and FR.
 # https://github.com/Mael-zys/T2M-GPT/blob/b1446f1239f0fce579f922b5b10dd1b1103669cc/train_t2m_trans.py
 # See the repository root LICENSE for Apache-2.0 terms.
-
-"""
-train_threadmill_trans_GF.py
-============================
-Fine-tune the TM/FR EEG-to-motion Transformer with a geometry loss.
-
-The EEG training sequence has two steps after VQ-VAE training.
-  1. train_threadmill_trans.py trains the Transformer and EEG encoder with
-     token cross-entropy.
-  2. This script fine-tunes those models using decoded motion.
-
-Changes during fine-tuning
-  1. Load full motion sequences from dataset_threadmill_train and quantize
-     them online, without a token cache.
-  2. Apply Gumbel-Softmax(hard=True, τ) to Transformer logits, multiply the
-     one-hot selections by the codebook and decode the selected embeddings.
-     A straight-through estimator (STE) propagates approximate gradients
-     to the Transformer while the forward pass uses discrete tokens.
-  3. Compare decoded_kin and gt_kin with Smooth L1 or MSE. Gradients pass
-     through the decoder even when its weights are frozen.
-  4. Anneal τ exponentially from --gf-tau-start to --gf-tau-end to control
-     the smoothness of the STE gradient.
-  5. Retain token cross-entropy when --gf-ce-loss-weight is positive.
-
-Checkpoints for fine-tuning
-  --resume-pth          VQ-VAE with a frozen encoder and quantizer
-  --resume-trans        Transformer from train_threadmill_trans.py
-  --resume-eeg-encoder  Matching EEG encoder from train_threadmill_trans.py
-
-Fine-tuning options in options/option_transformer.py
-  --gf-geom-loss-weight  Geometry loss weight (default 1.0)
-  --gf-ce-loss-weight    Token loss weight (default 1.0, set to 0 to disable)
-  --gf-tau-start         Initial Gumbel temperature (default 1.0)
-  --gf-tau-end           Final Gumbel temperature (default 0.1)
-  --gf-geom-loss-type    'smoothl1' or 'mse' (default 'mse')
-  --gf-unfreeze-decoder  Also train net.decoder using the geometry loss
-  --gf-decoder-lr        Decoder learning rate (defaults to --lr)
-
-All VQ-VAE parameters have requires_grad=False by default. Unfreezing the
-decoder allows direct updates from the geometry loss while the STE still
-propagates gradients to the Transformer. The encoder and quantizer stay
-frozen. net.postprocess only permutes axes and has no parameters.
-The decoder weights are not saved separately.
-
-Use one EEG channel count per batch. Setting --train-subjects to a single
-subject is the simplest way to ensure this. As in train_threadmill_trans.py,
-evaluation reports PCC, RMSE, R2 and token accuracy.
-"""
 
 import json
 import math

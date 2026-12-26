@@ -1,59 +1,10 @@
-# Parts of the Transformer initialization and logging are adapted from T2M-GPT for FBM.
+# Fine-tune the FBM EEG-to-motion Transformer with geometric supervision.
+# Use straight-through Gumbel-Softmax to decode motion tokens and compute
+# a geometry loss over 30 end-effector coordinates.
+#
+# Parts of the Transformer initialization and logging are adapted from T2M-GPT.
 # https://github.com/Mael-zys/T2M-GPT/blob/b1446f1239f0fce579f922b5b10dd1b1103669cc/train_t2m_trans.py
 # See the repository root LICENSE for Apache-2.0 terms.
-
-"""
-train_t2m_trans_GF.py
-=====================
-Fine-tune the FBM EEG-to-motion Transformer with a geometry loss.
-
-The EEG training sequence has two steps after VQ-VAE training.
-  1. train_t2m_trans.py trains the Transformer and EEG encoder on token
-     cross-entropy.
-  2. This script fine-tunes those models using decoded motion.
-
-Changes during fine-tuning
-  1. Read full motion vectors and EEG from dataset_TM_train and quantize
-     each target online, without a token cache.
-  2. Decode Transformer logits with Gumbel-Softmax(hard=True, τ), multiply
-     the one-hot selections by the codebook, and decode the embeddings.
-     The forward pass uses discrete tokens. The straight-through estimator
-     (STE) propagates approximate gradients back to the Transformer.
-  3. Apply Smooth L1 or MSE to decoded_motion[..., EE_dims] and gt_vec[..., EE_dims].
-     These 30 end-effector coordinates match PCC, RMSE and R2 in eval_trans.py.
-     The other 233 coordinates do not contribute to the geometry loss.
-  4. Anneal τ exponentially from --gf-tau-start to --gf-tau-end to control
-     the smoothness of the STE gradient.
-  5. Retain token cross-entropy when --gf-ce-loss-weight is positive.
-
-HumanVQVAE components
-  net.vqvae.quantizer.codebook holds the motion embeddings.
-  net.vqvae.decoder is the decoder module and can be unfrozen.
-  net.vqvae.postprocess() only permutes axes and has no parameters.
-
-Checkpoints for fine-tuning
-  --resume-pth          VQ-VAE with a frozen encoder and quantizer
-  --resume-trans        Transformer from train_t2m_trans.py
-  --resume-eeg-encoder  Matching EEG encoder from train_t2m_trans.py
-
-Fine-tuning options in options/option_transformer.py
-  --gf-geom-loss-weight  Geometry loss weight (default 1.0)
-  --gf-ce-loss-weight    Token loss weight (default 1.0, set to 0 to disable)
-  --gf-tau-start         Initial Gumbel temperature (default 1.0)
-  --gf-tau-end           Final Gumbel temperature (default 0.1)
-  --gf-geom-loss-type    'smoothl1' or 'mse' (default 'mse')
-  --gf-unfreeze-decoder  Also train net.vqvae.decoder using the geometry loss
-  --gf-decoder-lr        Decoder learning rate (defaults to --lr)
-
-All VQ-VAE parameters have requires_grad=False by default. Gradients still
-flow through the decoder and codebook lookup to the Transformer via the STE.
-Unfreezing the decoder lets the geometry loss update it directly. The encoder
-and quantizer stay frozen. The decoder weights are not saved separately.
-
-As in train_t2m_trans.py, eval_trans.evaluation_transformer reports RMSE, PCC,
-R2 and token accuracy and uses the FID evaluator. It saves checkpoints such
-as trans_best_rmse.pth and eeg_encoder_best_rmse.pth.
-"""
 
 import json
 import math

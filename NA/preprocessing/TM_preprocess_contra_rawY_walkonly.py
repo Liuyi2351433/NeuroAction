@@ -1,4 +1,4 @@
-# TM preprocessing for NeuroAction.
+# Pair TM EEG windows with six lower-limb joint angles and optional angular velocities.
 
 import os
 import pickle
@@ -71,10 +71,10 @@ print_channel_debug = True
 # -----------------------------
 # constants
 # -----------------------------
-# original treadmill project maps 4 channels to 4 EOG labels
+# Four EOG channel labels.
 EOG_CHANNELS = {'HEOL', 'HEOR', 'VEOU', 'VEOL'}
 
-# fixed 60 EEG order aligned with original treadmill code
+# Fixed order of the 60 EEG channels.
 TM_EEG_ORDER = [
     'FP1', 'FP2',
     'AF7', 'AF3', 'AFZ', 'AF4', 'AF8',
@@ -189,7 +189,7 @@ def parse_channel_names_from_impedance(trial_dir):
     if not os.path.exists(imp_path):
         return None
 
-    # aligned with original treadmill code: skip first 21 header lines
+    # Skip the first 21 header lines.
     skiprows = list(range(21))
     df = pd.read_csv(
         imp_path,

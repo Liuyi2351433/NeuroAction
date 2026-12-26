@@ -4,13 +4,13 @@ Classical decoder baselines (LR / RR / UKF) on low-dimensional kinematics
 
 LR/Ridge default to whole-window regression: one complete EEG window predicts
 one complete motion sequence. Every stored EEG sample is used unless the
-optional --window_eeg_fs downsampling rate is supplied. --regression_mode frame
-restores source-style per-frame regression. UKF takes/returns full windows but
-retains within-window recursive filtering and ignores window-regression options.
-Data loading and
-evaluation are shared with train_baseline_TM.py (``prepare_lowdim_dataset``
-and ``evaluate``), so the reported PCC / RMSE / R2 are computed by exactly the
-same code as the deep baselines.
+optional --window_eeg_fs downsampling rate is supplied.
+--regression_mode frame uses lagged EEG features for frame-wise regression.
+UKF takes/returns full windows but retains within-window recursive filtering
+and ignores window-regression options. Data loading and evaluation are shared
+with train_baseline_TM.py (``prepare_lowdim_dataset`` and ``evaluate``), so the
+reported PCC / RMSE / R2 are computed by exactly the same code as the deep
+baselines.
 
 Example:
     python -m NeuroDyGait.train_baseline_Linear_TM --decode_type RR \
@@ -112,7 +112,7 @@ def main(cfg):
     data_loader_test = torch.utils.data.DataLoader(dataset_test, batch_size=int(1.5 * cfg.batch_size), **loader_kwargs)
 
     # ------------------------------------------------------------------
-    # Preprocess complete EEG windows or source-style lag features
+    # Preprocess full EEG windows or lagged frame features.
     # ------------------------------------------------------------------
     featurizer = build_featurizer(cfg)
     frames_train, Y_train = collect_window_arrays(data_loader_train, featurizer, t_kin, fit_scaler=True, log_fn=log)
@@ -220,7 +220,7 @@ def get_args(argv=None):
     parser.add_argument("--rr_alpha", default=1.0, type=float, help="Ridge L2 strength")
 
     # UKF
-    parser.add_argument("--kalman_order", default=1, type=int, choices=[1], help="Source default first-order UKF")
+    parser.add_argument("--kalman_order", default=1, type=int, choices=[1], help="First-order unscented Kalman filter")
     parser.add_argument("--kalman_lambda_F", default=1.0, type=float, help="Ridge term for F")
     parser.add_argument("--kalman_lambda_B", default=5.0, type=float, help="Ridge term for B")
     parser.add_argument("--ukf_kappa", default=1.0, type=float)

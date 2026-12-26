@@ -1,28 +1,9 @@
+# Train a VQ-VAE to encode and reconstruct TM joint angles or FR wrist acceleration.
+# Save the checkpoint with the lowest validation reconstruction loss.
+#
 # Parts of the VQ training loop are adapted from T2M-GPT for TM and FR.
 # https://github.com/Mael-zys/T2M-GPT/blob/b1446f1239f0fce579f922b5b10dd1b1103669cc/train_vq.py
 # See the repository root LICENSE for Apache-2.0 terms.
-
-"""
-train_threadmill_vq.py
-======================
-Train a VQ-VAE for TM or FR.
-
-Differences from train_vq_fbm.py
-  - Set args.kin_dim to the motion dimension (default 6 for TM joint angles).
-  - Use VQVAE_NEW to support different motion dimensions.
-  - Apply MSE, Smooth L1 or L1 directly. ReConsLoss expects 263 features.
-  - Compute velocity loss on first differences using the same criterion.
-  - Evaluate reconstruction error, quantization metrics and per-channel PCC
-    without FID.
-  - Save the best model according to the lowest val_recons.
-  - Select multistep, cosine or none with --lr-scheduler-type.
-
-Shared modules
-  option_vq.get_args_parser handles --kin-dim, --lr-scheduler-type and --min-lr.
-  models.vqvae.VQVAE_NEW builds the network for the selected kin_dim.
-  utils.utils_model.get_logger sets up logging.
-  dataset.TMFR_datasets.datast_thread_mill_vq supplies training and validation data.
-"""
 
 import json
 import os

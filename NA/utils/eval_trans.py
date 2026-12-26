@@ -1,4 +1,4 @@
-# Evaluate FBM motion reconstructions and EEG predictions and render selected examples.
+# Evaluate FBM motion reconstructions and EEG-to-motion predictions and render selected examples.
 # Adapted for NeuroAction from T2M-GPT by Jianrong Zhang et al. (CVPR 2023).
 # https://github.com/Mael-zys/T2M-GPT/blob/b1446f1239f0fce579f922b5b10dd1b1103669cc/utils/eval_trans.py
 # T2M-GPT is licensed under Apache-2.0. See the repository root LICENSE.

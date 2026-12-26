@@ -59,7 +59,7 @@ Obtain the raw recordings separately. Set `dataset_base`, `output_base` and `met
 
 ### FBM setup
 
-Follow the [FBM data guide](FBM_Dataset_Guide.md) and install the [pretrained motion evaluator](checkpoints/README.md) before training. The loaders default to `/content/FBM/` and `/content/FBM_meta/`. Keep the [reference skeleton](NA/visualization/example/README.md) in place.
+Install the [pretrained motion evaluator](checkpoints/README.md) before training. The loaders default to `/content/FBM/` and `/content/FBM_meta/`. Keep the [reference skeleton](NA/visualization/example/README.md) in place.
 
 ## Training
 
@@ -161,7 +161,7 @@ python -m NeuroDyGait.train_baseline_Linear_TM "${SPLIT[@]}" \
 
 ## Evaluation and visualization
 
-See the [evaluation metrics](Evaluation_Metrics.md) and [motion formats](Motion_Data_Formats_and_Conversions.md). The following command renders an FBM joint array of shape `[frames, 22, 3]`.
+The following command renders an FBM joint array of shape `[frames, 22, 3]`.
 
 ```bash
 python -m NA.visualization.visualize_npy_joints \

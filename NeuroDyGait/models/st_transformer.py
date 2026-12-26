@@ -1,7 +1,6 @@
 # Decode motion from EEG with channel attention and a temporal Transformer.
-# NeuroAction baseline adapted from NeuroDyGait by Xi Fu et al. (https://arxiv.org/abs/2506.22488).
-# https://github.com/FuXi1999/NeuroDyGait/blob/main/models/st_transformer.py
-# Includes adaptations of https://github.com/eeyhsong/EEG-Transformer via NeuroDyGait.
+# ST-Transformer by Song et al. (https://arxiv.org/abs/2106.11170)
+# Adapted from https://github.com/eeyhsong/EEG-Transformer
 # See the repository root LICENSE for the upstream GPL text and additional terms.
 
 import inspect

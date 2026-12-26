@@ -1,5 +1,4 @@
 # Encode EEG windows as temporal feature tokens for NeuroAction.
-# EEG Conformer architecture by Song et al. (https://github.com/eeyhsong/EEG-Conformer).
 
 import math
 from typing import Optional

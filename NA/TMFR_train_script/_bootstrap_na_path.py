@@ -1,4 +1,4 @@
-"""Expose the project root for NA imports when running a script directly."""
+"""Set up NA imports and resolve data and metadata paths for TM and FR."""
 import sys
 from pathlib import Path
 

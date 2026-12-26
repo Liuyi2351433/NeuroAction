@@ -1,9 +1,7 @@
 # Predict motion sequences from EEG spectrograms using the ContraWR convolutional network.
-# NeuroAction baseline adapted from NeuroDyGait by Xi Fu et al. (https://arxiv.org/abs/2506.22488).
-# https://github.com/FuXi1999/NeuroDyGait/blob/main/models/contrawr.py
+# ContraWR by Chaoqi Yang et al. (https://arxiv.org/abs/2110.15278)
 # The residual block shares code with PyHealth (MIT, see the repository root LICENSE).
 # https://github.com/sunlabuiuc/PyHealth/blob/master/pyhealth/models/contrawr.py
-# ContraWR by Chaoqi Yang et al. (https://arxiv.org/abs/2110.15278)
 
 import inspect
 

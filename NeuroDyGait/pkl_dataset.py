@@ -1,4 +1,4 @@
-# Load preprocessed EEG and movement samples for the NeuroDyGait baseline training scripts.
+# Load preprocessed EEG and motion data for NeuroAction's baseline training scripts.
 # NeuroAction baseline adapted from NeuroDyGait by Xi Fu et al. (https://arxiv.org/abs/2506.22488).
 # https://github.com/FuXi1999/NeuroDyGait/blob/main/pkl_dataset.py
 

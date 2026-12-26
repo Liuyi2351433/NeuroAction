@@ -1,7 +1,5 @@
-# EEG Conformer backbone for the NeuroAction baseline. The local implementation
-# replaces the Braindecode wrapper used in NeuroDyGait by Xi Fu et al. (https://arxiv.org/abs/2506.22488).
-# https://github.com/FuXi1999/NeuroDyGait/blob/main/models/EEGConformer.py
-# EEG Conformer method reference (https://github.com/eeyhsong/EEG-Conformer)
+# Extract temporal EEG features with a local implementation of EEG Conformer.
+# Architecture by Song et al. (https://github.com/eeyhsong/EEG-Conformer)
 
 """
 EEG Conformer backbone for extracting temporal EEG features.

@@ -1,58 +1,17 @@
-# Classical decoders adapted from Sho Nakagome et al., https://github.com/shonaka/EEG-neural-decoding
+"""Decode motion from EEG with linear regression, ridge regression or a first-order UKF.
 
-"""
-Classical (non-deep) EEG -> kinematics decoders used as baselines.
+The training scripts default to whole-window regression for LR and Ridge.
+Both also support frame-wise regression with lagged EEG features.
+The UKF starts each window at the training mean with covariance Q and
+predicts every frame from EEG. Downsampling uses offline zero-phase filtering.
 
-Ported from EEG-neural-decoding (``models/linear_decoders.py`` and
-``models/kalman_decoders.py``) and adapted to the windowed NeuroAction data
-pipeline (EEG window ``[C, T_eeg]`` -> kinematics ``[T_kin, D]``):
+Adapted for NeuroAction from EEG-neural-decoding by Sho Nakagome et al.
+https://github.com/shonaka/EEG-neural-decoding
+The implementation draws on models/linear_decoders.py, models/kalman_decoders.py,
+utils/preprocess.py and trainer/train_and_eval.py.
+Nakagome et al. (2020), https://doi.org/10.1038/s41598-020-60932-4
+UKF equations follow Li et al. (2009), https://doi.org/10.1371/journal.pone.0006243
 
-    LinearRegression       ordinary least squares (whole-window or frame mode)
-    RidgeRegression        L2-regularised linear regression (``rr_alpha``)
-    UnscentedKalmanFilter  UKF of Li et al. (2009), PLoS ONE 4(7): e6243
-
-Source: https://github.com/shonaka/EEG-neural-decoding
-Files: models/linear_decoders.py, models/kalman_decoders.py,
-       utils/preprocess.py, trainer/train_and_eval.py.
-Reference: Nakagome et al., Scientific Reports 10, 4372 (2020),
-doi:10.1038/s41598-020-60932-4. UKF equations follow Li et al. (2009),
-doi:10.1371/journal.pone.0006243. Adapted from the user's supplied snapshot.
-
-The original first-order F/Q/B/R estimators and sigma weights are retained.
-Necessary adaptations (this is not a bit-for-bit historical reproduction):
-
-* LR/Ridge support whole-window multi-output regression. In window mode a
-  complete EEG window is one training sample, mapped to a flattened motion
-  sequence; scripts default to this mode. The source-style frame mode remains
-  available explicitly. UKF retains its within-window recursive state model.
-* Every data window is treated as an independent short sequence. State
-  transitions are only paired inside a window (never across window borders),
-  and the filter is restarted for every test window from the training mean
-  state, with covariance Q. The source process() prepends a supplied first
-  state to its predictions; its main.py supplies a test label. Here every
-  prediction, including the first, is computed without test labels.
-* The training-only target scaler is inverted before returning predictions,
-  preserving the dataset's Y normalization and the existing metric units.
-* The observation and output at index t are paired consistently. future_step
-  controls EEG feature lag only; it does not shift the UKF output a second time.
-* Symmetric covariances, diagonal regularization and linear solves handle
-  redundant CAR channels and constant motion coordinates without inverses.
-* The UKF update is vectorised over windows and sigma points (torch, CPU or
-  GPU). The math is the same as the original per-sigma-point loops.
-* The UKF only supports ``kalman_order == 1`` (the default of the original
-  config); the original augmentation is dimensionally inconsistent for n > 1.
-
-Downsampling is offline (zero-phase filtering), like the supplied preprocessing;
-the lag features alone do not imply a strictly causal online evaluation.
-
-Shared helpers:
-
-    EEGTapFeaturizer       whole-window or lagged-frame EEG preprocessing
-    DecoderEvalAdapter     nn.Module wrapper exposing the ``(loss, pred)``
-                           eval-mode interface expected by ``evaluate()`` in
-                           train_baseline.py / train_baseline_TM.py
-    define_model           factory mirroring EEG-neural-decoding's trainer
-    collect_window_arrays  dataset -> (EEG frames, Y) numpy arrays
 MIT License (upstream portions)
 Copyright (c) 2019 Sho Nakagome
 
@@ -104,12 +63,11 @@ class EEGTapFeaturizer:
     window_eeg_fs), standardize channels, and return [N,T_eeg,C]. There is no
     tap embedding or within-window target lag in this mode.
 
-    input_mode='tap' mirrors EEG-neural-decoding's ``preprocess_wrapper``:
-      1. downsample EEG to the kinematics rate (``scipy.signal.decimate``),
-      2. standardise each EEG channel with a train-fitted ``StandardScaler``,
-      3. tap embedding (``chunking``): the feature of kinematics frame ``t`` is
-         EEG frames ``[t - future_step - tap_size + 1, ..., t - future_step]``
-         flattened time-major into ``tap_size * C`` values.
+    input_mode='tap' builds lagged features for each motion frame.
+      1. Resample EEG to the motion frame rate.
+      2. If enabled, standardize each channel using training statistics.
+      3. For frame t, flatten the tap_size EEG frames ending at t - future_step
+         in time-major order to obtain tap_size * C features.
 
     Frames before the window start are filled by repeating the first frame, so
     every one of the ``T_kin`` frames gets a prediction.
@@ -284,7 +242,7 @@ class _WindowRegressor:
 
 
 class LinearRegression(_WindowRegressor):
-    """Ordinary least-squares regression (source Wiener filter in frame mode).
+    """Ordinary least-squares regression on whole EEG windows or lagged frames.
 
     https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html
     """
@@ -337,7 +295,7 @@ class UnscentedKalmanFilter:
         x_{t+1} = F x_t + q,              q ~ N(0, Q)
         z_t     = B [x_t; ||x_t||] + r,   r ~ N(0, R)
 
-    Args used (same names as EEG-neural-decoding):
+    Parameters:
         kalman_order, kalman_lambda_F, kalman_lambda_B, ukf_kappa,
         ukf_decomp_type ('cholesky' | 'sqrtm'), ukf_device, ukf_chunk.
     """
@@ -410,11 +368,10 @@ class UnscentedKalmanFilter:
             Yw_raw = trainY[s:s + chunk].astype(np.float64)
             Yw = self.target_scaler.transform(Yw_raw.reshape(-1, d)).reshape(Yw_raw.shape)
             Zw = trainX[s:s + chunk].astype(np.float64)    # measurements
-            # _state_model with n = 1: X = x_{1..T-1}, X_lag = x_{0..T-2}
+            # Pair consecutive motion states within each window.
             X = Yw[:, 1:].reshape(-1, d).T
             X_lag = Yw[:, :-1].reshape(-1, d).T
-            # Feature/target pairs share output index t, independently of EEG lag.
-            # For the source default future_step=1 this is its original slice.
+            # Pair each EEG feature with the motion state at the same frame index.
             Z = Zw[:, :-1].reshape(-1, m).T
             X_aug = self._augment(X_lag)
 
@@ -530,7 +487,7 @@ class UnscentedKalmanFilter:
             P_t = (P_t + P_t.transpose(1, 2)) * 0.5
             if not bool(torch.isfinite(x_t).all() & torch.isfinite(P_t).all()):
                 raise FloatingPointError("Non-finite UKF state/covariance; check input and regularization")
-            # Like the source, reset invalid posterior covariances to Q.
+            # Reset posterior covariances to Q if Cholesky factorization fails.
             _, info = torch.linalg.cholesky_ex(P_t)
             bad = info != 0
             self.positive_definite_count += int((~bad).sum().item())
@@ -628,11 +585,7 @@ class DecoderEvalAdapter(nn.Module):
 
 
 def init_evaluator(base, args):
-    """Set the existing evaluator's globals without its DDP/training setup.
-
-    Configure both source evaluators consistently, with float32 evaluation and
-    no autocast. Full-dataset classical fitting is single-process.
-    """
+    """Configure the baseline evaluator for single-process float32 evaluation."""
     if int(os.environ.get("WORLD_SIZE", "1")) != 1:
         raise ValueError("Run with python, not multi-process torchrun")
     requested = getattr(args, "device", "auto")

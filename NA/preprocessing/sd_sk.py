@@ -1,4 +1,4 @@
-# Skeleton processing for NeuroAction.
+# Convert 22-joint FBM motion into 263-D HumanML3D features and recover joint positions.
 # Adapted from the HumanML3D motion processing pipeline by Chuan Guo et al.
 # https://github.com/EricGuo5513/HumanML3D (MIT, see the repository root LICENSE)
 

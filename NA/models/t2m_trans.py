@@ -3,7 +3,7 @@
 # https://github.com/Mael-zys/T2M-GPT/blob/main/models/t2m_trans.py
 # T2M-GPT is licensed under Apache-2.0. See the repository root LICENSE.
 # NeuroAction replaces text conditioning with an EEG token prefix and adds
-# parallel motion decoding with subject-specific position embeddings.
+# parallel motion decoding with position embeddings.
 
 import math
 

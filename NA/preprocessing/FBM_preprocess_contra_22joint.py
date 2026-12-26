@@ -1,4 +1,4 @@
-# FBM preprocessing for NeuroAction.
+# Pair FBM EEG windows with 263-D motion features and 3D positions for 22 joints.
 
 import multiprocessing as mp
 import os
