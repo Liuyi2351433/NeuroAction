@@ -1,0 +1,28 @@
+# Interpreter and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Local recordings, processed sessions, weights and training outputs
+*.mat
+*.edf
+*.pkl
+*.npz
+*.pth
+*.pt
+*.ckpt
+*.tar
+*.log
+# Preserve the public examples in log/ while ignoring training output elsewhere.
+!/log/*.log
+events.out.tfevents.*
+/data/
+/FBM/
+/FR/
+/TM/
+/*_meta/
+/results/
+/runs/
+/output_*/

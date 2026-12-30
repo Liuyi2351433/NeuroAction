@@ -1,0 +1,254 @@
+2026-05-05 19:11:06,979 INFO {
+    "adaptor_ckpt_path": null,
+    "batch_size": 32,
+    "block_size": 10,
+    "clip_dim": 256,
+    "code_dim": 256,
+    "dataname": "t2m",
+    "decay_option": "all",
+    "depth": 3,
+    "dilation_growth_rate": 3,
+    "down_t": 2,
+    "drop_out_rate": 0.9,
+    "eeg_aggregation_mode": "none",
+    "eeg_align_loss_weight": 0.0,
+    "eeg_align_temperature": 0.07,
+    "eeg_attn_drop": 0.9,
+    "eeg_channels": 60,
+    "eeg_cosine_loss_weight": 0.0,
+    "eeg_depth": 6,
+    "eeg_encoder_lr": null,
+    "eeg_feature_mode": "trans_only",
+    "eeg_ff_drop": 0.9,
+    "eeg_ff_expansion": 4,
+    "eeg_l2_loss_weight": 0.0,
+    "eeg_num_heads": 8,
+    "eeg_patch_drop": 0.9,
+    "eeg_reverse": false,
+    "eeg_shuffle_train": false,
+    "eeg_supcon_loss_weight": 0.0,
+    "eeg_supcon_temperature": 0.07,
+    "eeg_temporal_kernel": 10,
+    "eeg_token_num": 10,
+    "eeg_zero_token": false,
+    "embed_dim_gpt": 256,
+    "eval_iter": 5,
+    "eval_sessions": [
+        "03"
+    ],
+    "eval_subjects": [
+        "07"
+    ],
+    "exp_name": "exp_debug",
+    "ff_rate": 4,
+    "fps": [
+        20
+    ],
+    "freeze_eeg_encoder": false,
+    "gamma": 0.1,
+    "gf_ce_loss_weight": 0.0,
+    "gf_decoder_lr": null,
+    "gf_geom_loss_type": "mse",
+    "gf_geom_loss_weight": 1.0,
+    "gf_tau_end": 0.05,
+    "gf_tau_start": 0.1,
+    "gf_unfreeze_decoder": true,
+    "if_maxtest": true,
+    "kin_dim": 6,
+    "lr": 1e-05,
+    "lr_scheduler": [
+        5000,
+        8000
+    ],
+    "lr_scheduler_type": "cosine",
+    "max_subjects": 30,
+    "min_lr": 1e-06,
+    "mu": 0.99,
+    "n_head_gpt": 8,
+    "nb_code": 16,
+    "neurolm_ckpt_path": null,
+    "num_layers": 8,
+    "optimizer": "adamw",
+    "out_dir": "/content/output_GPT_Final/exp_debug",
+    "output_emb_width": 256,
+    "pkeep": 0.3,
+    "print_iter": 5,
+    "quantbeta": 1.0,
+    "quantizer": "ema_reset",
+    "resume_eeg_encoder": "/content/drive/MyDrive/NIPS_eeg/eeg_encoder_best_rmse_nips_07_TM.pth",
+    "resume_pth": "/content/drive/MyDrive/net_best_blk10_16_TM.pth",
+    "resume_trans": "/content/drive/MyDrive/NIPS_trans/trans_best_rmse_nips_07_TM.pth",
+    "seed": 123,
+    "seq_len": 40,
+    "stride_t": 2,
+    "total_iter": 1000,
+    "train_sessions": [
+        "01",
+        "02"
+    ],
+    "train_subjects": [
+        "07"
+    ],
+    "use_parallel_decode": true,
+    "vq_act": "relu",
+    "vq_name": "exp_debug",
+    "vq_tokenizer_ckpt_path": null,
+    "warm_up_iter": 1000,
+    "weight_decay": 0.001,
+    "width": 256
+}
+2026-05-05 19:11:06,980 INFO ============================================================
+2026-05-05 19:11:06,980 INFO Geometry Fine-tuning Stage (GF)
+2026-05-05 19:11:06,980 INFO   geom_loss_weight  : 1.0
+2026-05-05 19:11:06,980 INFO   ce_loss_weight    : 0.0
+2026-05-05 19:11:06,980 INFO   tau_start -> end  : 0.1 -> 0.05
+2026-05-05 19:11:06,980 INFO   geom_loss_type    : mse
+2026-05-05 19:11:06,980 INFO   unfreeze_decoder  : True  (decoder_lr=None)
+2026-05-05 19:11:06,980 INFO ============================================================
+2026-05-05 19:11:06,980 INFO Loading TM datasets (with raw kin, no pre-tokenization)...
+2026-05-05 19:11:06,980 INFO [USER-SPECIFIED] EEG channels = 60
+2026-05-05 19:11:07,153 INFO Training samples  : 3592
+2026-05-05 19:11:07,154 INFO Evaluation samples: 1796
+2026-05-05 19:11:07,645 INFO Initializing Conformer EEG encoder with 60 channels
+2026-05-05 19:11:07,686 INFO Loading VQ-VAE from /content/drive/MyDrive/net_best_blk10_16_TM.pth
+2026-05-05 19:11:07,733 INFO VQ-VAE: encoder+quantizer frozen; decoder TRAINABLE (2,368,006 params, lr=1e-05)
+2026-05-05 19:11:08,095 INFO Tokens per sequence: 10
+2026-05-05 19:11:08,095 INFO Loading EEG encoder from /content/drive/MyDrive/NIPS_eeg/eeg_encoder_best_rmse_nips_07_TM.pth
+2026-05-05 19:11:09,405 INFO EEG encoder loaded from Stage 1.
+2026-05-05 19:11:09,406 INFO EEG encoder trainable.
+2026-05-05 19:11:09,417 INFO Loading Transformer from /content/drive/MyDrive/NIPS_trans/trans_best_rmse_nips_07_TM.pth
+2026-05-05 19:11:13,373 INFO Transformer loaded from Stage 1.
+2026-05-05 19:11:14,636 INFO Optimizer: EEG LR=1e-05 (4,914,480) | Trans LR=1e-05 (12,864,256) | Decoder LR=1e-05 (2,368,006) | Total: 20,146,742
+2026-05-05 19:11:14,636 INFO LR scheduler: cosine (T_max=1000, min_lr=1e-06)
+2026-05-05 19:11:14,636 INFO Starting Geometry Fine-tuning training loop...
+2026-05-05 19:11:19,967 INFO Val. Iter 0 : RMSE 0.31989 | PCC 0.7876 | R2 0.2303 | TokenACC 14.3263
+2026-05-05 19:11:19,968 INFO   RMSE/ch : ch0=0.2857  ch1=0.3238  ch2=0.3466  ch3=0.2493  ch4=0.3124  ch5=0.4015
+2026-05-05 19:11:19,968 INFO   PCC/ch  : ch0=0.8198  ch1=0.8478  ch2=0.7551  ch3=0.8460  ch4=0.8516  ch5=0.6055
+2026-05-05 19:11:20,775 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000000_07_03_curve.png
+2026-05-05 19:11:20,776 INFO   --> --> 	 RMSE Improved from inf to 0.31989 !!!
+2026-05-05 19:11:20,891 INFO   => Best model saved (iter=0, RMSE=0.31989)
+2026-05-05 19:11:21,847 INFO [GF] Iter 5 : Total 1.41798 | CE 0.00000 | Geom 1.41798 | τ 0.0997 | TokenACC 0.00%
+2026-05-05 19:11:27,012 INFO Val. Iter 5 : RMSE 0.30979 | PCC 0.7865 | R2 0.2852 | TokenACC 14.2094
+2026-05-05 19:11:27,013 INFO   RMSE/ch : ch0=0.2673  ch1=0.3159  ch2=0.3254  ch3=0.2465  ch4=0.3067  ch5=0.3968
+2026-05-05 19:11:27,013 INFO   PCC/ch  : ch0=0.8177  ch1=0.8477  ch2=0.7539  ch3=0.8460  ch4=0.8497  ch5=0.6041
+2026-05-05 19:11:27,799 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000005_07_03_curve.png
+2026-05-05 19:11:27,799 INFO   --> --> 	 RMSE Improved from 0.31989 to 0.30979 !!!
+2026-05-05 19:11:27,958 INFO   => Best model saved (iter=5, RMSE=0.30979)
+2026-05-05 19:11:28,536 INFO [GF] Iter 10 : Total 1.32023 | CE 0.00000 | Geom 1.32023 | τ 0.0993 | TokenACC 0.00%
+2026-05-05 19:11:33,738 INFO Val. Iter 10 : RMSE 0.30538 | PCC 0.7868 | R2 0.3169 | TokenACC 14.2984
+2026-05-05 19:11:33,739 INFO   RMSE/ch : ch0=0.2570  ch1=0.3137  ch2=0.3131  ch3=0.2522  ch4=0.3073  ch5=0.3890
+2026-05-05 19:11:33,739 INFO   PCC/ch  : ch0=0.8177  ch1=0.8489  ch2=0.7555  ch3=0.8457  ch4=0.8498  ch5=0.6030
+2026-05-05 19:11:34,526 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000010_07_03_curve.png
+2026-05-05 19:11:34,526 INFO   --> --> 	 RMSE Improved from 0.30979 to 0.30538 !!!
+2026-05-05 19:11:34,713 INFO   => Best model saved (iter=10, RMSE=0.30538)
+2026-05-05 19:11:35,295 INFO [GF] Iter 15 : Total 1.20121 | CE 0.00000 | Geom 1.20121 | τ 0.0990 | TokenACC 0.00%
+2026-05-05 19:11:40,684 INFO Val. Iter 15 : RMSE 0.30598 | PCC 0.7862 | R2 0.3306 | TokenACC 14.3931
+2026-05-05 19:11:40,685 INFO   RMSE/ch : ch0=0.2524  ch1=0.3181  ch2=0.3086  ch3=0.2644  ch4=0.3145  ch5=0.3779
+2026-05-05 19:11:40,685 INFO   PCC/ch  : ch0=0.8178  ch1=0.8487  ch2=0.7564  ch3=0.8429  ch4=0.8490  ch5=0.6023
+2026-05-05 19:11:41,430 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000015_07_03_curve.png
+2026-05-05 19:11:42,016 INFO [GF] Iter 20 : Total 1.14381 | CE 0.00000 | Geom 1.14381 | τ 0.0986 | TokenACC 0.00%
+2026-05-05 19:11:47,221 INFO Val. Iter 20 : RMSE 0.31014 | PCC 0.7850 | R2 0.3313 | TokenACC 14.3318
+2026-05-05 19:11:47,222 INFO   RMSE/ch : ch0=0.2550  ch1=0.3272  ch2=0.3060  ch3=0.2781  ch4=0.3263  ch5=0.3683
+2026-05-05 19:11:47,222 INFO   PCC/ch  : ch0=0.8163  ch1=0.8485  ch2=0.7568  ch3=0.8403  ch4=0.8474  ch5=0.6006
+2026-05-05 19:11:47,985 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000020_07_03_curve.png
+2026-05-05 19:11:48,573 INFO [GF] Iter 25 : Total 1.11236 | CE 0.00000 | Geom 1.11236 | τ 0.0983 | TokenACC 0.00%
+2026-05-05 19:11:53,773 INFO Val. Iter 25 : RMSE 0.31702 | PCC 0.7826 | R2 0.3203 | TokenACC 14.2929
+2026-05-05 19:11:53,774 INFO   RMSE/ch : ch0=0.2610  ch1=0.3400  ch2=0.3057  ch3=0.2934  ch4=0.3412  ch5=0.3609
+2026-05-05 19:11:53,774 INFO   PCC/ch  : ch0=0.8130  ch1=0.8476  ch2=0.7559  ch3=0.8357  ch4=0.8455  ch5=0.5977
+2026-05-05 19:11:54,549 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000025_07_03_curve.png
+2026-05-05 19:11:55,144 INFO [GF] Iter 30 : Total 1.08584 | CE 0.00000 | Geom 1.08584 | τ 0.0979 | TokenACC 0.00%
+2026-05-05 19:12:00,288 INFO Val. Iter 30 : RMSE 0.32605 | PCC 0.7800 | R2 0.2966 | TokenACC 14.3597
+2026-05-05 19:12:00,289 INFO   RMSE/ch : ch0=0.2668  ch1=0.3547  ch2=0.3121  ch3=0.3103  ch4=0.3586  ch5=0.3537
+2026-05-05 19:12:00,289 INFO   PCC/ch  : ch0=0.8107  ch1=0.8471  ch2=0.7559  ch3=0.8273  ch4=0.8425  ch5=0.5965
+2026-05-05 19:12:01,071 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000030_07_03_curve.png
+2026-05-05 19:12:01,650 INFO [GF] Iter 35 : Total 1.08117 | CE 0.00000 | Geom 1.08117 | τ 0.0976 | TokenACC 0.00%
+2026-05-05 19:12:06,802 INFO Val. Iter 35 : RMSE 0.33721 | PCC 0.7747 | R2 0.2645 | TokenACC 14.3486
+2026-05-05 19:12:06,803 INFO   RMSE/ch : ch0=0.2778  ch1=0.3730  ch2=0.3161  ch3=0.3274  ch4=0.3781  ch5=0.3509
+2026-05-05 19:12:06,803 INFO   PCC/ch  : ch0=0.8040  ch1=0.8442  ch2=0.7526  ch3=0.8155  ch4=0.8383  ch5=0.5936
+2026-05-05 19:12:07,819 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000035_07_03_curve.png
+2026-05-05 19:12:08,429 INFO [GF] Iter 40 : Total 1.02831 | CE 0.00000 | Geom 1.02831 | τ 0.0973 | TokenACC 0.00%
+2026-05-05 19:12:13,454 INFO Val. Iter 40 : RMSE 0.34903 | PCC 0.7696 | R2 0.2260 | TokenACC 14.2873
+2026-05-05 19:12:13,455 INFO   RMSE/ch : ch0=0.2885  ch1=0.3913  ch2=0.3215  ch3=0.3438  ch4=0.3980  ch5=0.3511
+2026-05-05 19:12:13,455 INFO   PCC/ch  : ch0=0.7994  ch1=0.8419  ch2=0.7502  ch3=0.7997  ch4=0.8344  ch5=0.5918
+2026-05-05 19:12:14,232 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000040_07_03_curve.png
+2026-05-05 19:12:14,804 INFO [GF] Iter 45 : Total 1.01574 | CE 0.00000 | Geom 1.01574 | τ 0.0969 | TokenACC 0.00%
+2026-05-05 19:12:19,896 INFO Val. Iter 45 : RMSE 0.36066 | PCC 0.7613 | R2 0.1853 | TokenACC 14.3374
+2026-05-05 19:12:19,897 INFO   RMSE/ch : ch0=0.2982  ch1=0.4097  ch2=0.3271  ch3=0.3586  ch4=0.4169  ch5=0.3535
+2026-05-05 19:12:19,897 INFO   PCC/ch  : ch0=0.7921  ch1=0.8372  ch2=0.7444  ch3=0.7780  ch4=0.8261  ch5=0.5901
+2026-05-05 19:12:20,686 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000045_07_03_curve.png
+2026-05-05 19:12:21,298 INFO [GF] Iter 50 : Total 0.99726 | CE 0.00000 | Geom 0.99726 | τ 0.0966 | TokenACC 0.00%
+2026-05-05 19:12:26,423 INFO Val. Iter 50 : RMSE 0.37152 | PCC 0.7520 | R2 0.1447 | TokenACC 14.3653
+2026-05-05 19:12:26,424 INFO   RMSE/ch : ch0=0.3081  ch1=0.4268  ch2=0.3322  ch3=0.3711  ch4=0.4334  ch5=0.3576
+2026-05-05 19:12:26,424 INFO   PCC/ch  : ch0=0.7829  ch1=0.8315  ch2=0.7381  ch3=0.7535  ch4=0.8162  ch5=0.5897
+2026-05-05 19:12:27,202 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000050_07_03_curve.png
+2026-05-05 19:12:27,795 INFO [GF] Iter 55 : Total 0.99465 | CE 0.00000 | Geom 0.99465 | τ 0.0963 | TokenACC 0.00%
+2026-05-05 19:12:32,958 INFO Val. Iter 55 : RMSE 0.38054 | PCC 0.7427 | R2 0.1093 | TokenACC 14.3764
+2026-05-05 19:12:32,959 INFO   RMSE/ch : ch0=0.3151  ch1=0.4406  ch2=0.3366  ch3=0.3822  ch4=0.4465  ch5=0.3623
+2026-05-05 19:12:32,959 INFO   PCC/ch  : ch0=0.7754  ch1=0.8272  ch2=0.7330  ch3=0.7209  ch4=0.8085  ch5=0.5915
+2026-05-05 19:12:33,951 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000055_07_03_curve.png
+2026-05-05 19:12:34,529 INFO [GF] Iter 60 : Total 0.98196 | CE 0.00000 | Geom 0.98196 | τ 0.0959 | TokenACC 0.00%
+2026-05-05 19:12:39,675 INFO Val. Iter 60 : RMSE 0.38768 | PCC 0.7337 | R2 0.0816 | TokenACC 14.1425
+2026-05-05 19:12:39,675 INFO   RMSE/ch : ch0=0.3228  ch1=0.4537  ch2=0.3393  ch3=0.3886  ch4=0.4562  ch5=0.3655
+2026-05-05 19:12:39,675 INFO   PCC/ch  : ch0=0.7645  ch1=0.8195  ch2=0.7240  ch3=0.7021  ch4=0.8013  ch5=0.5908
+2026-05-05 19:12:40,452 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000060_07_03_curve.png
+2026-05-05 19:12:41,026 INFO [GF] Iter 65 : Total 0.98849 | CE 0.00000 | Geom 0.98849 | τ 0.0956 | TokenACC 0.00%
+2026-05-05 19:12:46,136 INFO Val. Iter 65 : RMSE 0.39218 | PCC 0.7301 | R2 0.0622 | TokenACC 14.4488
+2026-05-05 19:12:46,137 INFO   RMSE/ch : ch0=0.3235  ch1=0.4628  ch2=0.3449  ch3=0.3934  ch4=0.4628  ch5=0.3656
+2026-05-05 19:12:46,138 INFO   PCC/ch  : ch0=0.7677  ch1=0.8156  ch2=0.7232  ch3=0.6850  ch4=0.7987  ch5=0.5904
+2026-05-05 19:12:46,927 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000065_07_03_curve.png
+2026-05-05 19:12:47,497 INFO [GF] Iter 70 : Total 0.98302 | CE 0.00000 | Geom 0.98302 | τ 0.0953 | TokenACC 0.00%
+2026-05-05 19:12:52,608 INFO Val. Iter 70 : RMSE 0.39581 | PCC 0.7268 | R2 0.0490 | TokenACC 14.2483
+2026-05-05 19:12:52,608 INFO   RMSE/ch : ch0=0.3273  ch1=0.4721  ch2=0.3463  ch3=0.3948  ch4=0.4681  ch5=0.3663
+2026-05-05 19:12:52,609 INFO   PCC/ch  : ch0=0.7641  ch1=0.8081  ch2=0.7161  ch3=0.6884  ch4=0.7948  ch5=0.5897
+2026-05-05 19:12:53,376 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000070_07_03_curve.png
+2026-05-05 19:12:53,954 INFO [GF] Iter 75 : Total 0.97867 | CE 0.00000 | Geom 0.97867 | τ 0.0949 | TokenACC 0.00%
+2026-05-05 19:12:59,289 INFO Val. Iter 75 : RMSE 0.39836 | PCC 0.7242 | R2 0.0386 | TokenACC 14.4154
+2026-05-05 19:12:59,290 INFO   RMSE/ch : ch0=0.3278  ch1=0.4781  ch2=0.3483  ch3=0.3969  ch4=0.4720  ch5=0.3671
+2026-05-05 19:12:59,290 INFO   PCC/ch  : ch0=0.7653  ch1=0.8027  ch2=0.7107  ch3=0.6878  ch4=0.7923  ch5=0.5867
+2026-05-05 19:13:00,046 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000075_07_03_curve.png
+2026-05-05 19:13:00,643 INFO [GF] Iter 80 : Total 0.96911 | CE 0.00000 | Geom 0.96911 | τ 0.0946 | TokenACC 0.00%
+2026-05-05 19:13:05,749 INFO Val. Iter 80 : RMSE 0.40058 | PCC 0.7222 | R2 0.0307 | TokenACC 14.3931
+2026-05-05 19:13:05,750 INFO   RMSE/ch : ch0=0.3298  ch1=0.4830  ch2=0.3472  ch3=0.3989  ch4=0.4748  ch5=0.3698
+2026-05-05 19:13:05,750 INFO   PCC/ch  : ch0=0.7624  ch1=0.7996  ch2=0.7071  ch3=0.6866  ch4=0.7922  ch5=0.5851
+2026-05-05 19:13:06,742 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000080_07_03_curve.png
+2026-05-05 19:13:07,330 INFO [GF] Iter 85 : Total 0.97550 | CE 0.00000 | Geom 0.97550 | τ 0.0943 | TokenACC 0.00%
+2026-05-05 19:13:12,534 INFO Val. Iter 85 : RMSE 0.40250 | PCC 0.7199 | R2 0.0228 | TokenACC 14.4488
+2026-05-05 19:13:12,535 INFO   RMSE/ch : ch0=0.3309  ch1=0.4874  ch2=0.3482  ch3=0.4010  ch4=0.4767  ch5=0.3708
+2026-05-05 19:13:12,535 INFO   PCC/ch  : ch0=0.7616  ch1=0.7951  ch2=0.7022  ch3=0.6837  ch4=0.7921  ch5=0.5846
+2026-05-05 19:13:13,331 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000085_07_03_curve.png
+2026-05-05 19:13:13,924 INFO [GF] Iter 90 : Total 0.97190 | CE 0.00000 | Geom 0.97190 | τ 0.0940 | TokenACC 0.00%
+2026-05-05 19:13:19,090 INFO Val. Iter 90 : RMSE 0.40431 | PCC 0.7178 | R2 0.0148 | TokenACC 14.5880
+2026-05-05 19:13:19,091 INFO   RMSE/ch : ch0=0.3320  ch1=0.4916  ch2=0.3493  ch3=0.4028  ch4=0.4779  ch5=0.3723
+2026-05-05 19:13:19,091 INFO   PCC/ch  : ch0=0.7619  ch1=0.7912  ch2=0.6985  ch3=0.6775  ch4=0.7931  ch5=0.5849
+2026-05-05 19:13:19,897 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000090_07_03_curve.png
+2026-05-05 19:13:20,483 INFO [GF] Iter 95 : Total 0.97400 | CE 0.00000 | Geom 0.97400 | τ 0.0936 | TokenACC 0.00%
+2026-05-05 19:13:25,696 INFO Val. Iter 95 : RMSE 0.40654 | PCC 0.7134 | R2 0.0060 | TokenACC 14.4766
+2026-05-05 19:13:25,697 INFO   RMSE/ch : ch0=0.3346  ch1=0.4974  ch2=0.3497  ch3=0.4037  ch4=0.4801  ch5=0.3737
+2026-05-05 19:13:25,697 INFO   PCC/ch  : ch0=0.7557  ch1=0.7821  ch2=0.6907  ch3=0.6764  ch4=0.7907  ch5=0.5847
+2026-05-05 19:13:26,500 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000095_07_03_curve.png
+2026-05-05 19:13:27,129 INFO [GF] Iter 100 : Total 0.97547 | CE 0.00000 | Geom 0.97547 | τ 0.0933 | TokenACC 0.00%
+2026-05-05 19:13:32,373 INFO Val. Iter 100 : RMSE 0.40875 | PCC 0.7087 | R2 -0.0031 | TokenACC 14.4766
+2026-05-05 19:13:32,374 INFO   RMSE/ch : ch0=0.3364  ch1=0.5024  ch2=0.3502  ch3=0.4048  ch4=0.4828  ch5=0.3759
+2026-05-05 19:13:32,374 INFO   PCC/ch  : ch0=0.7505  ch1=0.7740  ch2=0.6834  ch3=0.6743  ch4=0.7883  ch5=0.5818
+2026-05-05 19:13:33,393 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000100_07_03_curve.png
+2026-05-05 19:13:33,972 INFO [GF] Iter 105 : Total 0.97168 | CE 0.00000 | Geom 0.97168 | τ 0.0930 | TokenACC 0.00%
+2026-05-05 19:13:39,114 INFO Val. Iter 105 : RMSE 0.41046 | PCC 0.7048 | R2 -0.0121 | TokenACC 14.4989
+2026-05-05 19:13:39,115 INFO   RMSE/ch : ch0=0.3374  ch1=0.5065  ch2=0.3536  ch3=0.4045  ch4=0.4848  ch5=0.3758
+2026-05-05 19:13:39,115 INFO   PCC/ch  : ch0=0.7499  ch1=0.7648  ch2=0.6765  ch3=0.6793  ch4=0.7843  ch5=0.5739
+2026-05-05 19:13:39,916 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000105_07_03_curve.png
+2026-05-05 19:13:40,504 INFO [GF] Iter 110 : Total 0.96814 | CE 0.00000 | Geom 0.96814 | τ 0.0927 | TokenACC 0.00%
+2026-05-05 19:13:45,648 INFO Val. Iter 110 : RMSE 0.41242 | PCC 0.6985 | R2 -0.0194 | TokenACC 14.4933
+2026-05-05 19:13:45,648 INFO   RMSE/ch : ch0=0.3392  ch1=0.5116  ch2=0.3544  ch3=0.4051  ch4=0.4882  ch5=0.3759
+2026-05-05 19:13:45,648 INFO   PCC/ch  : ch0=0.7459  ch1=0.7520  ch2=0.6695  ch3=0.6821  ch4=0.7774  ch5=0.5643
+2026-05-05 19:13:46,434 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000110_07_03_curve.png
+2026-05-05 19:13:47,264 INFO [GF] Iter 115 : Total 0.97002 | CE 0.00000 | Geom 0.97002 | τ 0.0923 | TokenACC 0.00%
+2026-05-05 19:13:52,501 INFO Val. Iter 115 : RMSE 0.41525 | PCC 0.6889 | R2 -0.0299 | TokenACC 14.2428
+2026-05-05 19:13:52,502 INFO   RMSE/ch : ch0=0.3423  ch1=0.5173  ch2=0.3548  ch3=0.4074  ch4=0.4931  ch5=0.3766
+2026-05-05 19:13:52,502 INFO   PCC/ch  : ch0=0.7343  ch1=0.7383  ch2=0.6599  ch3=0.6761  ch4=0.7664  ch5=0.5582
+2026-05-05 19:13:53,323 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000115_07_03_curve.png
+2026-05-05 19:13:53,942 INFO [GF] Iter 120 : Total 0.96584 | CE 0.00000 | Geom 0.96584 | τ 0.0920 | TokenACC 0.00%
+2026-05-05 19:13:59,074 INFO Val. Iter 120 : RMSE 0.41731 | PCC 0.6814 | R2 -0.0378 | TokenACC 14.0646
+2026-05-05 19:13:59,075 INFO   RMSE/ch : ch0=0.3441  ch1=0.5223  ch2=0.3546  ch3=0.4080  ch4=0.4964  ch5=0.3785
+2026-05-05 19:13:59,075 INFO   PCC/ch  : ch0=0.7241  ch1=0.7221  ch2=0.6525  ch3=0.6788  ch4=0.7580  ch5=0.5530
+2026-05-05 19:13:59,868 INFO   Visualization saved: /content/output_GPT_Final/exp_debug/visualizations/iter000120_07_03_curve.png
+2026-05-05 19:14:00,752 INFO [GF] Iter 125 : Total 0.96126 | CE 0.00000 | Geom 0.96126 | τ 0.0917 | TokenACC 0.00%
